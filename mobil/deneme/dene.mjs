@@ -51,3 +51,4 @@ try {
 } catch (e) { yaz("DURDU", String(e && e.stack || e)); }
 writeFileSync(R + "logcat.txt", sh("adb logcat -d").split("\n").filter(x => /zikir|Capacitor|chromium|AndroidRuntime|FATAL/i.test(x)).slice(-400).join("\n"));
 process.exit(0);
+
