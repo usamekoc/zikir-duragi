@@ -1,0 +1,2 @@
+Meal seslerini üreten araçlar (GitHub Actions'ta çalışır). Ses modeli: Supertonic 3 (OpenRAIL-M), denetim: Whisper small.
+Meal metni: Dr. Ali Özek ve diğerleri, QuranEnc.com 1.0.1.
