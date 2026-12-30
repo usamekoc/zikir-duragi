@@ -24,6 +24,8 @@
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Bulunduğun yerin namaz vakitlerini ve kıble yönünü göstermek için kullanılır.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Kur'an okuyuşunu dinleyip hatalarını göstermek için kullanılır. Ses telefondan çıkmaz.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Kıble pusulasının yönü göstermesi için kullanılır.</string>
 	<key>UIBackgroundModes</key>
