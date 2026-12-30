@@ -48,3 +48,4 @@ try {
   await adim("internetsiz", `location.hash="#kuran";await new Promise(r=>setTimeout(r,1500));document.querySelector('[data-go-s="112"]').click();await new Promise(r=>setTimeout(r,2000));const A=new Audio("o/112001.mp3");await A.play();await new Promise(r=>setTimeout(r,800));return [document.querySelectorAll("#qBody .ay").length,A.currentTime]`); await foto("6-internetsiz");
 } catch (e) { yaz("DURDU", String(e && e.stack || e)); }
 writeFileSync(R + "logcat.txt", sh("adb logcat -d").split("\n").filter(x => /zikir|Capacitor|chromium|AndroidRuntime|FATAL/i.test(x)).slice(-400).join("\n"));
+process.exit(0);
