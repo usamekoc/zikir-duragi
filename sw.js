@@ -1,4 +1,4 @@
-const C="zikir-duragi-v51",Q="zd-kuran-v2",W="zd-kelime-v1";
+const C="zikir-duragi-v52",Q="zd-kuran-v2",W="zd-kelime-v1";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-180.png","./q/index.json","./q/dua.json","./q/hadis.json","./q/esma.json","./q/gunhadis.json","./q/soru.json","./q/kardes.json","./q/hafs.ttf","./p/index.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==Q&&k!==W).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
