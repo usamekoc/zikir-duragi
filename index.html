@@ -1219,8 +1219,8 @@ function mSay(s,a,done,yok){const A=mA();let fin=false;const end=ok=>{if(fin)ret
   mOn=()=>{A.pause();end(true)};qSpk=true;const w=setTimeout(()=>end(false),12000);A.onplaying=()=>clearTimeout(w);A.onended=()=>end(true);A.onerror=()=>end(false);
   A.src=mK()+"/"+String(s).padStart(3,"0")+String(a).padStart(3,"0")+".mp3";A.playbackRate=A.defaultPlaybackRate=(S.qSet.mrate||.95)/.95;A.play().catch(e=>{if(e&&e.name==="AbortError")return;end(false)})}
 function ttsUnlock(){try{const A=mA();A.src=SIL;A.play().catch(()=>{})}catch(e){}try{const u=new SpeechSynthesisUtterance("a");u.volume=0;u.rate=2;u.lang="tr-TR";speechSynthesis.speak(u)}catch(e){}}
-function sayMeal(s,a,done){let fin=false,iv=0,k=0,st=false,t0=Date.now(),cu=null,tok=0,retry=0;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}const end=()=>{if(fin)return;fin=true;clearInterval(iv);qSpk=false;if(qPlaying)done()};
-  if(mDup(s,a)){end();return}if(mHas(s)&&!sayMeal.yok){clearInterval(iv);mSay(s,a,done,()=>{sayMeal.yok=true;try{sayMeal(s,a,done)}finally{sayMeal.yok=false}});return}const txt=(QC[s]&&QC[s][a-1]&&QC[s][a-1][1])||"";const parts=txt.split(/(?<=[.!?;:])\s+/).flatMap(p=>p.length>170?p.split(/(?<=,)\s+/):[p]).filter(x=>x.trim());if(!parts.length){end();return}let vv=trVoice();
+function sayMeal(s,a,done,hz){let fin=false,iv=0,k=0,st=false,t0=Date.now(),cu=null,tok=0,retry=0;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}const end=()=>{if(fin)return;fin=true;clearInterval(iv);qSpk=false;if(qPlaying)done()};
+  if(!hz&&mDup(s,a)){end();return}if(!hz&&mHas(s)&&!sayMeal.yok){clearInterval(iv);mSay(s,a,done,()=>{sayMeal.yok=true;try{sayMeal(s,a,done)}finally{sayMeal.yok=false}});return}const txt=hz||(QC[s]&&QC[s][a-1]&&QC[s][a-1][1])||"";const parts=txt.split(/(?<=[.!?;:])\s+/).flatMap(p=>p.length>170?p.split(/(?<=,)\s+/):[p]).filter(x=>x.trim());if(!parts.length){end();return}let vv=trVoice();
   const say=()=>{if(fin||!qPlaying)return;if(k>=parts.length){end();return}const my=++tok;const nx=()=>{if(my!==tok)return;tok++;k++;t0=Date.now();say()};vv=trVoice();const u=new SpeechSynthesisUtterance(parts[k]);if(vv){u.voice=vv;u.lang=vv.lang}else u.lang="tr-TR";u.rate=S.qSet.mrate||.95;u.onstart=()=>{st=true};u.onend=nx;u.onerror=nx;u._nx=nx;cu=u;t0=Date.now();try{speechSynthesis.speak(u)}catch(e){end()}};
   qSpk=true;voiceReady(()=>{t0=Date.now();say()});iv=setInterval(()=>{if(!qPlaying){clearInterval(iv);return}if(qPaused){t0=Date.now();return}if(!st&&Date.now()-t0>2000){if(retry++<1){tok++;try{speechSynthesis.cancel()}catch(e){}t0=Date.now();say();return}$("plT").textContent=qName(s)+" "+a+" · meal sesi çalmadı";end();return}if(st&&!speechSynthesis.speaking&&!speechSynthesis.pending&&Date.now()-t0>1500&&cu)cu._nx()},400)}
 function mlBox(s,a){let mn=$("mlNow");if($("qPage").hidden||(!S.qSet.meal&&(S.qSet.mode||"ar")==="ar")){if(mn)mn.remove();return}if(!mn){mn=document.createElement("div");mn.id="mlNow";mn.className="mlNow";const mp=$("mp");if(mp)mp.after(mn);else return}mn.innerHTML=`<b>${esc(qName(s))} ${a}.</b> ${mHTML(s,a)} <a class="lnk" style="white-space:nowrap" href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a>`}
@@ -1233,35 +1233,63 @@ async function showAyah(s,a){
   const f=document.querySelector(`#qPage .w[data-k^="${s}:${a}:"]`)||mk;if(f){const r=f.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.5)scrollBy({top:r.top-innerHeight*.3,behavior:"smooth"})}
   mlBox(s,a);return true}
 function wordEl(s,a,w){return $("qPage").hidden?document.querySelector(`#a-${s}-${a} .ar .w[data-w="${w}"]`):document.querySelector(`#qPage .w[data-k="${s}:${a}:${w}"]`)}
-/* Arapça + meal: her ayet kendi dosyasından sonuna kadar okunur; meal, cümle tamamlanınca topluca gelir */
-const AY={},AB=new Map();let G=null,gRaf=0;
+/* Durak durak dinleme: durağın ayetleri tek ses dosyasına birleştirilir, arada boşluk kalmaz; meal de durak boyunca tek parça okunur */
+const AY={},GB=new Map();let G=null,gRaf=0;
 async function ayUrl(r,s){const k=r+":"+s;if(AY[k])return AY[k];const R=await fetch(`https://api.quran.com/api/v4/recitations/${r}/by_chapter/${s}?per_page=300&fields=segments`);if(!R.ok)throw 0;const L=(await R.json()).audio_files,o=[];for(const x of L){const u=String(x.url||"");if(!u)throw 0;o[+x.verse_key.split(":")[1]]={u:/^https?:/.test(u)?u:u.startsWith("//")?"https:"+u:"https://verses.quran.com/"+u,g:(x.segments||[]).filter(g=>g.length>=4).map(g=>g.slice(1).map(Number))}}
   if(o.length!==QC[s].length+1||o.slice(1).some(x=>!x))throw 0;return AY[k]=o}
-function ayPre(u){if(!u||AB.has(u))return;AB.set(u,"");fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{AB.set(u,URL.createObjectURL(b));while(AB.size>14){const[k,v]=AB.entries().next().value;AB.delete(k);if(v)setTimeout(()=>URL.revokeObjectURL(v),6e4)}}).catch(()=>AB.delete(u))}
-const aySrc=u=>AB.get(u)||u;
+/* mp3'ün başındaki ve sonundaki etiketleri atar, ses karelerini ve süreyi (ms) verir */
+function mpKes(buf){const b=new Uint8Array(buf),B1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],B2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],SR=[44100,48000,32000],o=[];let i=0,t=0,n=0,et=false;
+  if(b[0]===73&&b[1]===68&&b[2]===51)i=10+((b[6]&127)<<21|(b[7]&127)<<14|(b[8]&127)<<7|b[9]&127);
+  while(i+4<b.length){const v=b[i+1]>>3&3,r=b[i+2]>>4,q=b[i+2]>>2&3;if(b[i]!==255||(b[i+1]&224)!==224||(b[i+1]>>1&3)!==1||v===1||!r||r===15||q===3){i++;continue}
+    const m1=v===3,sr=SR[q]/(m1?1:v===2?2:4),len=Math.floor((m1?144000:72000)*(m1?B1:B2)[r]/sr)+(b[i+2]>>1&1);if(i+len>b.length)break;
+    if(!n&&!et&&/Xing|Info|VBRI/.test(String.fromCharCode(...b.subarray(i+4,i+60)))){et=true;i+=len;continue}
+    o.push(b.subarray(i,i+len));n++;t+=(m1?1152:576)/sr*1000;i+=len}
+  if(!n)throw 0;return{o,t}}
+/* dosyaları birleştirir: {u: adres, off: her birinin başlangıcı (ms)} */
+function gBir(L){const k=L.join("|");if(GB.has(k))return GB.get(k);const p=Promise.all(L.map(u=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject(0)))).then(B=>{const P=[],off=[];let t=0;for(const b of B){const x=mpKes(b);off.push(t);t+=x.t;P.push(...x.o)}return{u:URL.createObjectURL(new Blob(P,{type:"audio/mpeg"})),off,t}});
+  GB.set(k,p);p.catch(()=>GB.delete(k));while(GB.size>8){const[k0,p0]=GB.entries().next().value;GB.delete(k0);p0.then(x=>setTimeout(()=>URL.revokeObjectURL(x.u),18e4)).catch(()=>{})}return p}
 const arN=t=>(t.match(/[\u0621-\u064a\u0671]/g)||[]).length;
-function gList(s,a){const q=QC[s],L=[a];if(S.qSet.gr==="a")return L;let n=arN(q[a-1][0]);for(let b=a+1;b<=q.length;b++){const m=arN(q[b-1][0]);if(!mDup(s,b)&&((n>=60&&/[.!?…]["»)'”’]*$/.test(q[b-2][1].trim()))||n+m>220||L.length>9))break;L.push(b);n+=m}return L}
-async function gPlay(s,a){let U;try{await qSure(s);U=await ayUrl(rid(),s)}catch(e){if(qPlaying)playSure(s,a);return}if(!qPlaying)return;G={s,L:gList(s,a),i:0,U,ar:true};gAr()}
-function gAr(){const g=G;if(!g||!qPlaying)return;if(g.i>=g.L.length){g.ar=false;g.i=0;const n=g.U[g.L[g.L.length-1]+1];if(n)ayPre(n.u);gMl();return}
-  const A=au(),a=g.L[g.i],x=g.U[a],r=S.qSet.rate||1;showAyah(g.s,a).then(ok=>{if(!ok&&G===g&&$("qPage").hidden)qStop()});
-  A.onended=()=>{if(G!==g||!g.ar)return;g.i++;gAr()};A.onerror=()=>{if(G!==g||!g.ar)return;if(AB.get(x.u)){AB.delete(x.u);A.src=x.u;A.play().catch(()=>{});return}$("plT").textContent="Ses için internet gerekiyor"};
-  A.src=aySrc(x.u);A.defaultPlaybackRate=A.playbackRate=r;try{A.preservesPitch=true}catch(e){}A.play().then(()=>{A.playbackRate=S.qSet.rate||1}).catch(e=>{if(G===g&&!(e&&e.name==="AbortError"))needTap(e&&e.name)});
-  if(g.U[a+1])ayPre(g.U[a+1].u);cancelAnimationFrame(gRaf);gRaf=requestAnimationFrame(gTick)}
-function gTick(){const g=G;if(!g||!g.ar)return;gRaf=requestAnimationFrame(gTick);const a=g.L[g.i],x=g.U[a];if(!x)return;const t=au().currentTime*1000,m=x.g.find(z=>t>=z[1]&&t<z[2]),el=m?wordEl(g.s,a,m[0]-1):null,old=document.querySelector(".wc");if(old&&old!==el)old.classList.remove("wc");if(el&&!el.classList.contains("wc"))el.classList.add("wc")}
-function gMl(){const g=G;if(!g||!qPlaying)return;if(g.i>=g.L.length){gEnd();return}const a=g.L[g.i];if(!mDup(g.s,a)&&g.L.length>1)showAyah(g.s,a);sayMeal(g.s,a,()=>{if(G!==g)return;g.i++;gMl()})}
-function gEnd(){const g=G,a=g.L[g.L.length-1]+1;if(a<=QC[g.s].length){g.L=gList(g.s,a);g.i=0;g.ar=true;gAr();return}
-  const s=g.s+1;G=null;if(s<=114&&(!$("qPage").hidden||$("a-"+s+"-1")))gPlay(s,1);else qStop()}
+const MGR={};async function gIdx(){const k=mK();if(MGR[k])return;MGR[k]={};if(k==="o")try{const r=await fetch("o/durak.json");if(r.ok)MGR[k]=await r.json()}catch(e){delete MGR[k]}}
+/* surenin durakları: cümle bitene kadar, 1. ayetten başlayarak hep aynı bölünür */
+function gBol(s){const q=QC[s],R=[];let a=1;while(a<=q.length){let b=a,n=arN(q[a-1][0]);while(b<q.length&&b-a<9){const m=arN(q[b][0]);if(!mDup(s,b+1)&&((n>=60&&/[.!?…]["»)'”’]*$/.test(q[b-1][1].trim()))||n+m>220))break;b++;n+=m}R.push([a,b]);a=b+1}return R}
+function gList(s,a){if(S.qSet.gr==="a"&&!G0.ml)return[a];const[,b]=gBol(s).find(x=>a<=x[1]),L=[];for(let i=a;i<=b;i++)L.push(i);return L}
+const G0={ml:false};
+const mpU=(s,a)=>mK()+"/"+String(s).padStart(3,"0")+String(a).padStart(3,"0")+".mp3";
+async function gPlay(s,a,ml){G0.ml=!!ml;let U=null;try{await qSure(s);await gIdx();if(!ml)U=await ayUrl(rid(),s)}catch(e){if(qPlaying){if(QC[s]&&!ml)$("plT").textContent="Ses için internet gerekiyor";else qStop()}return}if(!qPlaying)return;G={s,L:gList(s,a),U,ar:!ml,ml:!!ml,a:0};ml?gMl():gAr()}
+const gUrls=(g,L)=>L.map(a=>g.U[a].u);
+function gGor(g,a,zor){if(g.a===a&&!zor)return;g.a=a;showAyah(g.s,a).then(ok=>{if(!ok&&G===g&&$("qPage").hidden)qStop()})}
+async function gAr(){const g=G;if(!g||!qPlaying)return;const L=g.L,A=au();g.ar=true;g.a=0;gGor(g,L[0]);let B;try{B=await gBir(gUrls(g,L))}catch(e){if(G===g)$("plT").textContent="Ses için internet gerekiyor";return}
+  if(G!==g||g.L!==L||!qPlaying)return;g.B=B;if(qPaused){g.bek=true;return}
+  A.onended=()=>{if(G===g&&g.ar&&g.B===B)gMl()};A.onerror=()=>{if(G===g)$("plT").textContent="Ses açılamadı. Durdurup yeniden başlat."};
+  A.src=B.u;A.defaultPlaybackRate=A.playbackRate=S.qSet.rate||1;try{A.preservesPitch=true}catch(e){}A.play().then(()=>{A.playbackRate=S.qSet.rate||1}).catch(e=>{if(G===g&&!(e&&e.name==="AbortError"))needTap(e&&e.name)});
+  const n=L[L.length-1]+1;if(n<=QC[g.s].length)gBir(gUrls(g,gList(g.s,n))).catch(()=>{});
+  cancelAnimationFrame(gRaf);gRaf=requestAnimationFrame(gTick)}
+function gTick(){const g=G;if(!g||!g.ar||!g.B)return;gRaf=requestAnimationFrame(gTick);const T=au().currentTime*1000+30;let i=g.L.length-1;while(i>0&&T<g.B.off[i])i--;const a=g.L[i];gGor(g,a);
+  const x=g.U[a],t=T-g.B.off[i],m=x.g.find(z=>t>=z[1]&&t<z[2]),el=m?wordEl(g.s,a,m[0]-1):null,old=document.querySelector(".wc");if(old&&old!==el)old.classList.remove("wc");if(el&&!el.classList.contains("wc"))el.classList.add("wc")}
+/* durağın meali: hazır tek kayıt > ayet kayıtlarının birleşimi > telefonun sesi */
+async function gMl(){const g=G;if(!g||!qPlaying)return;g.ar=false;const L=g.L,s=g.s,a=L[0],son=L[L.length-1],bit=()=>{if(G===g&&g.L===L)gEnd()};let B=null,bas=0;g.a=0;gGor(g,a);
+  if(mHas(s)){const D=L.length>1||S.qSet.gr!=="a"||g.ml?(MGR[mK()]&&MGR[mK()][s]||[]).find(x=>a>=x[0]&&son===x[1]):null;
+    try{if(D){B={u:"o/"+String(s).padStart(3,"0")+String(D[0]).padStart(3,"0")+"-"+String(D[1]).padStart(3,"0")+".mp3",off:D[2].slice(a-D[0]).map(x=>x*1000)};if(a>D[0]){bas=D[3][a-D[0]];B.off[0]=0}}
+      else{const M=L.filter(x=>!mDup(s,x));if(M.length){const b=await gBir(M.map(x=>mpU(s,x)));B={u:b.u,off:L.map(x=>{const i=M.indexOf(x);return i<0?0:b.off[i]})}}}}catch(e){B=null}
+    if(G!==g||g.L!==L||!qPlaying)return}
+  if(B){gMs(g,B,bas,bit,()=>gTts(g,L,bit));return}gTts(g,L,bit)}
+function gTts(g,L,bit){const q=QC[g.s],T=L.filter(x=>!mDup(g.s,x)).map(x=>q[x-1][1].trim()).join(" ");if(!T){bit();return}sayMeal(g.s,L[0],bit,T)}
+function gMs(g,B,bas,done,yok){const A=mA();let fin=false;const end=ok=>{if(fin)return;fin=true;clearTimeout(w);A.onended=A.onerror=A.onplaying=A.ontimeupdate=A.onloadedmetadata=null;mOn=null;qSpk=false;if(!qPlaying||G!==g)return;ok?done():yok()};
+  mOn=()=>{A.pause();end(true)};qSpk=true;const w=setTimeout(()=>end(false),12000);A.onplaying=()=>clearTimeout(w);A.onended=()=>end(true);A.onerror=()=>end(false);
+  A.ontimeupdate=()=>{const T=A.currentTime*1000+150;let i=g.L.length-1;while(i>0&&T<B.off[i])i--;gGor(g,g.L[i])};
+  const git=()=>{if(bas>0&&A.currentTime<bas-.3)try{A.currentTime=bas}catch(e){}};A.onloadedmetadata=git;
+  A.src=B.u;A.playbackRate=A.defaultPlaybackRate=(S.qSet.mrate||.95)/.95;A.play().then(git).catch(e=>{if(e&&e.name==="AbortError")return;end(false)});if(qPaused)A.pause()}
+function gEnd(){const g=G,a=g.L[g.L.length-1]+1;if(a<=QC[g.s].length){g.L=gList(g.s,a);g.ml?gMl():gAr();return}
+  const s=g.s+1,ml=g.ml;G=null;if(s<=114&&(!$("qPage").hidden||$("a-"+s+"-1")))gPlay(s,1,ml);else qStop()}
 async function qPlayFrom(s,a){
   qStop();$("wPop").hidden=true;const mode=S.qSet.mode||"ar";const A=au();
   if(mode==="tr"){trPlay(s,a);return}
   if(mode!=="ml"){A.src=SIL;A.play().catch(()=>{})}if(mode!=="ar")ttsUnlock();
   qPlaying=true;$("qPl").hidden=false;$("plT").textContent="Yükleniyor…";
-  if(mode==="ml"){mlQ=[[s,a]];mlNext();return}
+  if(mode==="ml"){gPlay(s,a,true);return}
   if(mode==="both"){gPlay(s,a);return}
   playSure(s,a);
 }
-async function mlNext(){if(!qPlaying)return;const[s,a]=mlQ.shift()||[];if(!s){qStop();return}const ok=await showAyah(s,a);if(!ok&&$("qPage").hidden){qStop();return}
-  sayMeal(s,a,()=>{const n=a<QC[s].length?[s,a+1]:(s<114?[s+1,1]:null);if(!n){qStop();return}if(n[0]!==s&&!QC[n[0]]){qSure(n[0]).then(()=>{mlQ=[n];mlNext()}).catch(()=>qStop());return}mlQ=[n];mlNext()})}
 async function playSure(s,a){
   let d;try{d=await recData(rid(),s)}catch(e){if(qPlaying){$("plT").textContent="Ses için internet gerekiyor";}return}
   if(!qPlaying)return;try{await qSure(s)}catch(e){}
@@ -1308,9 +1336,9 @@ $("trBk").addEventListener("click",()=>trSkip(-15));$("trFw").addEventListener("
 $("trR").addEventListener("input",()=>{if(TR)TR.drag=true});
 $("trR").addEventListener("change",()=>{if(!TR)return;TR.drag=false;const A=au();if(isFinite(A.duration))try{A.currentTime=A.duration*$("trR").value/1000}catch(e){}});
 function playOne(s,a){qPlayFrom(s,a)}
-$("plPause").addEventListener("click",()=>{const A=au();if(!qPaused){qPaused=true;if(mOn)mA().pause();else if(qSpk)try{speechSynthesis.pause()}catch(e){}else A.pause();$("plPause").textContent="▶"}else{qPaused=false;$("plPause").textContent="❚❚";if(mOn)mA().play().catch(()=>{});else if(qSpk)try{speechSynthesis.resume()}catch(e){}else{if(G)$("plT").textContent=qName(G.s)+" "+G.L[G.i]+". ayet";if(P)$("plT").textContent=qName(P.s)+" "+(P.d.ts[P.i]?P.d.ts[P.i].a:"")+". ayet";A.play().catch(e=>needTap(e&&e.name))}}});
+$("plPause").addEventListener("click",()=>{const A=au();if(!qPaused){qPaused=true;if(mOn)mA().pause();else if(qSpk)try{speechSynthesis.pause()}catch(e){}else A.pause();$("plPause").textContent="▶"}else{qPaused=false;$("plPause").textContent="❚❚";if(mOn)mA().play().catch(()=>{});else if(qSpk)try{speechSynthesis.resume()}catch(e){}else{if(G&&G.bek){G.bek=false;gAr();return}if(G)$("plT").textContent=qName(G.s)+" "+G.a+". ayet";if(P)$("plT").textContent=qName(P.s)+" "+(P.d.ts[P.i]?P.d.ts[P.i].a:"")+". ayet";A.play().catch(e=>needTap(e&&e.name))}}});
 $("plNext").addEventListener("click",()=>{if(TR){qPaused=false;$("plPause").textContent="❚❚";if(TR.s<114)trPlay(TR.s+1,1);else qStop();return}if(qPaused){qPaused=false;$("plPause").textContent="❚❚"}if(mOn){mOn();return}if(qSpk){try{speechSynthesis.cancel()}catch(e){}return}
-  if(G){au().pause();G.i++;gAr();return}
+  if(G){if(!G.ar||!G.B)return;const A=au(),i=G.L.indexOf(G.a);if(i>=0&&i<G.L.length-1){try{A.currentTime=G.B.off[i+1]/1000+.01}catch(e){}A.play().catch(()=>{})}else{A.pause();gMl()}return}
   if(P&&P.d.ts[P.i+1]){const A=au();P.shown=-1;P.i++;P.ready=false;try{A.currentTime=P.d.ts[P.i].f/1000}catch(e){}A.play().catch(()=>{})}else if(P)sureEnd()});
 $("plStop").addEventListener("click",qStop);
 
@@ -1590,9 +1618,10 @@ function ezOff(){if(!EZP)return;EZP=null;cancelAnimationFrame(ezRaf);const b=$("
 async function ezPlay(s,a0,a1,n){
   qStop();const A=au(),me=EZP={n,i:1};A.src=SIL;A.play().catch(()=>{});ezMsg("Yükleniyor…");const b=$("ezPl");if(b)b.textContent="■ Durdur";
   let U=null;try{await qSure(s);U=await ayUrl(rid(),s)}catch(e){}if(EZP!==me)return;
-  if(U){let a=a0;const go=()=>{if(EZP!==me)return;A.src=aySrc(U[a].u);A.defaultPlaybackRate=A.playbackRate=S.qSet.rate||1;A.play().then(()=>{A.playbackRate=S.qSet.rate||1}).catch(e=>{if(EZP===me&&!(e&&e.name==="AbortError")){ezOff();ezMsg("Oynatılamadı. Tekrar ▶'e bas.")}});ayPre(U[a<a1?a+1:a0].u)};
-    A.onerror=()=>{if(EZP===me){ezOff();ezMsg("Ses açılamadı. İnternetini kontrol et.")}};A.onended=()=>{if(EZP!==me)return;if(a<a1){a++;go();return}if(me.i>=me.n){ezOff();ezMsg("Bitti. Şimdi sen oku.");return}me.i++;a=a0;ezMsg(me.i+" / "+me.n+". tekrar");go()};
-    ezMsg(n>1?"1 / "+n+". tekrar":"Dinleniyor…");go();return}
+  if(U){const L=[];for(let a=a0;a<=a1;a++)L.push(U[a].u);let B=null;try{B=await gBir(L)}catch(e){}if(EZP!==me)return;
+    if(B){const go=()=>{A.play().then(()=>{A.playbackRate=S.qSet.rate||1}).catch(e=>{if(EZP===me&&!(e&&e.name==="AbortError")){ezOff();ezMsg("Oynatılamadı. Tekrar ▶'e bas.")}})};
+      A.onerror=()=>{if(EZP===me){ezOff();ezMsg("Ses açılamadı. İnternetini kontrol et.")}};A.onended=()=>{if(EZP!==me)return;if(me.i>=me.n){ezOff();ezMsg("Bitti. Şimdi sen oku.");return}me.i++;ezMsg(me.i+" / "+me.n+". tekrar");try{A.currentTime=0}catch(e){}go()};
+      A.src=B.u;A.defaultPlaybackRate=A.playbackRate=S.qSet.rate||1;ezMsg(n>1?"1 / "+n+". tekrar":"Dinleniyor…");go();return}}
   let d;try{d=await recData(rid(),s)}catch(e){if(EZP===me){ezOff();ezMsg("Dinlemek için internet gerekiyor.")}return}
   if(EZP!==me)return;const x=d.ts.find(t=>t.a===a0),y=d.ts.find(t=>t.a===a1);if(!x||!y){ezOff();ezMsg("Bu ayetin ses kaydı bulunamadı.");return}
   const f=x.f/1000,e=y.t/1000;me.ready=false;const seek=()=>{if(Math.abs(A.currentTime-f)>.15)try{A.currentTime=f}catch(z){}};
