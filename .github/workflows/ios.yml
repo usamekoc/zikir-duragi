@@ -9,7 +9,7 @@ permissions:
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
   paket:
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
