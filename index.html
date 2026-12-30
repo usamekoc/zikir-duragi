@@ -52,6 +52,8 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .sync{font-size:13px;opacity:.75;margin:4px 0 16px}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-bottom:12px}
 @media(min-width:760px){.tabs{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@font-face{font-family:Zarif;font-style:italic;font-weight:500;src:url(q/zarif-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zarif;font-style:italic;font-weight:500;src:url(q/zarif-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
 @font-face{font-family:Hafs;src:url(q/hafs.ttf) format("truetype");font-display:swap}
 .tabs a{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 2px;font-size:13.5px;line-height:1.2;border-radius:12px;color:var(--priInk);text-decoration:none;font-weight:600;background:rgba(255,255,255,.1)}
 .tabs a.on{background:var(--bg);color:var(--ink)}
@@ -426,9 +428,9 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   <p class="small">Doksan dokuz isim, Tirmizî'nin (Daavât 82) rivayet ettiği sıralamaya göredir. Anlamlar kısa açıklamalardır.</p>
 </main>
 
-<style>.tvTop{background:var(--pri);color:var(--priInk);border-radius:16px;padding:18px;margin-top:4px}.tvTop p{font-family:"Noto Serif Display",Georgia,serif;font-size:22px;line-height:1.35;margin:0}.tvTop small{display:block;opacity:.85;margin-top:8px;font-size:14px}.hd{border-left:4px solid var(--pri);padding:6px 0 6px 12px;margin:12px 0;font-size:16px}.hd small{display:block;color:var(--mut);font-size:13px}</style>
+<style>.tvTop{background:var(--pri);color:var(--priInk);border-radius:16px;padding:20px 22px 18px;margin-top:4px;text-align:center}.tvTop p{font:italic 500 20px/1.55 Zarif,Georgia,serif;margin:0 auto;max-width:34em;text-wrap:balance}.tvTop::before,.tvTop p::after{content:"";display:block;width:44px;height:1px;background:currentColor;opacity:.45;margin:0 auto 12px}.tvTop p::after{margin:12px auto 0}.tvTop small{display:block;opacity:.8;margin-top:10px;font-size:13px}.hd{border-left:4px solid var(--pri);padding:6px 0 6px 12px;margin:12px 0;font-size:16px}.hd small{display:block;color:var(--mut);font-size:13px}</style>
 <main class="wrap ts" id="pB" hidden>
-  <div class="tvTop"><p>Yarabbi! Bütün yapmış olduğum günahlardan ben pişmanım. Keşke yapmasaydım. İnşallah bir daha ben yapmayacağım.</p><small>Kalpten pişmanlıkla söylenen bu söz tevbenin özüdür.</small></div>
+  <div class="tvTop"><p>Yarabbi! Bütün yapmış olduğum günahlardan ben pişmanım.<br>Keşke yapmasaydım.<br>İnşallah bir daha ben yapmayacağım.</p><small>Kalpten pişmanlıkla söylenen bu söz tevbenin özüdür.</small></div>
   <div class="acts"><button class="p" id="tvDone">Tevbe ettim</button><span class="small" id="tvInfo" style="align-self:center"></span></div>
 
   <h2 style="font-size:28px;margin-top:18px">Tevbe nedir?</h2>
