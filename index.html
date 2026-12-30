@@ -390,8 +390,8 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
       <button class="ghost" id="qPgT">📖 Sayfa</button><button class="p" id="qAll">▶ Tamamını dinle</button><button class="ghost" id="qSndB" aria-expanded="false">⚙ Ses</button>
     </div>
     <div class="c" id="qSnd" hidden style="margin-top:8px;display:grid;gap:8px">
-      <label>Meal<select id="qSrc"><option value="d">Diyanet İşleri</option><option value="e">Elmalılı Hamdi Yazır (özgün)</option></select></label>
-      <p class="small" style="margin:0">Elmalılı'da altı noktalı eski kelimelere dokununca anlamı çıkar. Hazır olan surelerin meali yapay zekâ sesiyle okunur, diğerlerinde telefonun sesi kullanılır.</p>
+      <label>Meal<select id="qSrc"><option value="o">Dr. Ali Özek ve diğerleri (kolay dil)</option><option value="e">Elmalılı Hamdi Yazır (özgün)</option></select></label>
+      <p class="small" style="margin:0">Ali Özek ve diğerleri: QuranEnc.com, sürüm 1.0.1. Elmalılı'da altı noktalı eski kelimelere dokununca anlamı çıkar. Hazır olan surelerin meali yapay zekâ sesiyle okunur, diğerlerinde telefonun sesi kullanılır.</p>
       <label>Dinleme<select id="qMode"><option value="ar">Arapça</option><option value="tr">Arapça + Türkçe (kayıt, erkek ses)</option><option value="both">Arapça + meal</option><option value="ml">Sadece meal</option></select></label>
       <label>Arapça okuma hızı<select id="qRate"><option value="0.75">Yavaş (0.75×)</option><option value="1">Normal</option><option value="1.25">Hızlı (1.25×)</option><option value="1.5">Çok hızlı (1.5×)</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
       <label>Okuyan hafız<select id="qKari"></select></label>
@@ -437,7 +437,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 
   <h2 style="font-size:28px;margin-top:18px">Tevbe nedir?</h2>
   <p class="lead">Tevbe, günahtan pişman olup Allah'a geri dönmektir. Dil ile söylemekle bitmez; kalp ile, hâl ile ve amel ile yapılır.</p>
-  <div class="ayet">"Ey kendilerine kötülük edip aşırı giden kullarım! Allah'ın rahmetinden ümidinizi kesmeyin. Allah bütün günahları bağışlar."<small>Zümer, 53 (meal)</small></div>
+  <div class="ayet">"Ey kendi nefisleri aleyhine haddi aşan kullarım! Allah'ın rahmetinden ümit kesmeyin! Çünkü Allah bütün günahları bağışlar."<small>Zümer, 53 (meal: Dr. Ali Özek ve diğerleri)</small></div>
   <h3>Tevbenin şartları</h3>
   <ul>
     <li><b>Pişmanlık:</b> Yapılan günahtan dolayı kalpten üzülmek.</li>
@@ -454,10 +454,10 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   <p><b>İmam Rabbânî</b>, Mektûbât'ta tevbe ve inâbeyi manevi yolun ilk adımı sayar; haramlardan kaçınmayı ve kul haklarını ödemeyi tevbenin ayrılmaz parçası olarak vurgular.</p>
 
   <h3>Ayetlerde tevbe</h3>
-  <div class="ayet">"Ey iman edenler! Allah'a içtenlikle (nasuh) tevbe edin."<small>Tahrîm, 8</small></div>
-  <div class="ayet">"Ey müminler! Hepiniz Allah'a tevbe edin ki kurtuluşa eresiniz."<small>Nûr, 31</small></div>
-  <div class="ayet">"Şüphesiz Allah çokça tevbe edenleri ve temizlenenleri sever."<small>Bakara, 222</small></div>
-  <div class="ayet">"Onlar bir kötülük yaptıklarında ya da kendilerine zulmettiklerinde Allah'ı anarak günahlarının bağışlanmasını dilerler. Günahları Allah'tan başka kim bağışlar?"<small>Âl-i İmrân, 135</small></div>
+  <div class="ayet">"Ey iman edenler! Samimi bir tevbe ile Allah'a dönün."<small>Tahrîm, 8</small></div>
+  <div class="ayet">"Ey müminler! Hep birden Allah'a tevbe ediniz ki kurtuluşa eresiniz."<small>Nûr, 31</small></div>
+  <div class="ayet">"Allah çokça tevbe edenleri de sever, temizlenenleri de sever."<small>Bakara, 222</small></div>
+  <div class="ayet">"Yine onlar ki, bir kötülük yaptıklarında, ya da kendilerine zulmettiklerinde Allah'ı hatırlayıp günahlarından dolayı hemen tevbe istiğfar ederler. Zaten günahları Allah’tan başka kim bağışlayabilir ki!"<small>Âl-i İmrân, 135</small></div>
   <h3>Hadislerde tevbe</h3>
   <div class="hd">"Bütün insanlar hata eder; hata edenlerin en hayırlısı tevbe edenlerdir."<small>Tirmizî, Kıyâmet 49; İbn Mâce, Zühd 30</small></div>
   <div class="hd">"Günahından tevbe eden, hiç günah işlememiş gibidir."<small>İbn Mâce, Zühd 30</small></div>
@@ -713,7 +713,7 @@ function norm(o){const b=blank();if(!o||typeof o!=="object")return b;try{o=JSON.
   if(o.rd&&typeof o.rd==="object")for(const k of Object.keys(o.rd).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-90)){const v=o.rd[k];if(v&&typeof v==="object")b.rd[k]={p:Array.isArray(v.p)?v.p.map(Number).filter(x=>x>0&&x<605):[],x:Math.max(0,+v.x||0)}}
   b.ebl=Math.max(0,Math.min(30,+o.ebl||0));b.qV=o.qV==="p"?"p":"s";
   if(o.ez&&typeof o.ez==="object")for(const k in o.ez){const v=o.ez[k];if(/^\d{1,3}:\d{1,3}$/.test(k)&&v&&/^\d{4}-\d\d-\d\d$/.test(v.d))b.ez[k]={l:Math.max(0,Math.min(5,+v.l||0)),d:v.d}}
-  if(Array.isArray(o.eb))b.eb=o.eb.filter(x=>Number.isInteger(x)&&x>=0&&x<28);if(Array.isArray(o.tevbe))b.tevbe=o.tevbe.filter(x=>typeof x==="string").slice(-400);if(o.ua&&typeof o.ua==="object")b.ua={min:Math.max(0,Math.min(120,+o.ua.min||0)),on:!!o.ua.on};if(Array.isArray(o.kbPos))b.kbPos=o.kbPos;if(o.qSet&&typeof o.qSet==="object")b.qSet={src:o.qSet.src==="e"?"e":"d",tec:o.qSet.tec!==false,meal:o.qSet.meal!==false,mode:["ar","ml","both","tr"].includes(o.qSet.mode)?o.qSet.mode:"ar",fz:Math.max(.8,Math.min(1.8,+o.qSet.fz||1)),rate:[.75,1,1.25,1.5,1.75,2].includes(+o.qSet.rate)?+o.qSet.rate:1,kari:String(o.qSet.kari||""),voice:typeof o.qSet.voice==="string"?o.qSet.voice:"",mrate:[.75,.95,1.15,1.35].includes(+o.qSet.mrate)?+o.qSet.mrate:.95};return b}
+  if(Array.isArray(o.eb))b.eb=o.eb.filter(x=>Number.isInteger(x)&&x>=0&&x<28);if(Array.isArray(o.tevbe))b.tevbe=o.tevbe.filter(x=>typeof x==="string").slice(-400);if(o.ua&&typeof o.ua==="object")b.ua={min:Math.max(0,Math.min(120,+o.ua.min||0)),on:!!o.ua.on};if(Array.isArray(o.kbPos))b.kbPos=o.kbPos;if(o.qSet&&typeof o.qSet==="object")b.qSet={src:o.qSet.src==="e"?"e":"o",tec:o.qSet.tec!==false,meal:o.qSet.meal!==false,mode:["ar","ml","both","tr"].includes(o.qSet.mode)?o.qSet.mode:"ar",fz:Math.max(.8,Math.min(1.8,+o.qSet.fz||1)),rate:[.75,1,1.25,1.5,1.75,2].includes(+o.qSet.rate)?+o.qSet.rate:1,kari:String(o.qSet.kari||""),voice:typeof o.qSet.voice==="string"?o.qSet.voice:"",mrate:[.75,.95,1.15,1.35].includes(+o.qSet.mrate)?+o.qSet.mrate:.95};return b}
 function trim(obj,n){const k=Object.keys(obj).sort();while(k.length>n)delete obj[k.shift()]}
 
 try{const l=localStorage.getItem(KEY);if(l)S=norm(JSON.parse(l))}catch(e){}
@@ -1062,8 +1062,8 @@ $("nSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-n]"
 /* ---- Kur'an ---- */
 let QI=null;const QC={};const W={};
 async function qIndex(){if(QI)return QI;QI=await (await fetch("q/index.json")).json();return QI}
-async function qSure(s){if(QC[s])return QC[s];const r=await fetch("q/"+String(s).padStart(3,"0")+".json");if(!r.ok)throw 0;const q=await r.json();
-  if(S.qSet.src==="e"){await mIdx();const p=String(s).padStart(3,"0"),[a,b]=await Promise.all([fetch("e/"+p+".json"),GLO?0:fetch("e/sozluk.json")]);if(!a.ok||(b&&!b.ok))throw 0;if(b){const g=await b.json();GLO={t:g.t,k:Object.entries(g.k).sort((x,y)=>y[0].length-x[0].length)}}const e=await a.json();q.forEach((x,i)=>{x[1]=e[i][0]});q.bas=e.map(x=>x[1])}
+async function qSure(s){if(QC[s])return QC[s];const r=await fetch("q/"+String(s).padStart(3,"0")+".json");if(!r.ok)throw 0;const q=await r.json();await mIdx();
+  if(S.qSet.src==="e"){const p=String(s).padStart(3,"0"),[a,b]=await Promise.all([fetch("e/"+p+".json"),GLO?0:fetch("e/sozluk.json")]);if(!a.ok||(b&&!b.ok))throw 0;if(b){const g=await b.json();GLO={t:g.t,k:Object.entries(g.k).sort((x,y)=>y[0].length-x[0].length)}}const e=await a.json();q.forEach((x,i)=>{x[1]=e[i][0]});q.bas=e.map(x=>x[1])}
   QC[s]=q;return q}
 /* Elmalılı metnindeki eski kelimeler: dokununca açıklama */
 let GLO=null;const glF=w=>{const n=w.replace(/İ/g,"i").replace(/I/g,"ı").toLowerCase().replace(/’/g,"'");if(GLO.t[n])return GLO.t[n];const k=GLO.k.find(x=>n.startsWith(x[0])&&n.length-x[0].length<=8);return k?k[1]:""};
@@ -1134,7 +1134,7 @@ function showReader(title){$("qHome").hidden=true;$("qRead").hidden=false;$("qTi
 function qOpts(){$("qRead").style.setProperty("--fz",S.qSet.fz||1);$("qPage").classList.toggle("notec",!S.qSet.tec);$("qPage").classList.toggle("nomeal",!S.qSet.meal);$("qBody").classList.toggle("notec",!S.qSet.tec);$("qBody").classList.toggle("nomeal",!S.qSet.meal);$("qTec").classList.toggle("on",!!S.qSet.tec);$("qMeal").classList.toggle("on",!!S.qSet.meal);$("qMode").value=S.qSet.mode||"ar";$("qRate").value=String(S.qSet.rate||1);if(!$("qKari").options.length)$("qKari").innerHTML=RECS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join("");$("qKari").value=String(rid());$("qMRate").value=String(S.qSet.mrate||.95)}
 $("qTec").addEventListener("click",()=>{S.qSet.tec=!S.qSet.tec;save();qOpts()});
 $("qMeal").addEventListener("click",()=>{S.qSet.meal=!S.qSet.meal;save();qOpts()});
-$("qSrc").value=S.qSet.src==="e"?"e":"d";$("qSrc").addEventListener("change",()=>{S.qSet.src=$("qSrc").value;save();renderDua();qStop();for(const k in QC)delete QC[k];const y=$("qPage").hidden&&document.querySelector("#qBody .ay"),l=S.qLast,ctx=qCtx;if(y&&!(l&&$("a-"+l.s+"-"+l.a)))openSure(+y.dataset.s,+y.dataset.a);else{qResume();qCtx=ctx}});
+$("qSrc").value=S.qSet.src==="e"?"e":"o";$("qSrc").addEventListener("change",()=>{S.qSet.src=$("qSrc").value;save();renderDua();qStop();for(const k in QC)delete QC[k];const y=$("qPage").hidden&&document.querySelector("#qBody .ay"),l=S.qLast,ctx=qCtx;if(y&&!(l&&$("a-"+l.s+"-"+l.a)))openSure(+y.dataset.s,+y.dataset.a);else{qResume();qCtx=ctx}});
 $("qMode").addEventListener("change",()=>{S.qSet.mode=$("qMode").value;save()});
 $("qRate").addEventListener("change",()=>{S.qSet.rate=+$("qRate").value;au().playbackRate=S.qSet.rate;save()});
 $("qKari").addEventListener("change",()=>{S.qSet.kari=$("qKari").value;save()});
@@ -1209,14 +1209,14 @@ let VOX=null;function trVoice(){if(VOX)return VOX;const L=trVoices();if(!L.lengt
 function voiceReady(cb){if(trVoice()){cb();return}let done=false;const go=()=>{if(done)return;done=true;cb()};try{speechSynthesis.addEventListener("voiceschanged",()=>{VOX=null;go()},{once:true});speechSynthesis.getVoices()}catch(e){}setTimeout(go,1500)}
 function fillVoices(){const sel=$("qVoice");if(!sel)return;const L=trVoices();if(!L.length){sel.innerHTML=`<option value="">Cem (telefonda indirilmeli)</option>`;return}const cur=trVoice();sel.innerHTML=L.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}</option>`).join("");if(cur)sel.value=cur.voiceURI}
 try{speechSynthesis.addEventListener("voiceschanged",fillVoices)}catch(e){}
-/* Elmalılı mealinin hazır ses kayıtları (m/SSSAAA.mp3); MI: kaydı hazır sureler */
-let MI=null,mEl=null,mOn=null;const mA=()=>mEl||(mEl=new Audio());
-const mHas=s=>!!(QC[s]&&QC[s].bas&&MI&&MI.includes(s));
-async function mIdx(){if(MI)return;try{const r=await fetch("m/index.json");if(r.ok)MI=await r.json()}catch(e){}}
+/* Meallerin hazır ses kayıtları (Elmalılı m/, Özek o/ SSSAAA.mp3); MI: kaydı hazır sureler */
+const MI={},mK=()=>S.qSet.src==="e"?"m":"o";let mEl=null,mOn=null;const mA=()=>mEl||(mEl=new Audio());
+const mHas=s=>!!(QC[s]&&MI[mK()]&&MI[mK()].includes(s));
+async function mIdx(){const k=mK();if(MI[k])return;try{const r=await fetch(k+"/index.json");if(r.ok)MI[k]=await r.json()}catch(e){}}
 function mSay(s,a,done,yok){const A=mA();let fin=false;const end=ok=>{if(fin)return;fin=true;clearTimeout(w);A.onended=A.onerror=A.onplaying=null;mOn=null;qSpk=false;if(!qPlaying)return;ok?done():yok()};
   mOn=()=>{A.pause();end(true)};qSpk=true;const w=setTimeout(()=>end(false),12000);A.onplaying=()=>clearTimeout(w);A.onended=()=>end(true);A.onerror=()=>end(false);
-  A.src="m/"+String(s).padStart(3,"0")+String(a).padStart(3,"0")+".mp3";A.playbackRate=A.defaultPlaybackRate=(S.qSet.mrate||.95)/.95;A.play().catch(e=>{if(e&&e.name==="AbortError")return;end(false)})}
-function ttsUnlock(){if(S.qSet.src==="e"){try{const A=mA();A.src=SIL;A.play().catch(()=>{})}catch(e){}}try{const u=new SpeechSynthesisUtterance("a");u.volume=0;u.rate=2;u.lang="tr-TR";speechSynthesis.speak(u)}catch(e){}}
+  A.src=mK()+"/"+String(s).padStart(3,"0")+String(a).padStart(3,"0")+".mp3";A.playbackRate=A.defaultPlaybackRate=(S.qSet.mrate||.95)/.95;A.play().catch(e=>{if(e&&e.name==="AbortError")return;end(false)})}
+function ttsUnlock(){try{const A=mA();A.src=SIL;A.play().catch(()=>{})}catch(e){}try{const u=new SpeechSynthesisUtterance("a");u.volume=0;u.rate=2;u.lang="tr-TR";speechSynthesis.speak(u)}catch(e){}}
 function sayMeal(s,a,done){let fin=false,iv=0,k=0,st=false,t0=Date.now(),cu=null,tok=0,retry=0;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}const end=()=>{if(fin)return;fin=true;clearInterval(iv);qSpk=false;if(qPlaying)done()};
   if(mDup(s,a)){end();return}if(mHas(s)&&!sayMeal.yok){clearInterval(iv);mSay(s,a,done,()=>{sayMeal.yok=true;try{sayMeal(s,a,done)}finally{sayMeal.yok=false}});return}const txt=(QC[s]&&QC[s][a-1]&&QC[s][a-1][1])||"";const parts=txt.split(/(?<=[.!?;:])\s+/).flatMap(p=>p.length>170?p.split(/(?<=,)\s+/):[p]).filter(x=>x.trim());if(!parts.length){end();return}let vv=trVoice();
   const say=()=>{if(fin||!qPlaying)return;if(k>=parts.length){end();return}const my=++tok;const nx=()=>{if(my!==tok)return;tok++;k++;t0=Date.now();say()};vv=trVoice();const u=new SpeechSynthesisUtterance(parts[k]);if(vv){u.voice=vv;u.lang=vv.lang}else u.lang="tr-TR";u.rate=S.qSet.mrate||.95;u.onstart=()=>{st=true};u.onend=nx;u.onerror=nx;u._nx=nx;cu=u;t0=Date.now();try{speechSynthesis.speak(u)}catch(e){end()}};
@@ -1336,7 +1336,7 @@ $("qPage").addEventListener("click",async e=>{
   const w=e.target.closest(".mp .w");if(w){const[s,a,i]=w.dataset.k.split(":").map(Number);wordPop(s,a,i,w);return}
   const b=e.target.closest(".mk");if(!b)return;const[s,a]=b.dataset.k.split(":").map(Number);const p=$("wPop");p.hidden=false;p.innerHTML=`<p class="tl">Yükleniyor…</p>`;
   try{const d=await qSure(s);p.innerHTML=`<p style="font-weight:700;text-align:center;margin:0 0 6px">${esc(qName(s))}, ${a}. ayet</p><p class="m" style="font-size:17px">${esc(d[a-1][1])}</p>
-  <div class="acts" style="justify-content:center"><button class="p" id="mkPlay">▶ Buradan itibaren dinle</button><a class="ghost" style="padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)" href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button class="ghost" id="mkOpen">Ayet görünümünde aç</button><button class="ghost" id="wClose">Kapat</button></div><p class="small" style="text-align:center">Meal: Diyanet İşleri</p>`;
+  <div class="acts" style="justify-content:center"><button class="p" id="mkPlay">▶ Buradan itibaren dinle</button><a class="ghost" style="padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)" href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button class="ghost" id="mkOpen">Ayet görünümünde aç</button><button class="ghost" id="wClose">Kapat</button></div><p class="small" style="text-align:center">Meal: ${S.qSet.src==="e"?"Elmalılı Hamdi Yazır (özgün)":"Dr. Ali Özek ve diğerleri · QuranEnc.com 1.0.1"}</p>`;
   $("wClose").onclick=()=>{p.hidden=true};$("mkOpen").onclick=()=>{p.hidden=true;pageMode(false);qCtx=null;openSure(s,a)};
   $("mkPlay").onclick=()=>{p.hidden=true;qPlayFrom(s,a)};
   }catch(err){p.innerHTML=`<p class="tl">Meal yüklenemedi.</p><div class="acts" style="justify-content:center"><button class="ghost" id="wClose">Kapat</button></div>`;$("wClose").onclick=()=>{p.hidden=true}}});
@@ -1777,7 +1777,7 @@ function renderDua(){
   $("bDua").innerHTML=`<h3>Günün duası</h3>${bDuaBlock(a,"Ayetten")}${hd?`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0 4px">`+bDuaBlock(hd,"Hadisten"):""}<p class="r" style="margin-top:10px"><a href="#kitap" data-kit="du">Tüm dualar</a></p>`;
   const L=dSegV==="h"?HDUA:DUA,t=pick(L);
   $("duaList").innerHTML=L?duaHTML(t,true,dSegV==="h"?"Hadisten":"Ayetten")+L.filter(x=>x!==t).map(x=>duaHTML(x)).join(""):`<p class="small">Yüklenemedi.</p>`;
-  $("dSrc").textContent=dSegV==="h"?"Hadis duaları Kütüb-i Sitte'deki rivayetlerden seçilmiştir; Türkçe anlamlar sadeleştirilmiştir. Kaynaklar her duanın altında yazılıdır.":"Arapça metin: Kur'an-ı Kerim (Hafs rivayeti). Meal: "+(S.qSet.src==="e"?"Elmalılı Hamdi Yazır (özgün).":"Diyanet İşleri Başkanlığı meali (Tanzil.net üzerinden).");
+  $("dSrc").textContent=dSegV==="h"?"Hadis duaları Kütüb-i Sitte'deki rivayetlerden seçilmiştir; Türkçe anlamlar sadeleştirilmiştir. Kaynaklar her duanın altında yazılıdır.":"Arapça metin: Kur'an-ı Kerim (Hafs rivayeti). Meal: "+(S.qSet.src==="e"?"Elmalılı Hamdi Yazır (özgün).":"Dr. Ali Özek ve diğerleri (QuranEnc.com, sürüm 1.0.1).");
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-kit]");if(a){const b=document.querySelector(`#sTabs [data-s="${a.dataset.kit}"]`);if(b)b.click()}});
 const rdDay=d=>S.rd[d||today()]||{p:[],x:0};const rdN=d=>{const v=rdDay(d);return v.p.length+v.x};
