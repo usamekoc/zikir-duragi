@@ -194,22 +194,28 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .vkList div span{display:block;font-size:14px;color:var(--mut)}.vkList div b{font-size:22px;font-variant-numeric:tabular-nums}
 .vkList div.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .vkPick{display:grid;gap:10px;margin-top:14px}
+.vkCt,.vkDy{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}.vkCt::-webkit-scrollbar,.vkDy::-webkit-scrollbar{display:none}
+.vkCt button,.vkDy button{flex:none;min-height:44px;border-radius:99px;padding:0 14px;background:var(--track);color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}
+.vkCt button.on,.vkDy button.on{background:var(--pri);color:var(--priInk)}.vkCt button.del{background:var(--acc);color:#fff}
+.vkDy button{border-radius:12px;padding:6px 12px;line-height:1.25;font-size:14px}.vkDy button small{display:block;font-weight:400;font-size:13px}
+.vkList div em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px;white-space:nowrap}
 .small{font-size:13px;color:var(--mut);margin-top:12px}
 </style>
 <main class="wrap vk" id="pT" hidden>
   <div class="vkTop">
     <div class="vkLoc" id="vkLoc"><b>Konum seçilmedi</b>İl ve ilçeni seç</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="ghost" id="vkAuto">📍 Konumumu bul</button><button class="ghost" id="vkChange">Konumu değiştir</button></div>
+    <button class="ghost" id="vkEdit" hidden>Düzenle</button>
   </div>
+  <div class="vkCt" id="vkCt" role="group" aria-label="Şehirler"></div>
   <div id="vkBody"></div>
   <div class="vkPick c" id="vkPick" hidden>
-    <h3>İl ve ilçe seç</h3>
+    <h3>Şehir ekle</h3>
     <label>İl<select id="vkIl"><option value="">Yükleniyor…</option></select></label>
     <label>İlçe<select id="vkIlce" disabled><option value="">Önce il seç</option></select></label>
     <div class="acts" style="margin-top:0"><button class="p" id="vkSave" disabled>Kaydet</button><button class="ghost" id="vkCancel">Vazgeç</button></div>
     <p class="small" id="vkMsg"></p>
   </div>
-  <p class="small">Vakitler Diyanet İşleri Başkanlığı'nın aylık vakit tablosundan alınır (ezanvakti.emushaf.net üzerinden). İnternet varken bir ay ilerisi kaydedilir; sonra internetsiz de görünür.</p>
+  <p class="small">Vakitler Diyanet İşleri Başkanlığı'nın aylık vakit tablosundan alınır (ezanvakti.emushaf.net üzerinden). İnternet varken bir ay ilerisi kaydedilir; sonra internetsiz de görünür. Hava durumu: <a href="https://open-meteo.com/">Open-Meteo.com</a> tahminidir (CC BY 4.0).</p>
 
   <style>
   .bk{margin-top:16px}
@@ -700,7 +706,8 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
 const V=[["sabah","Sabah"],["ogle","Öğle"],["ikindi","İkindi"],["aksam","Akşam"],["yatsi","Yatsı"],["vitir","Vitir"]];
 const PRE=[["Estağfirullah",100],["Salavat-ı şerife",100],["Sübhanallah",33],["Elhamdülillah",33],["Allahu ekber",33],["Kelime-i tevhid",100],["İhlas suresi",11],["Yasin-i şerif",1]];
 const KEY="kaza-takip-v1";
-const blank=()=>({debt:Object.fromEntries(V.map(v=>[v[0],0])),done:Object.fromEntries(V.map(v=>[v[0],0])),vitir:true,log:[],daily:{},calc:{},virds:[],vd:{},oruc:{debt:0,done:0,last:""},calcO:{},loc:null,np:{},hatims:[],qLast:null,qPage:0,iyi:{},ortak:[],hName:"",uid:"",locAuto:false,eb:[],ebl:0,goal:null,rd:{},qV:"s",ez:{},tevbe:[],ua:{min:15,on:false},kbPos:null,qSet:{tec:true,meal:true,mode:"ar"}});
+const locN=l=>{const r={il:String(l.il||""),ilAd:String(l.ilAd||""),ilce:String(l.ilce),ilceAd:String(l.ilceAd||"")};if(isFinite(l.lat)&&isFinite(l.lon)&&l.lat!=null){r.lat=+l.lat;r.lon=+l.lon}return r};
+const blank=()=>({locs:[],debt:Object.fromEntries(V.map(v=>[v[0],0])),done:Object.fromEntries(V.map(v=>[v[0],0])),vitir:true,log:[],daily:{},calc:{},virds:[],vd:{},oruc:{debt:0,done:0,last:""},calcO:{},loc:null,np:{},hatims:[],qLast:null,qPage:0,iyi:{},ortak:[],hName:"",uid:"",locAuto:false,eb:[],ebl:0,goal:null,rd:{},qV:"s",ez:{},tevbe:[],ua:{min:15,on:false},kbPos:null,qSet:{tec:true,meal:true,mode:"ar"}});
 let S=blank(),ref=null,ready=false,writing=false,pending=false,editId=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -709,7 +716,7 @@ const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Strin
 const today=()=>ds(new Date());
 const parse=s=>{if(!s)return null;const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const act=()=>V.filter(v=>S.vitir||v[0]!=="vitir");
-function norm(o){const b=blank();if(!o||typeof o!=="object")return b;try{o=JSON.parse(JSON.stringify(o))}catch(e){return b}if(o.vitir!==undefined)b.vitir=!!o.vitir;if(o.calc&&typeof o.calc==="object")b.calc=o.calc;for(const[k]of V){b.debt[k]=Math.max(0,+((o.debt||{})[k])||0);b.done[k]=Math.max(0,+((o.done||{})[k])||0)}b.log=Array.isArray(o.log)?o.log.slice(0,40):[];b.daily=o.daily&&typeof o.daily==="object"?o.daily:{};b.virds=Array.isArray(o.virds)?o.virds.filter(v=>v&&v.id).map(v=>({id:String(v.id),name:String(v.name||"Vird"),count:Math.max(1,+v.count||1)})):[];b.vd=o.vd&&typeof o.vd==="object"?o.vd:{};if(o.oruc&&typeof o.oruc==="object")b.oruc={debt:Math.max(0,+o.oruc.debt||0),done:Math.max(0,+o.oruc.done||0),last:typeof o.oruc.last==="string"?o.oruc.last:""};if(o.calcO&&typeof o.calcO==="object")b.calcO=o.calcO;if(o.loc&&typeof o.loc==="object"&&o.loc.ilce)b.loc={il:String(o.loc.il||""),ilAd:String(o.loc.ilAd||""),ilce:String(o.loc.ilce),ilceAd:String(o.loc.ilceAd||"")};if(o.np&&typeof o.np==="object")b.np=o.np;if(Array.isArray(o.hatims))b.hatims=o.hatims.filter(x=>x&&x.id&&Array.isArray(x.juz)).map(x=>({id:String(x.id),name:String(x.name||"Hatim"),start:String(x.start||today()),juz:Array.from({length:30},(_,i)=>!!x.juz[i]),pos:x.pos&&x.pos.s?{s:+x.pos.s,a:+x.pos.a}:null}));if(o.qLast&&o.qLast.s)b.qLast={s:+o.qLast.s,a:+o.qLast.a};if(o.qPage>0&&o.qPage<=604)b.qPage=o.qPage|0;if(o.iyi&&typeof o.iyi==="object")b.iyi=o.iyi;if(Array.isArray(o.ortak))b.ortak=o.ortak.filter(x=>x&&/^[a-z0-9]{4,12}$/.test(x.id)).map(x=>({id:x.id,name:String(x.name||"Ortak hatim").slice(0,60)}));if(typeof o.hName==="string")b.hName=o.hName.slice(0,40);if(typeof o.uid==="string")b.uid=o.uid;b.locAuto=!!o.locAuto;
+function norm(o){const b=blank();if(!o||typeof o!=="object")return b;try{o=JSON.parse(JSON.stringify(o))}catch(e){return b}if(o.vitir!==undefined)b.vitir=!!o.vitir;if(o.calc&&typeof o.calc==="object")b.calc=o.calc;for(const[k]of V){b.debt[k]=Math.max(0,+((o.debt||{})[k])||0);b.done[k]=Math.max(0,+((o.done||{})[k])||0)}b.log=Array.isArray(o.log)?o.log.slice(0,40):[];b.daily=o.daily&&typeof o.daily==="object"?o.daily:{};b.virds=Array.isArray(o.virds)?o.virds.filter(v=>v&&v.id).map(v=>({id:String(v.id),name:String(v.name||"Vird"),count:Math.max(1,+v.count||1)})):[];b.vd=o.vd&&typeof o.vd==="object"?o.vd:{};if(o.oruc&&typeof o.oruc==="object")b.oruc={debt:Math.max(0,+o.oruc.debt||0),done:Math.max(0,+o.oruc.done||0),last:typeof o.oruc.last==="string"?o.oruc.last:""};if(o.calcO&&typeof o.calcO==="object")b.calcO=o.calcO;if(o.loc&&typeof o.loc==="object"&&o.loc.ilce)b.loc=locN(o.loc);if(o.locL&&o.locL.ilce)b.locL=locN(o.locL);if(Array.isArray(o.locs))b.locs=o.locs.filter(x=>x&&x.ilce).slice(0,5).map(locN);else if(b.loc&&!o.locAuto)b.locs=[locN(o.loc)];if(o.np&&typeof o.np==="object")b.np=o.np;if(Array.isArray(o.hatims))b.hatims=o.hatims.filter(x=>x&&x.id&&Array.isArray(x.juz)).map(x=>({id:String(x.id),name:String(x.name||"Hatim"),start:String(x.start||today()),juz:Array.from({length:30},(_,i)=>!!x.juz[i]),pos:x.pos&&x.pos.s?{s:+x.pos.s,a:+x.pos.a}:null}));if(o.qLast&&o.qLast.s)b.qLast={s:+o.qLast.s,a:+o.qLast.a};if(o.qPage>0&&o.qPage<=604)b.qPage=o.qPage|0;if(o.iyi&&typeof o.iyi==="object")b.iyi=o.iyi;if(Array.isArray(o.ortak))b.ortak=o.ortak.filter(x=>x&&/^[a-z0-9]{4,12}$/.test(x.id)).map(x=>({id:x.id,name:String(x.name||"Ortak hatim").slice(0,60)}));if(typeof o.hName==="string")b.hName=o.hName.slice(0,40);if(typeof o.uid==="string")b.uid=o.uid;b.locAuto=!!o.locAuto;
   if(o.goal&&typeof o.goal==="object"&&+o.goal.n>0)b.goal={n:Math.max(1,Math.min(60,Math.round(+o.goal.n))),pg:Math.max(0,Math.min(604,+o.goal.pg||0))};
   if(o.rd&&typeof o.rd==="object")for(const k of Object.keys(o.rd).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-90)){const v=o.rd[k];if(v&&typeof v==="object")b.rd[k]={p:Array.isArray(v.p)?v.p.map(Number).filter(x=>x>0&&x<605):[],x:Math.max(0,+v.x||0)}}
   b.ebl=Math.max(0,Math.min(30,+o.ebl||0));b.qV=o.qV==="p"?"p":"s";
@@ -934,6 +941,7 @@ $("oMSave").addEventListener("click",()=>{S.oruc.debt=Math.max(0,Math.round(+$("
 const VK="zd-vakit",API="https://ezanvakti.emushaf.net";
 const NAMES=[["Imsak","İmsak"],["Gunes","Güneş"],["Ogle","Öğle"],["Ikindi","İkindi"],["Aksam","Akşam"],["Yatsi","Yatsı"]];
 let VD=null,vkErr="";try{VD=JSON.parse(localStorage.getItem(VK)||"null")}catch(e){VD=null}
+const lsG=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};if(S.loc&&(!VD||VD.ilce!==S.loc.ilce))VD=lsG(VK+"-"+S.loc.ilce);
 const dmy=d=>String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
 const dayRow=d=>VD&&Array.isArray(VD.days)?VD.days.find(x=>x.MiladiTarihKisa===dmy(d)):null;
 const toMin=s=>{const[a,b]=String(s).split(":").map(Number);return a*60+b};
@@ -942,23 +950,46 @@ async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.stat
 async function fetchVakit(force){
   if(!S.loc||!S.loc.ilce)return;
   const need=force||!VD||VD.ilce!==S.loc.ilce||!dayRow(new Date())||!dayRow(new Date(Date.now()+5*864e5));if(!need)return;
-  try{const j=await getJSON(API+"/vakitler/"+encodeURIComponent(S.loc.ilce));if(!Array.isArray(j)||!j.length)throw 0;
-    VD={ilce:S.loc.ilce,src:"diyanet",at:Date.now(),days:j.map(x=>({MiladiTarihKisa:x.MiladiTarihKisa,Hicri:x.HicriTarihUzun,Imsak:x.Imsak,Gunes:x.Gunes,Ogle:x.Ogle,Ikindi:x.Ikindi,Aksam:x.Aksam,Yatsi:x.Yatsi}))};vkErr="";
+  const L0=S.loc;
+  try{const j=await getJSON(API+"/vakitler/"+encodeURIComponent(L0.ilce));if(!Array.isArray(j)||!j.length)throw 0;if(!S.loc||S.loc.ilce!==L0.ilce)return;
+    VD={ilce:L0.ilce,src:"diyanet",at:Date.now(),days:j.map(x=>({MiladiTarihKisa:x.MiladiTarihKisa,Hicri:x.HicriTarihUzun,Imsak:x.Imsak,Gunes:x.Gunes,Ogle:x.Ogle,Ikindi:x.Ikindi,Aksam:x.Aksam,Yatsi:x.Yatsi}))};vkErr="";
   }catch(e){
     try{const d=new Date(),out=[];
-      for(const m of[0,1]){const x=new Date(d.getFullYear(),d.getMonth()+m,1);const j=await getJSON(`https://api.aladhan.com/v1/calendarByCity/${x.getFullYear()}/${x.getMonth()+1}?city=${encodeURIComponent(S.loc.ilAd||"")}&country=Turkey&method=13`);
+      for(const m of[0,1]){const x=new Date(d.getFullYear(),d.getMonth()+m,1);const j=await getJSON(`https://api.aladhan.com/v1/calendarByCity/${x.getFullYear()}/${x.getMonth()+1}?city=${encodeURIComponent(L0.ilAd||"")}&country=Turkey&method=13`);
         for(const y of j.data){const t=y.timings,c=s=>String(s).slice(0,5),h=y.date.hijri;out.push({MiladiTarihKisa:y.date.gregorian.date.split("-").join("."),Hicri:h.day+"."+h.month.number+"."+h.year,Imsak:c(t.Fajr),Gunes:c(t.Sunrise),Ogle:c(t.Dhuhr),Ikindi:c(t.Asr),Aksam:c(t.Maghrib),Yatsi:c(t.Isha)})}}
-      VD={ilce:S.loc.ilce,src:"hesap",at:Date.now(),days:out};vkErr="";
+      if(!S.loc||S.loc.ilce!==L0.ilce)return;VD={ilce:L0.ilce,src:"hesap",at:Date.now(),days:out};vkErr="";
     }catch(e2){vkErr="Vakitler alınamadı. İnternete bağlanınca kendiliğinden yenilenir.";renderT();return}
   }
-  try{localStorage.setItem(VK,JSON.stringify(VD))}catch(e){}
+  lsS(VK,VD);lsS(VK+"-"+VD.ilce,VD);
   renderT();uaPlan();
 }
+const locAd=L=>L.ilceAd===L.ilAd?L.ilAd:L.ilceAd;
+let vkDay=0,vkEd=false;
+/* ---- hava durumu (Open-Meteo) ---- */
+let HV=null,hvBusy="";
+const HVK=(c,g)=>c===0?[g?"☀️":"🌙","Açık"]:c<=2?[g?"🌤️":"🌙","Az bulutlu"]:c===3?["☁️","Bulutlu"]:c<=48?["🌫️","Sisli"]:c<=57?["🌦️","Çiseleme"]:c<=67?["🌧️","Yağmurlu"]:c<=77?["🌨️","Karlı"]:c<=82?["🌧️","Sağanak"]:c<=86?["🌨️","Kar sağanağı"]:["⛈️","Gök gürültülü"];
+const isoG=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return ds(d)};
+function hvAt(gun,saat){if(!HV||!S.loc||HV.ilce!==S.loc.ilce)return null;const m=Math.round(toMin(saat)/60),i=HV.t.indexOf(gun+"T"+String(Math.min(23,m)).padStart(2,"0")+":00");if(i<0||HV.s[i]==null)return null;const[e,ad]=HVK(HV.c[i],HV.g[i]);return{e,ad,d:Math.round(HV.s[i]),y:HV.y[i]||0}}
+function hvGun(gun){if(!HV||!S.loc||HV.ilce!==S.loc.ilce)return null;const i=HV.gt.indexOf(gun);if(i<0||HV.gx[i]==null)return null;const[e,ad]=HVK(HV.gc[i],1);return{e,ad,x:Math.round(HV.gx[i]),n:Math.round(HV.gn[i]),y:HV.gy[i]||0}}
+async function locKoor(L){if(L.lat!=null)return true;const ara=async(ad,il)=>{const j=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ad)}&count=20&language=tr&countryCode=TR`);return(j.results||[]).find(x=>trKey(x.admin1)===trKey(il)||trKey(x.name)===trKey(il))};
+  const r=await ara(L.ilceAd,L.ilAd)||await ara(L.ilAd,L.ilAd);if(!r)return false;L.lat=+r.latitude.toFixed(2);L.lon=+r.longitude.toFixed(2);for(const x of S.locs)if(x.ilce===L.ilce){x.lat=L.lat;x.lon=L.lon}save();return true}
+async function fetchHava(){const L=S.loc;if(!L||hvBusy===L.ilce)return;if(!HV||HV.ilce!==L.ilce){const o=lsG("zd-hava-"+L.ilce);HV=o&&Array.isArray(o.t)&&Array.isArray(o.gt)?o:null;if(HV)renderT()}
+  if(HV&&Date.now()-HV.at<36e5)return;hvBusy=L.ilce;
+  try{if(!await locKoor(L))return;const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul&forecast_days=7`);const u=j.hourly,g=j.daily;
+    const N={ilce:L.ilce,at:Date.now(),t:u.time,s:u.temperature_2m,c:u.weather_code,y:u.precipitation_probability,g:u.is_day,gt:g.time,gc:g.weather_code,gx:g.temperature_2m_max,gn:g.temperature_2m_min,gy:g.precipitation_probability_max};lsS("zd-hava-"+L.ilce,N);if(S.loc&&S.loc.ilce===L.ilce){HV=N;renderT()}
+  }catch(e){}finally{if(hvBusy===L.ilce)hvBusy=""}}
+/* ---- kayıtlı şehirler (en çok 5) ve canlı konum ---- */
+function vkSec(L,auto){const ay=S.loc&&S.loc.ilce===L.ilce;S.loc=locN(L);S.locAuto=!!auto;save();$("vkPick").hidden=true;vkErr="";vkDay=0;if(!ay||!VD||VD.ilce!==L.ilce)VD=lsG(VK+"-"+L.ilce);renderT();fetchVakit();fetchHava();uaPlan()}
+function renderCt(){const L=S.loc,q=S.locs||[];if(!q.length)vkEd=false;
+  $("vkCt").innerHTML=`<button data-ct="oto" class="${L&&S.locAuto?"on":""}">📍 ${S.locAuto&&L?esc(locAd(L)):"Canlı konum"}</button>`+q.map((x,i)=>vkEd?`<button data-ctx="${i}" class="del" aria-label="${esc(locAd(x))} sil">✕ ${esc(locAd(x))}</button>`:`<button data-ct="${i}" class="${L&&!S.locAuto&&L.ilce===x.ilce?"on":""}">${esc(locAd(x))}</button>`).join("")+(q.length<5&&!vkEd?`<button data-ct="ekle">＋ Şehir ekle</button>`:"");
+  $("vkEdit").hidden=!q.length;$("vkEdit").textContent=vkEd?"Bitti":"Düzenle"}
+$("vkEdit").addEventListener("click",()=>{vkEd=!vkEd;renderCt()});
+$("vkCt").addEventListener("click",e=>{let b;if(b=e.target.closest("[data-ctx]")){const x=S.locs.splice(+b.dataset.ctx,1)[0];save();if(x&&S.loc&&!S.locAuto&&S.loc.ilce===x.ilce&&S.locs.length){vkSec(S.locs[0]);return}renderCt();return}
+  if(!(b=e.target.closest("[data-ct]")))return;const k=b.dataset.ct;if(k==="ekle"){openPick();return}if(k==="oto"){if(S.locL&&!S.locAuto)vkSec(S.locL,true);autoLoc(false);return}vkSec(S.locs[+k])});
 function renderT(){
-  const L=S.loc;
-  $("vkLoc").innerHTML=L?(L.ilceAd===L.ilAd?`<b>${esc(L.ilAd)}</b>Merkez`:`<b>${esc(L.ilceAd)}</b>${esc(L.ilAd)}`):`<b>Konum seçilmedi</b>İl ve ilçeni seç`;
-  $("vkChange").textContent=L?"Konumu değiştir":"Konum seç";
-  if(!L){$("vkBody").innerHTML=`<div class="c empty" style="margin-top:14px">Namaz vakitlerini görmek için il ve ilçeni seç.</div>`;return}
+  const L=S.loc;renderCt();
+  $("vkLoc").innerHTML=L?(L.ilceAd===L.ilAd?`<b>${esc(L.ilAd)}</b>Merkez`:`<b>${esc(L.ilceAd)}</b>${esc(L.ilAd)}`)+(S.locAuto?" · canlı konum":""):`<b>Konum seçilmedi</b>Canlı konumu aç ya da şehir ekle`;
+  if(!L){$("vkBody").innerHTML=`<div class="c empty" style="margin-top:14px">Namaz vakitlerini görmek için konumunu aç ya da şehir ekle.</div>`;return}
   const now=new Date(),row=VD&&VD.ilce===L.ilce?dayRow(now):null;
   if(!row){$("vkBody").innerHTML=`<div class="c empty" style="margin-top:14px">${vkErr||"Vakitler yükleniyor…"}</div>`;return}
   const nm=now.getHours()*60+now.getMinutes(),mins=NAMES.map(([k])=>toMin(row[k]));
@@ -966,17 +997,24 @@ function renderT(){
   if(ni<0){nextRow=dayRow(new Date(Date.now()+864e5))||row;ni=0}
   let left=toMin(nextRow[NAMES[ni][0]])-nm;if(left<=0)left+=1440;
   const lt=Math.floor(left/60)?Math.floor(left/60)+" sa "+(left%60)+" dk":left+" dk";
-  $("vkBody").innerHTML=`<p class="small" style="margin:12px 0 0">${now.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}${row.Hicri?" · "+esc(row.Hicri):""}</p>
-  <div class="vkNext"><div class="t">${NAMES[ni][1]} vaktine kalan</div><div class="n">${lt}</div><div class="t">${NAMES[ni][1]}: ${esc(nextRow[NAMES[ni][0]])}</div></div>
-  <div class="vkList">${NAMES.map(([k,n],i)=>`<div class="${i===cur?"now":""}"><span>${n}</span><b>${esc(row[k])}</b></div>`).join("")}</div>
+  const gd=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return d},D=[];for(let n=0;n<7;n++)if(dayRow(gd(n)))D.push(n);if(!D.includes(vkDay))vkDay=0;
+  const sel=gd(vkDay),sr=dayRow(sel),iso=isoG(vkDay),hn=hvAt(isoG(0),String(now.getHours()).padStart(2,"0")+":00"),hg=hvGun(iso);
+  const gAd=n=>n===0?"Bugün":n===1?"Yarın":gd(n).toLocaleDateString("tr-TR",{weekday:"short"})+" "+gd(n).getDate();
+  const sx=$("vkBody").querySelector(".vkDy"),sl=sx?sx.scrollLeft:0;
+  $("vkBody").innerHTML=`<div class="vkNext"><div class="t">${NAMES[ni][1]} vaktine kalan</div><div class="n">${lt}</div><div class="t">${NAMES[ni][1]}: ${esc(nextRow[NAMES[ni][0]])}${hn?` · Şu an ${hn.e} ${hn.d}° ${hn.ad.toLocaleLowerCase("tr")}`:""}</div></div>
+  <div class="vkDy" role="group" aria-label="Günler">${D.map(n=>{const g=hvGun(isoG(n));return`<button data-vd="${n}" class="${n===vkDay?"on":""}">${gAd(n)}${g?`<small>${g.e} ${g.x}°</small>`:""}</button>`}).join("")}</div>
+  <p class="small" style="margin:10px 0 8px">${sel.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}${sr.Hicri?" · "+esc(sr.Hicri):""}${hg?`<br>${hg.e} ${hg.ad}, en yüksek ${hg.x}°, en düşük ${hg.n}°${hg.y>=20?`, yağış ihtimali %${hg.y}`:""}`:""}</p>
+  <div class="vkList">${NAMES.map(([k,n],i)=>{const w=hvAt(iso,sr[k]);return`<div class="${vkDay===0&&i===cur?"now":""}"><span>${n}</span><b>${esc(sr[k])}</b>${w?`<em title="${w.ad}">${w.e} ${w.d}°${w.y>=30?` 💧${w.y}`:""}</em>`:""}</div>`}).join("")}</div>
   ${VD.src==="hesap"?`<p class="small">Diyanet tablosuna ulaşılamadı; vakitler Diyanet yöntemiyle hesaplandı, birkaç dakika farklı olabilir.</p>`:""}`;
+  const sy=$("vkBody").querySelector(".vkDy");if(sy)sy.scrollLeft=sl;
 }
+$("vkBody").addEventListener("click",e=>{const b=e.target.closest("[data-vd]");if(b){vkDay=+b.dataset.vd;renderT()}});
 async function openPick(){
   $("vkPick").hidden=false;$("vkMsg").textContent="";
   let il=null;try{il=JSON.parse(localStorage.getItem("zd-iller")||"null")}catch(e){}
   if(!il){try{il=await getJSON(API+"/sehirler/2");try{localStorage.setItem("zd-iller",JSON.stringify(il))}catch(e){}}catch(e){$("vkIl").innerHTML=`<option value="">Liste alınamadı</option>`;$("vkMsg").textContent="İl listesi için internet gerekiyor.";return}}
   $("vkIl").innerHTML=`<option value="">İl seç</option>`+il.map(x=>`<option value="${esc(x.SehirID)}">${esc(pretty(x.SehirAdi))}</option>`).join("");
-  if(S.loc&&S.loc.il){$("vkIl").value=S.loc.il;loadIlce(S.loc.ilce)}
+  loadIlce();$("vkPick").scrollIntoView({block:"center",behavior:"smooth"});
 }
 async function loadIlce(sel){
   const id=$("vkIl").value;$("vkSave").disabled=true;$("vkIlce").disabled=true;
@@ -988,12 +1026,11 @@ async function loadIlce(sel){
     $("vkIlce").disabled=false;$("vkSave").disabled=false;
   }catch(e){$("vkIlce").innerHTML=`<option value="">Liste alınamadı</option>`;$("vkMsg").textContent="İlçe listesi için internet gerekiyor."}
 }
-$("vkChange").addEventListener("click",openPick);
 $("vkCancel").addEventListener("click",()=>{$("vkPick").hidden=true});
 $("vkIl").addEventListener("change",()=>loadIlce());
 $("vkSave").addEventListener("click",()=>{const il=$("vkIl"),ic=$("vkIlce");if(!ic.value)return;
-  S.loc={il:il.value,ilAd:il.selectedOptions[0].textContent,ilce:ic.value,ilceAd:ic.selectedOptions[0].textContent};S.locAuto=false;save();
-  $("vkPick").hidden=true;VD=null;vkErr="";renderT();fetchVakit(true)});
+  const N={il:il.value,ilAd:il.selectedOptions[0].textContent,ilce:ic.value,ilceAd:ic.selectedOptions[0].textContent};
+  if(!S.locs.some(x=>x.ilce===N.ilce)){if(S.locs.length>=5){$("vkMsg").textContent="En çok 5 şehir kaydedilir. Önce birini sil.";return}S.locs.push(locN(N))}vkSec(N)});
 
 /* ---- otomatik konum ---- */
 const trKey=s=>String(s||"").toLocaleUpperCase("tr").replace(/İ/g,"I").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Z]/g,"");
@@ -1016,17 +1053,16 @@ async function autoLoc(silent){
     const IC=await getJSON(API+"/ilceler/"+encodeURIComponent(il.SehirID));
     let ic=null;for(const n of ilceNames){const kk=trKey(n);ic=IC.find(x=>trKey(x.IlceAdi)===kk);if(ic)break}
     if(!ic)ic=IC.find(x=>trKey(x.IlceAdi)===trKey(il.SehirAdi))||IC[0];
-    const nl={il:il.SehirID,ilAd:pretty(il.SehirAdi),ilce:ic.IlceID,ilceAd:pretty(ic.IlceAdi)};
-    const changed=!S.loc||S.loc.ilce!==nl.ilce;S.loc=nl;S.locAuto=true;try{localStorage.setItem("zd-autoT",String(Date.now()))}catch(e){}save();
+    const nl={il:il.SehirID,ilAd:pretty(il.SehirAdi),ilce:ic.IlceID,ilceAd:pretty(ic.IlceAdi),lat:+c.latitude.toFixed(2),lon:+c.longitude.toFixed(2)};
+    const changed=!S.loc||S.loc.ilce!==nl.ilce;S.loc=nl;S.locL=locN(nl);S.locAuto=true;try{localStorage.setItem("zd-autoT",String(Date.now()))}catch(e){}save();
     $("vkPick").hidden=true;
-    if(changed){VD=null;vkErr="";renderT();fetchVakit(true);toast("Konum: "+(nl.ilceAd===nl.ilAd?nl.ilAd:nl.ilceAd+", "+nl.ilAd))}else{renderT();say("Konumun aynı: "+nl.ilceAd)}
+    if(changed){vkSec(nl,true);toast("Konum: "+(nl.ilceAd===nl.ilAd?nl.ilAd:nl.ilceAd+", "+nl.ilAd))}else{renderT();fetchHava()}
   }catch(e){say("Konum bulunamadı. İl ve ilçeyi elle seçebilirsin.");renderT()}finally{autoBusy=false}
 }
-$("vkAuto").addEventListener("click",()=>autoLoc(false));
 async function geoGranted(){try{if(!navigator.permissions||!navigator.permissions.query)return false;const p=await navigator.permissions.query({name:"geolocation"});return p.state==="granted"}catch(e){return false}}
 async function autoLocInit(){if(!S.loc){let asked=false;try{asked=!!localStorage.getItem("zd-geoAsked")}catch(e){}if(!asked){try{localStorage.setItem("zd-geoAsked","1")}catch(e){}autoLoc(false)}return}
   if(S.locAuto){let t=0;try{t=+localStorage.getItem("zd-autoT")||0}catch(e){}if(Date.now()-t>6*3600e3&&await geoGranted())autoLoc(true)}}
-addEventListener("online",()=>fetchVakit());
+addEventListener("online",()=>{fetchVakit();fetchHava()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){vkDay=0;fetchVakit();fetchHava();if(!$("pT").hidden)renderT()}});setTimeout(fetchHava,600);
 setInterval(()=>{if(!$("pT").hidden)renderT()},20000);
 
 /* ---- tasavvuf ---- */
