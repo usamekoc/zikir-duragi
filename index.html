@@ -393,6 +393,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
       <label>Meal<select id="qSrc"><option value="o">Dr. Ali Özek ve diğerleri (kolay dil)</option><option value="e">Elmalılı Hamdi Yazır (özgün)</option></select></label>
       <p class="small" style="margin:0">Ali Özek ve diğerleri: QuranEnc.com, sürüm 1.0.1. Elmalılı'da altı noktalı eski kelimelere dokununca anlamı çıkar. Hazır olan surelerin meali yapay zekâ sesiyle okunur, diğerlerinde telefonun sesi kullanılır.</p>
       <label>Dinleme<select id="qMode"><option value="ar">Arapça</option><option value="tr">Arapça + Türkçe (kayıt, erkek ses)</option><option value="both">Arapça + meal</option><option value="ml">Sadece meal</option></select></label>
+      <label>"Arapça + meal"de meal ne zaman okunsun?<select id="qGr"><option value="d">Durak durak (cümle tamamlanınca)</option><option value="a">Her ayetten sonra</option></select></label>
       <label>Arapça okuma hızı<select id="qRate"><option value="0.75">Yavaş (0.75×)</option><option value="1">Normal</option><option value="1.25">Hızlı (1.25×)</option><option value="1.5">Çok hızlı (1.5×)</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
       <label>Okuyan hafız<select id="qKari"></select></label>
       <p class="small" style="margin:0">"Arapça + Türkçe (kayıt)" tek ses dosyasıdır: Sa'd el-Gâmidî okur, tercümeyi Hayri Küçükdeniz seslendirir (kaynak: mp3quran.net). Hafız ve ses seçimi bu kayıtta geçerli değildir; okunan meal ekrandakinden farklı olabilir. Ortadaki bir ayetten başlatırsan yaklaşık yerden başlar, −15 / +15 ile ayarla.</p>
@@ -713,7 +714,7 @@ function norm(o){const b=blank();if(!o||typeof o!=="object")return b;try{o=JSON.
   if(o.rd&&typeof o.rd==="object")for(const k of Object.keys(o.rd).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-90)){const v=o.rd[k];if(v&&typeof v==="object")b.rd[k]={p:Array.isArray(v.p)?v.p.map(Number).filter(x=>x>0&&x<605):[],x:Math.max(0,+v.x||0)}}
   b.ebl=Math.max(0,Math.min(30,+o.ebl||0));b.qV=o.qV==="p"?"p":"s";
   if(o.ez&&typeof o.ez==="object")for(const k in o.ez){const v=o.ez[k];if(/^\d{1,3}:\d{1,3}$/.test(k)&&v&&/^\d{4}-\d\d-\d\d$/.test(v.d))b.ez[k]={l:Math.max(0,Math.min(5,+v.l||0)),d:v.d}}
-  if(Array.isArray(o.eb))b.eb=o.eb.filter(x=>Number.isInteger(x)&&x>=0&&x<28);if(Array.isArray(o.tevbe))b.tevbe=o.tevbe.filter(x=>typeof x==="string").slice(-400);if(o.ua&&typeof o.ua==="object")b.ua={min:Math.max(0,Math.min(120,+o.ua.min||0)),on:!!o.ua.on};if(Array.isArray(o.kbPos))b.kbPos=o.kbPos;if(o.qSet&&typeof o.qSet==="object")b.qSet={src:o.qSet.src==="e"?"e":"o",tec:o.qSet.tec!==false,meal:o.qSet.meal!==false,mode:["ar","ml","both","tr"].includes(o.qSet.mode)?o.qSet.mode:"ar",fz:Math.max(.8,Math.min(1.8,+o.qSet.fz||1)),rate:[.75,1,1.25,1.5,1.75,2].includes(+o.qSet.rate)?+o.qSet.rate:1,kari:String(o.qSet.kari||""),voice:typeof o.qSet.voice==="string"?o.qSet.voice:"",mrate:[.75,.95,1.15,1.35].includes(+o.qSet.mrate)?+o.qSet.mrate:.95};return b}
+  if(Array.isArray(o.eb))b.eb=o.eb.filter(x=>Number.isInteger(x)&&x>=0&&x<28);if(Array.isArray(o.tevbe))b.tevbe=o.tevbe.filter(x=>typeof x==="string").slice(-400);if(o.ua&&typeof o.ua==="object")b.ua={min:Math.max(0,Math.min(120,+o.ua.min||0)),on:!!o.ua.on};if(Array.isArray(o.kbPos))b.kbPos=o.kbPos;if(o.qSet&&typeof o.qSet==="object")b.qSet={src:o.qSet.src==="e"?"e":"o",gr:o.qSet.gr==="a"?"a":"d",tec:o.qSet.tec!==false,meal:o.qSet.meal!==false,mode:["ar","ml","both","tr"].includes(o.qSet.mode)?o.qSet.mode:"ar",fz:Math.max(.8,Math.min(1.8,+o.qSet.fz||1)),rate:[.75,1,1.25,1.5,1.75,2].includes(+o.qSet.rate)?+o.qSet.rate:1,kari:String(o.qSet.kari||""),voice:typeof o.qSet.voice==="string"?o.qSet.voice:"",mrate:[.75,.95,1.15,1.35].includes(+o.qSet.mrate)?+o.qSet.mrate:.95};return b}
 function trim(obj,n){const k=Object.keys(obj).sort();while(k.length>n)delete obj[k.shift()]}
 
 try{const l=localStorage.getItem(KEY);if(l)S=norm(JSON.parse(l))}catch(e){}
@@ -1136,6 +1137,7 @@ $("qTec").addEventListener("click",()=>{S.qSet.tec=!S.qSet.tec;save();qOpts()});
 $("qMeal").addEventListener("click",()=>{S.qSet.meal=!S.qSet.meal;save();qOpts()});
 $("qSrc").value=S.qSet.src==="e"?"e":"o";$("qSrc").addEventListener("change",()=>{S.qSet.src=$("qSrc").value;save();renderDua();qStop();for(const k in QC)delete QC[k];const y=$("qPage").hidden&&document.querySelector("#qBody .ay"),l=S.qLast,ctx=qCtx;if(y&&!(l&&$("a-"+l.s+"-"+l.a)))openSure(+y.dataset.s,+y.dataset.a);else{qResume();qCtx=ctx}});
 $("qMode").addEventListener("change",()=>{S.qSet.mode=$("qMode").value;save()});
+$("qGr").value=S.qSet.gr==="a"?"a":"d";$("qGr").addEventListener("change",()=>{S.qSet.gr=$("qGr").value;save()});
 $("qRate").addEventListener("change",()=>{S.qSet.rate=+$("qRate").value;au().playbackRate=S.qSet.rate;save()});
 $("qKari").addEventListener("change",()=>{S.qSet.kari=$("qKari").value;save()});
 $("qMRate").addEventListener("change",()=>{S.qSet.mrate=+$("qMRate").value;save()});
@@ -1203,7 +1205,7 @@ async function recData(r,s){const k=r+":"+s;if(RD[k])return RD[k];const j=await 
 let qPlaying=false,qPaused=false,qSpk=false,P=null,raf=0,mlQ=[];
 const au=()=>$("qAu");
 function clearHi(){for(const x of document.querySelectorAll(".ay.cur,.pa.cur,.mp .cur,.wc"))x.classList.remove("cur","wc")}
-function qStop(){if(mEl)try{mEl.pause()}catch(e){}mOn=null;trOff();ezOff();qPlaying=false;qPaused=false;P=null;mlQ=[];cancelAnimationFrame(raf);const A=au();A.onended=null;A.pause();try{speechSynthesis.cancel()}catch(e){}qSpk=false;$("qPl").hidden=true;$("plPause").textContent="❚❚";clearHi();const mn=$("mlNow");if(mn)mn.remove()}
+function qStop(){if(mEl)try{mEl.pause()}catch(e){}mOn=null;trOff();ezOff();qPlaying=false;qPaused=false;P=null;G=null;cancelAnimationFrame(gRaf);mlQ=[];cancelAnimationFrame(raf);const A=au();A.onended=null;A.pause();try{speechSynthesis.cancel()}catch(e){}qSpk=false;$("qPl").hidden=true;$("plPause").textContent="❚❚";clearHi();const mn=$("mlNow");if(mn)mn.remove()}
 function trVoices(){try{return speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang)&&!/yelda|female|kad[ıi]n/i.test(v.name))}catch(e){return[]}}
 let VOX=null;function trVoice(){if(VOX)return VOX;const L=trVoices();if(!L.length)return null;const want=S.qSet.voice||"";const g=x=>/enhanced|premium|geliştir/i.test(x.name)?1:0;VOX=L.find(v=>v.voiceURI===want)||L.filter(v=>/cem/i.test(v.name)).sort((a,b)=>g(b)-g(a))[0]||L[0];return VOX}
 function voiceReady(cb){if(trVoice()){cb();return}let done=false;const go=()=>{if(done)return;done=true;cb()};try{speechSynthesis.addEventListener("voiceschanged",()=>{VOX=null;go()},{once:true});speechSynthesis.getVoices()}catch(e){}setTimeout(go,1500)}
@@ -1231,12 +1233,31 @@ async function showAyah(s,a){
   const f=document.querySelector(`#qPage .w[data-k^="${s}:${a}:"]`)||mk;if(f){const r=f.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.5)scrollBy({top:r.top-innerHeight*.3,behavior:"smooth"})}
   mlBox(s,a);return true}
 function wordEl(s,a,w){return $("qPage").hidden?document.querySelector(`#a-${s}-${a} .ar .w[data-w="${w}"]`):document.querySelector(`#qPage .w[data-k="${s}:${a}:${w}"]`)}
+/* Arapça + meal: her ayet kendi dosyasından sonuna kadar okunur; meal, cümle tamamlanınca topluca gelir */
+const AY={},AB=new Map();let G=null,gRaf=0;
+async function ayUrl(r,s){const k=r+":"+s;if(AY[k])return AY[k];const R=await fetch(`https://api.quran.com/api/v4/recitations/${r}/by_chapter/${s}?per_page=300&fields=segments`);if(!R.ok)throw 0;const L=(await R.json()).audio_files,o=[];for(const x of L){const u=String(x.url||"");if(!u)throw 0;o[+x.verse_key.split(":")[1]]={u:/^https?:/.test(u)?u:u.startsWith("//")?"https:"+u:"https://verses.quran.com/"+u,g:(x.segments||[]).filter(g=>g.length>=4).map(g=>g.slice(1).map(Number))}}
+  if(o.length!==QC[s].length+1||o.slice(1).some(x=>!x))throw 0;return AY[k]=o}
+function ayPre(u){if(!u||AB.has(u))return;AB.set(u,"");fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{AB.set(u,URL.createObjectURL(b));while(AB.size>14){const[k,v]=AB.entries().next().value;AB.delete(k);if(v)setTimeout(()=>URL.revokeObjectURL(v),6e4)}}).catch(()=>AB.delete(u))}
+const aySrc=u=>AB.get(u)||u;
+const arN=t=>(t.match(/[\u0621-\u064a\u0671]/g)||[]).length;
+function gList(s,a){const q=QC[s],L=[a];if(S.qSet.gr==="a")return L;let n=arN(q[a-1][0]);for(let b=a+1;b<=q.length;b++){const m=arN(q[b-1][0]);if(!mDup(s,b)&&((n>=60&&/[.!?…]["»)'”’]*$/.test(q[b-2][1].trim()))||n+m>220||L.length>9))break;L.push(b);n+=m}return L}
+async function gPlay(s,a){let U;try{await qSure(s);U=await ayUrl(rid(),s)}catch(e){if(qPlaying)playSure(s,a);return}if(!qPlaying)return;G={s,L:gList(s,a),i:0,U,ar:true};gAr()}
+function gAr(){const g=G;if(!g||!qPlaying)return;if(g.i>=g.L.length){g.ar=false;g.i=0;const n=g.U[g.L[g.L.length-1]+1];if(n)ayPre(n.u);gMl();return}
+  const A=au(),a=g.L[g.i],x=g.U[a],r=S.qSet.rate||1;showAyah(g.s,a).then(ok=>{if(!ok&&G===g&&$("qPage").hidden)qStop()});
+  A.onended=()=>{if(G!==g||!g.ar)return;g.i++;gAr()};A.onerror=()=>{if(G===g)$("plT").textContent="Ses için internet gerekiyor"};
+  A.src=aySrc(x.u);A.defaultPlaybackRate=A.playbackRate=r;try{A.preservesPitch=true}catch(e){}A.play().then(()=>{A.playbackRate=S.qSet.rate||1}).catch(e=>{if(G===g&&!(e&&e.name==="AbortError"))needTap(e&&e.name)});
+  if(g.U[a+1])ayPre(g.U[a+1].u);cancelAnimationFrame(gRaf);gRaf=requestAnimationFrame(gTick)}
+function gTick(){const g=G;if(!g||!g.ar)return;gRaf=requestAnimationFrame(gTick);const a=g.L[g.i],x=g.U[a];if(!x)return;const t=au().currentTime*1000,m=x.g.find(z=>t>=z[1]&&t<z[2]),el=m?wordEl(g.s,a,m[0]-1):null,old=document.querySelector(".wc");if(old&&old!==el)old.classList.remove("wc");if(el&&!el.classList.contains("wc"))el.classList.add("wc")}
+function gMl(){const g=G;if(!g||!qPlaying)return;if(g.i>=g.L.length){gEnd();return}const a=g.L[g.i];if(!mDup(g.s,a)&&g.L.length>1)showAyah(g.s,a);sayMeal(g.s,a,()=>{if(G!==g)return;g.i++;gMl()})}
+function gEnd(){const g=G,a=g.L[g.L.length-1]+1;if(a<=QC[g.s].length){g.L=gList(g.s,a);g.i=0;g.ar=true;gAr();return}
+  const s=g.s+1;G=null;if(s<=114&&(!$("qPage").hidden||$("a-"+s+"-1")))gPlay(s,1);else qStop()}
 async function qPlayFrom(s,a){
   qStop();$("wPop").hidden=true;const mode=S.qSet.mode||"ar";const A=au();
   if(mode==="tr"){trPlay(s,a);return}
   if(mode!=="ml"){A.src=SIL;A.play().catch(()=>{})}if(mode!=="ar")ttsUnlock();
   qPlaying=true;$("qPl").hidden=false;$("plT").textContent="Yükleniyor…";
   if(mode==="ml"){mlQ=[[s,a]];mlNext();return}
+  if(mode==="both"){gPlay(s,a);return}
   playSure(s,a);
 }
 async function mlNext(){if(!qPlaying)return;const[s,a]=mlQ.shift()||[];if(!s){qStop();return}const ok=await showAyah(s,a);if(!ok&&$("qPage").hidden){qStop();return}
@@ -1266,7 +1287,7 @@ function tick(){if(!qPlaying||!P)return;raf=requestAnimationFrame(tick);if(qPaus
   if(mode==="both"&&i===ts.length-1&&t>=cur.t-150&&!P.lastMeal){P.lastMeal=true;A.pause();P.meal=true;sayMeal(P.s,cur.a,()=>{if(P){P.meal=false;sureEnd()}})}
 }
 function needTap(why){if(!qPlaying)return;qPaused=true;$("plPause").textContent="▶";$("plT").textContent="Devam etmek için ▶'e bas"+(why?" ("+why+")":"")}
-let aLastT=-1,stallN=0,pauseN=0;setInterval(()=>{if(!qPlaying||!P||qPaused||P.meal||qSpk){pauseN=0;return}const A=au();if(A.paused&&!A.ended){if(++pauseN>=3){pauseN=0;needTap("ses durdu")}return}pauseN=0;if(A.currentTime===aLastT){stallN++;if(stallN===4)$("plT").textContent="Ses yükleniyor… internet yavaş olabilir"}else{stallN=0;aLastT=A.currentTime}},1000);
+let aLastT=-1,stallN=0,pauseN=0;setInterval(()=>{if(!qPlaying||!(P||G&&G.ar)||qPaused||(P&&P.meal)||qSpk){pauseN=0;return}const A=au();if(A.paused&&!A.ended){if(++pauseN>=3){pauseN=0;needTap("ses durdu")}return}pauseN=0;if(A.currentTime===aLastT){stallN++;if(stallN===4)$("plT").textContent="Ses yükleniyor… internet yavaş olabilir"}else{stallN=0;aLastT=A.currentTime}},1000);
 /* tek dosyada Arapça + Türkçe: Sa'd el-Gâmidî, tercümeyi okuyan Hayri Küçükdeniz (mp3quran.net) */
 let TR=null;const trU=s=>`https://archive.org/download/saad_alghamdi_turkish_translation_mp3_quran/${String(s).padStart(3,"0")}.mp3`;
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=String(t%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
@@ -1287,8 +1308,9 @@ $("trBk").addEventListener("click",()=>trSkip(-15));$("trFw").addEventListener("
 $("trR").addEventListener("input",()=>{if(TR)TR.drag=true});
 $("trR").addEventListener("change",()=>{if(!TR)return;TR.drag=false;const A=au();if(isFinite(A.duration))try{A.currentTime=A.duration*$("trR").value/1000}catch(e){}});
 function playOne(s,a){qPlayFrom(s,a)}
-$("plPause").addEventListener("click",()=>{const A=au();if(!qPaused){qPaused=true;if(mOn)mA().pause();else if(qSpk)try{speechSynthesis.pause()}catch(e){}else A.pause();$("plPause").textContent="▶"}else{qPaused=false;$("plPause").textContent="❚❚";if(mOn)mA().play().catch(()=>{});else if(qSpk)try{speechSynthesis.resume()}catch(e){}else{if(P)$("plT").textContent=qName(P.s)+" "+(P.d.ts[P.i]?P.d.ts[P.i].a:"")+". ayet";A.play().catch(e=>needTap(e&&e.name))}}});
+$("plPause").addEventListener("click",()=>{const A=au();if(!qPaused){qPaused=true;if(mOn)mA().pause();else if(qSpk)try{speechSynthesis.pause()}catch(e){}else A.pause();$("plPause").textContent="▶"}else{qPaused=false;$("plPause").textContent="❚❚";if(mOn)mA().play().catch(()=>{});else if(qSpk)try{speechSynthesis.resume()}catch(e){}else{if(G)$("plT").textContent=qName(G.s)+" "+G.L[G.i]+". ayet";if(P)$("plT").textContent=qName(P.s)+" "+(P.d.ts[P.i]?P.d.ts[P.i].a:"")+". ayet";A.play().catch(e=>needTap(e&&e.name))}}});
 $("plNext").addEventListener("click",()=>{if(TR){qPaused=false;$("plPause").textContent="❚❚";if(TR.s<114)trPlay(TR.s+1,1);else qStop();return}if(qPaused){qPaused=false;$("plPause").textContent="❚❚"}if(mOn){mOn();return}if(qSpk){try{speechSynthesis.cancel()}catch(e){}return}
+  if(G){au().pause();G.i++;gAr();return}
   if(P&&P.d.ts[P.i+1]){const A=au();P.shown=-1;P.i++;P.ready=false;try{A.currentTime=P.d.ts[P.i].f/1000}catch(e){}A.play().catch(()=>{})}else if(P)sureEnd()});
 $("plStop").addEventListener("click",qStop);
 
@@ -1562,6 +1584,10 @@ function ezMsg(t){const m=$("ezM");if(m)m.textContent=t;else if(t&&EZ.rev)$("plT
 function ezOff(){if(!EZP)return;EZP=null;cancelAnimationFrame(ezRaf);const b=$("ezPl");if(b)b.textContent="▶ "+EZ.n+" kez dinle"}
 async function ezPlay(s,a0,a1,n){
   qStop();const A=au(),me=EZP={n,i:1};A.src=SIL;A.play().catch(()=>{});ezMsg("Yükleniyor…");const b=$("ezPl");if(b)b.textContent="■ Durdur";
+  let U=null;try{await qSure(s);U=await ayUrl(rid(),s)}catch(e){}if(EZP!==me)return;
+  if(U){let a=a0;const go=()=>{if(EZP!==me)return;A.src=aySrc(U[a].u);A.defaultPlaybackRate=A.playbackRate=S.qSet.rate||1;A.play().then(()=>{A.playbackRate=S.qSet.rate||1}).catch(e=>{if(EZP===me&&!(e&&e.name==="AbortError")){ezOff();ezMsg("Oynatılamadı. Tekrar ▶'e bas.")}});ayPre(U[a<a1?a+1:a0].u)};
+    A.onerror=()=>{if(EZP===me){ezOff();ezMsg("Ses açılamadı. İnternetini kontrol et.")}};A.onended=()=>{if(EZP!==me)return;if(a<a1){a++;go();return}if(me.i>=me.n){ezOff();ezMsg("Bitti. Şimdi sen oku.");return}me.i++;a=a0;ezMsg(me.i+" / "+me.n+". tekrar");go()};
+    ezMsg(n>1?"1 / "+n+". tekrar":"Dinleniyor…");go();return}
   let d;try{d=await recData(rid(),s)}catch(e){if(EZP===me){ezOff();ezMsg("Dinlemek için internet gerekiyor.")}return}
   if(EZP!==me)return;const x=d.ts.find(t=>t.a===a0),y=d.ts.find(t=>t.a===a1);if(!x||!y){ezOff();ezMsg("Bu ayetin ses kaydı bulunamadı.");return}
   const f=x.f/1000,e=y.t/1000;me.ready=false;const seek=()=>{if(Math.abs(A.currentTime-f)>.15)try{A.currentTime=f}catch(z){}};
