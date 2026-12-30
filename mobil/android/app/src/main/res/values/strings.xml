@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Zikir Durağı</string>
+    <string name="title_activity_main">Zikir Durağı</string>
+    <string name="package_name">io.github.usamekoc.zikirduragi</string>
+    <string name="custom_url_scheme">io.github.usamekoc.zikirduragi</string>
+</resources>

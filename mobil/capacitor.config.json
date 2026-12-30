@@ -1,0 +1,18 @@
+{
+  "appId": "io.github.usamekoc.zikirduragi",
+  "appName": "Zikir Durağı",
+  "webDir": "www",
+  "backgroundColor": "#0f4c5c",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#0f4c5c",
+      "smallIcon": "ic_stat_zikir"
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

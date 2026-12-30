@@ -251,7 +251,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   <section class="c kb"><h3>Vakit uyarısı</h3>
     <div class="ua">
       <div class="row"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)">Vakitten <input type="number" id="uaMin" min="0" max="120" inputmode="numeric"> dakika önce uyar</label></div>
-      <label class="chk"><input type="checkbox" id="uaOn"> Uygulama açıkken bildirim ve ses ver</label>
+      <label class="chk"><input type="checkbox" id="uaOn"> <span id="uaL">Uygulama açıkken bildirim ve ses ver</span></label>
       <div class="acts" style="margin-top:0"><button class="ghost" id="uaCal">Telefonun takvimine ekle (30 gün)</button></div>
       <p class="small" id="uaMsg" style="margin:0">Uygulama kapalıyken de uyarı almak için "Telefonun takvimine ekle" de: vakitler alarmlarıyla birlikte telefonunun takvimine eklenir. Konum değişince yeniden ekle.</p>
     </div>
@@ -952,7 +952,7 @@ async function fetchVakit(force){
     }catch(e2){vkErr="Vakitler alınamadı. İnternete bağlanınca kendiliğinden yenilenir.";renderT();return}
   }
   try{localStorage.setItem(VK,JSON.stringify(VD))}catch(e){}
-  renderT();
+  renderT();uaPlan();
 }
 function renderT(){
   const L=S.loc;
@@ -1417,8 +1417,13 @@ $("kbStart").addEventListener("click",async()=>{
 /* ---- vakit uyarısı ---- */
 const VN={Imsak:"İmsak",Gunes:"Güneş",Ogle:"Öğle",Ikindi:"İkindi",Aksam:"Akşam",Yatsi:"Yatsı"};
 function uaInit(){$("uaMin").value=S.ua.min;$("uaOn").checked=!!S.ua.on}
-$("uaMin").addEventListener("change",()=>{S.ua.min=Math.max(0,Math.min(120,Math.round(+$("uaMin").value||0)));save()});
-$("uaOn").addEventListener("change",async()=>{S.ua.on=$("uaOn").checked;save();if(S.ua.on&&"Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}});
+$("uaMin").addEventListener("change",()=>{S.ua.min=Math.max(0,Math.min(120,Math.round(+$("uaMin").value||0)));save();uaPlan()});
+$("uaOn").addEventListener("change",async()=>{S.ua.on=$("uaOn").checked;save();if(window.zdYerel){uaPlan(true);return}if(S.ua.on&&"Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}});
+/* mağaza uygulamasında (window.zdYerel) bildirimler telefona önceden kurulur; uygulama kapalıyken de gelir */
+async function uaPlan(sor){const Y=window.zdYerel;if(!Y)return;const L=[],now=Date.now();
+  if(S.ua.on&&S.loc&&VD&&VD.ilce===S.loc.ilce)for(const d of VD.days||[]){const[g,a,y]=d.MiladiTarihKisa.split(".").map(Number);for(const k of["Imsak","Ogle","Ikindi","Aksam","Yatsi"]){const[h,m]=d[k].split(":").map(Number),t=new Date(y,a-1,g,h,m-S.ua.min).getTime();if(t>now+5e3)L.push({t,b:S.ua.min?`${VN[k]} vaktine ${S.ua.min} dakika kaldı (${d[k]})`:`${VN[k]} vakti girdi (${d[k]})`})}}
+  L.sort((a,b)=>a.t-b.t);const r=await Y.vakit(L,!!sor);if(sor&&S.ua.on){if(r==="izin"){S.ua.on=false;$("uaOn").checked=false;save()}$("uaMsg").textContent=r==="izin"?"Bildirim izni verilmedi. Telefon ayarlarından Zikir Durağı bildirimlerini aç.":!L.length?"Önce konumunu seç; vakitler gelince uyarılar kurulur.":r==="hata"?"Uyarılar kurulamadı.":"Uyarılar kuruldu. Uygulama kapalıyken de gelir."}}
+if(window.zdYerel){$("uaL").textContent="Vakit uyarısını aç";$("uaCal").hidden=true;$("uaMsg").textContent="Uygulama kapalıyken de bildirim gelir. Uyarılar 12 günlük kurulur, uygulamayı her açtığında yenilenir.";setTimeout(uaPlan,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)uaPlan()})}
 let uaDone={};
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),12000);d.onclick=()=>d.remove()}
 function uaCheck(){
@@ -1445,7 +1450,7 @@ async function fb(p,m="GET",b){const r=await fetch(FB+"/"+p+".json",{method:m,he
 async function ohLoad(id){try{const d=await fb("h/"+id);if(d){OH[id]=d;OHC[id]=d;localStorage.setItem("zd-oh",JSON.stringify(OHC))}return d}catch(e){return null}}
 async function ohJoin(id){if(!FB.startsWith("https")){toast("Ortak hatim henüz kurulmadı.");return}const d=await ohLoad(id);if(!d||!d.name){toast("Bu kodla bir hatim bulunamadı. İnternet bağlantını ve kodu kontrol et.");return}if(!S.ortak.some(x=>x.id===id)){S.ortak.push({id,name:d.name});save()}toast("\""+d.name+"\" hatmine katıldın. Boş bir cüz seç.");qSeg("o")}
 async function ohCreate(name){const id=Math.random().toString(36).slice(2,8);try{await fb("h/"+id+"/name","PUT",name);await fb("h/"+id+"/c","PUT",Date.now());S.ortak.push({id,name});save();await ohLoad(id);renderQHome();ohShare(id)}catch(e){toast("Oluşturulamadı. İnternet bağlantını kontrol et.")}}
-function ohLink(id){return location.origin+location.pathname+"#hatim-"+id}
+function ohLink(id){return(window.zdYerel?"https://usamekoc.github.io/zikir-duragi/":location.origin+location.pathname)+"#hatim-"+id}
 function ohShare(id){const x=S.ortak.find(o=>o.id===id);const t=`"${x?x.name:"Hatim"}" hatmine katıl. Zikir Durağı'nda bu bağlantıyı aç ve okuyacağın cüzü seç (kod: ${id}):\n${ohLink(id)}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else open("https://wa.me/?text="+encodeURIComponent(t))}
 async function ohSet(id,n,t){const nm=S.hName||"İsimsiz";try{if(t==="a"){const cur=await fb(`h/${id}/j/${n}`);if(cur&&cur.t!=="f"&&cur.u!==ohUid()){toast(n+". cüzü az önce "+(cur.n||"başkası")+" aldı.");await ohLoad(id);renderQHome();return}}await fb(`h/${id}/j/${n}`,"PUT",{n:nm,t,u:ohUid(),ts:Date.now()})}catch(e){toast(e.message==="izin"?"Bu cüz başkasına ait.":"İnternet bağlantısı gerekiyor.")}await ohLoad(id);renderQHome()}
 function renderOrtak(c,cont){
@@ -1837,7 +1842,7 @@ let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();rende
 loadCalc();loadOCalc();seg("n");
 route();render();fetchVakit();loadDua();loadEsma();uaInit();setTimeout(autoLocInit,800);accReady=true;renderAcc();if(ACC)aSync(false);qIndex().then(()=>{renderBQ();renderQHome()}).catch(()=>renderQHome());
 
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&!window.zdYerel)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
 </body>
