@@ -1244,7 +1244,7 @@ function gList(s,a){const q=QC[s],L=[a];if(S.qSet.gr==="a")return L;let n=arN(q[
 async function gPlay(s,a){let U;try{await qSure(s);U=await ayUrl(rid(),s)}catch(e){if(qPlaying)playSure(s,a);return}if(!qPlaying)return;G={s,L:gList(s,a),i:0,U,ar:true};gAr()}
 function gAr(){const g=G;if(!g||!qPlaying)return;if(g.i>=g.L.length){g.ar=false;g.i=0;const n=g.U[g.L[g.L.length-1]+1];if(n)ayPre(n.u);gMl();return}
   const A=au(),a=g.L[g.i],x=g.U[a],r=S.qSet.rate||1;showAyah(g.s,a).then(ok=>{if(!ok&&G===g&&$("qPage").hidden)qStop()});
-  A.onended=()=>{if(G!==g||!g.ar)return;g.i++;gAr()};A.onerror=()=>{if(G===g)$("plT").textContent="Ses için internet gerekiyor"};
+  A.onended=()=>{if(G!==g||!g.ar)return;g.i++;gAr()};A.onerror=()=>{if(G!==g||!g.ar)return;if(AB.get(x.u)){AB.delete(x.u);A.src=x.u;A.play().catch(()=>{});return}$("plT").textContent="Ses için internet gerekiyor"};
   A.src=aySrc(x.u);A.defaultPlaybackRate=A.playbackRate=r;try{A.preservesPitch=true}catch(e){}A.play().then(()=>{A.playbackRate=S.qSet.rate||1}).catch(e=>{if(G===g&&!(e&&e.name==="AbortError"))needTap(e&&e.name)});
   if(g.U[a+1])ayPre(g.U[a+1].u);cancelAnimationFrame(gRaf);gRaf=requestAnimationFrame(gTick)}
 function gTick(){const g=G;if(!g||!g.ar)return;gRaf=requestAnimationFrame(gTick);const a=g.L[g.i],x=g.U[a];if(!x)return;const t=au().currentTime*1000,m=x.g.find(z=>t>=z[1]&&t<z[2]),el=m?wordEl(g.s,a,m[0]-1):null,old=document.querySelector(".wc");if(old&&old!==el)old.classList.remove("wc");if(el&&!el.classList.contains("wc"))el.classList.add("wc")}
