@@ -36,6 +36,9 @@ if (Capacitor.isNativePlatform()) {
   };
   window.zdYerel = { android, vakit: (L, sor) => (sira = sira.then(() => kur(L, sor))) };
 
+  /* üst çubuğun altı her sayfada koyu kalsın, saat okunsun */
+  const st = document.createElement("style"); st.textContent = 'html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0f4c5c;z-index:60}'; document.head.appendChild(st);
+
   /* paylaşma ve dosya kaydetme */
   const b64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(b); });
   const iptal = e => { if (/cancel/i.test(e && e.message || "")) throw new DOMException("iptal", "AbortError"); throw e; };
@@ -79,7 +82,8 @@ if (Capacitor.isNativePlatform()) {
       pause: () => { durdu = true; if (cur) { Q.unshift(cur); cur = null; TTS.stop().catch(() => {}); } }, resume: () => { durdu = false; sonraki(); },
       addEventListener: (k, f, o) => D.addEventListener(k, f, o), removeEventListener: (k, f) => D.removeEventListener(k, f) };
     def(window, "speechSynthesis", S); def(window, "SpeechSynthesisUtterance", Utt);
-    TTS.getSupportedVoices().then(r => { V = r.voices.map((v, i) => ({ name: v.name, lang: String(v.lang).replace("_", "-"), voiceURI: v.voiceURI, localService: v.localService, _i: i })); D.dispatchEvent(new Event("voiceschanged")); }).catch(() => {});
+    const sesler = n => TTS.getSupportedVoices().then(r => { V = r.voices.map((v, i) => ({ name: v.name, lang: String(v.lang).replace("_", "-"), voiceURI: v.voiceURI, localService: v.localService, _i: i })); D.dispatchEvent(new Event("voiceschanged")); }).catch(() => { if (n) setTimeout(() => sesler(n - 1), 800); });
+    sesler(10);
     App.addListener("backButton", e => { if (e.canGoBack) history.back(); else App.minimizeApp(); });
   }
 }

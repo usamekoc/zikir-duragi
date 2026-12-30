@@ -27,12 +27,14 @@ try {
   await adim("ortam", `return {ua:navigator.userAgent,adres:location.href,yerel:!!window.zdYerel,ses:speechSynthesis.getVoices().filter(v=>/^tr/.test(v.lang)).map(v=>v.name),konum:await navigator.permissions.query({name:"geolocation"}).then(p=>p.state),sw:(await navigator.serviceWorker?.getRegistrations?.()||[]).length,ust:getComputedStyle(document.querySelector(".hero")).paddingTop,h:innerHeight,w:innerWidth}`);
   await adim("konum", `return await new Promise(r=>navigator.geolocation.getCurrentPosition(p=>r([p.coords.latitude,p.coords.longitude]),e=>r(e),{timeout:15000}))`);
   await adim("sekmeler", `return [...document.querySelectorAll(".tabs button,.tabs a")].map(b=>b.textContent.trim())`);
-  const say = await js(`return document.querySelectorAll(".tabs button").length`);
-  for (let i = 0; i < say; i++) { await js(`scrollTo(0,0);document.querySelectorAll(".tabs button")[${i}].click()`); await bek(2500); await foto("2-sekme" + i); }
+  await js(`const k="kaza-takip-v1",s=JSON.parse(localStorage.getItem(k)||"{}");s.loc={il:"552",ilAd:"Konya",ilce:"9676",ilceAd:"Konya"};localStorage.setItem(k,JSON.stringify(s));setTimeout(()=>location.reload(),200)`); await bek(9000);
+  const say = await js(`return document.querySelectorAll(".tabs a").length`);
+  for (let i = 0; i < say; i++) { await js(`scrollTo(0,0);document.querySelectorAll(".tabs a")[${i}].click()`); await bek(2000); await foto("2-sekme" + i); }
   await adim("vakit konumu", `return document.getElementById("vkLoc").textContent`);
   await adim("uyari ac", `const c=document.getElementById("uaOn");if(!c.checked)c.click();await new Promise(r=>setTimeout(r,5000));return document.getElementById("uaMsg").textContent`);
   await adim("kurulu", `const p=(await Capacitor.Plugins.LocalNotifications.getPending()).notifications;return [p.length,p.slice(0,2),p.at(-1)]`);
   yaz("alarm", sh(`adb shell dumpsys alarm`).split("\n").filter(x => x.includes(P)).slice(0, 4));
+  await adim("ses sayisi", `return speechSynthesis.getVoices().length`);
   await adim("bildirim", `await Capacitor.Plugins.LocalNotifications.schedule({notifications:[{id:1,title:"Zikir Durağı",body:"Akşam vaktine 15 dakika kaldı (17:42)",channelId:"vakit",schedule:{at:new Date(Date.now()+20000),allowWhileIdle:true}}]});return 1`);
   sh("adb shell input keyevent HOME"); await bek(26000); sh("adb shell cmd statusbar expand-notifications"); await bek(1500); await foto("3-bildirim"); sh("adb shell cmd statusbar collapse");
   yaz("bildirim geldi", sh("adb shell dumpsys notification --noredact").includes("Akşam vaktine 15"));
@@ -45,7 +47,7 @@ try {
   sh("adb shell input keyevent BACK"); await bek(1500);
   sh("adb shell svc wifi disable; adb shell svc data disable"); sh(`adb shell am force-stop ${P}`); await bek(1500);
   sh(`adb shell am start -W -n ${P}/io.github.usamekoc.zikirduragi.MainActivity`); await bek(8000); await bagla();
-  await adim("internetsiz", `location.hash="#kuran";await new Promise(r=>setTimeout(r,1500));document.querySelector('[data-go-s="112"]').click();await new Promise(r=>setTimeout(r,2000));const A=new Audio("o/112001.mp3");await A.play();await new Promise(r=>setTimeout(r,800));return [document.querySelectorAll("#qBody .ay").length,A.currentTime]`); await foto("6-internetsiz");
+  await adim("internetsiz", `location.hash="#kuran";await new Promise(r=>setTimeout(r,1500));document.querySelector('[data-go-s="112"]').click();await new Promise(r=>setTimeout(r,2000));const A=new Audio("o/112001.mp3");await A.play();await new Promise(r=>setTimeout(r,800));return [document.querySelectorAll("#qBody .ay").length,A.currentTime,speechSynthesis.getVoices().length]`); await foto("6-internetsiz");
 } catch (e) { yaz("DURDU", String(e && e.stack || e)); }
 writeFileSync(R + "logcat.txt", sh("adb logcat -d").split("\n").filter(x => /zikir|Capacitor|chromium|AndroidRuntime|FATAL/i.test(x)).slice(-400).join("\n"));
 process.exit(0);
