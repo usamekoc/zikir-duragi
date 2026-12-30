@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["mobil/**", "!mobil/ios/**", ".github/workflows/android.yml"]
+    paths: ["index.html", "q/**", "o/**", "mobil/**", "!mobil/ios/**", ".github/workflows/android.yml"]
 permissions:
   contents: write
 concurrency: { group: android, cancel-in-progress: true }
