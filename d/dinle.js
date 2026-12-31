@@ -46,7 +46,7 @@ function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];
       if(d.p<.5)return;const a=tur(e.c),b=tur(d.c);
       if(e.c==="ں"&&(d.c==="ن"||d.c==="م"))ek(e.w,1,"İhfâ: nunu açık okuma, genizden gizleyerek oku.");else if(e.c==="۾"&&"نمں".includes(d.c))ek(e.w,1,"Nun burada mime döner ya da mim gizlenir, dudakları hafif kapatıp genizden tut.");
       else if(GUN.includes(e.c)&&GUN.includes(d.c)&&"ں۾".includes(d.c))ek(e.w,1,(AD[e.c]||"")+" açık okunur.");
-      else if(a==="h"&&b==="h")ek(e.w,2,AD[e.c][0].toUpperCase()+AD[e.c].slice(1)+" yerine "+AD[d.c]+" duyuldu.");else if(d.p>=.6&&AD[e.c]&&AD[d.c])ek(e.w,2,AD[e.c]+" yerine "+AD[d.c]+" duyuldu.");else if(a==="m")ek(e.w,2,"Uzatma farklı duyuldu.")}
+      else if(a==="h"&&b==="h")ek(e.w,2,AD[e.c][0].toUpperCase()+AD[e.c].slice(1)+" yerine "+AD[d.c]+" duyuldu.");else if(e.c==="و"&&"بف".includes(d.c)){if(d.p>=.6)ek(e.w,1,"Vavdan emin olamadım. Doğrusunu dinleyip karşılaştır.")}else if(d.p>=.6&&AD[e.c]&&AD[d.c])ek(e.w,2,AD[e.c]+" yerine "+AD[d.c]+" duyuldu.");else if(a==="m")ek(e.w,2,"Uzatma farklı duyuldu.")}
     else if(basladi&&d.p>=.7&&A.slice(q+1).some(x=>x[0])){const t=tur(d.c);const o=A.slice(q+1).find(x=>x[0])[0],w=t==="m"||t==="h"?sw:o.w;if(t==="m"&&d.n>=2)ek(w,2,"Burada uzatma yok, kısa oku.");else if(t==="s")ek(w,2,"Fazladan "+(AD[d.c]||"bir")+" sesi duyuldu.")}});
   R.sort((x,y)=>x.w-y.w||y.a-x.a);return{ort,R,bos:false}}
 /* ---- uzun ses: 26 saniyeyi geçerse sessiz yerden böl ---- */
