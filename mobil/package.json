@@ -1,0 +1,28 @@
+{
+  "name": "zikir-duragi-mobil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zikir Durağı'nın Android ve iPhone uygulama paketi",
+  "scripts": {
+    "hazirla": "node hazirla.mjs",
+    "sync": "node hazirla.mjs && cap sync"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^9.0.1",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/geolocation": "^9.0.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}

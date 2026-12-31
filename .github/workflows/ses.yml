@@ -1,0 +1,47 @@
+name: Meal sesleri
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ses/istek.json"]
+permissions:
+  contents: write
+concurrency: { group: ses, cancel-in-progress: false }
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: { p: [0,1,2,3,4,5,6,7,8,9,10,11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Hazırla
+        working-directory: ses
+        run: |
+          pip install -q sherpa-onnx==2.0.4 numpy soundfile && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+          B=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          mkdir -p st3 && curl -sfL --retry 5 $B/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C st3
+          curl -sfL --retry 5 $B/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj
+      - name: Seslendir
+        working-directory: ses
+        env: { PARCA: "${{ matrix.p }}" }
+        run: |
+          L=$(python3 -c "import json;print(*json.load(open('istek.json'))[${{ matrix.p }}])")
+          if [ -n "$L" ]; then timeout 310m python3 uret_g.py $L || true; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "ses-${{ matrix.p }}", path: ses/g, retention-days: 5, if-no-files-found: ignore }
+  topla:
+    needs: uret
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "ses-*", merge-multiple: true, path: g }
+      - run: |
+          cd g && ls | wc -l && git init -q -b sesler && git add -A && git -c user.name=ses -c user.email=ses@users.noreply.github.com commit -qm "meal sesleri ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sesler

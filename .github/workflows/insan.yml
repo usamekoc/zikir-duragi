@@ -1,0 +1,44 @@
+name: Namaz canlandirma
+on: {push: {branches: [insan]}}
+permissions: {contents: write}
+concurrency: {group: insan, cancel-in-progress: true}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        kisi: [e, k]
+        is: ["resim", "tekbir,bagla,elkaldir", "salin,ruku,kiyamdan", "kavme,celse,secde2", "secde,sag", "kalk,sol", "kalkotur,h_sol", "h_dur,h_kiyam", "h_ruku,h_secde", "h_otur,h_sag", "y_kiyam,y_otur"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 && pip install -q bpy==5.3.1 pillow
+      - name: Model (Microsoft Rocketbox, MIT)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/microsoft/Microsoft-Rocketbox.git rb
+          cd rb && git sparse-checkout set --no-cone /Assets/Avatars/Adults/Male_Adult_15/ /Assets/Avatars/Adults/Female_Adult_06/
+      - name: Cek
+        env: {KISI: "${{ matrix.kisi }}", IS: "${{ matrix.is }}"}
+        run: |
+          export RB=$PWD/rb; mkdir -p cik
+          if [ "$IS" = resim ]; then python kare.py $KISI resim 720 64 | grep cekim
+            for f in /tmp/k/*.png; do ffmpeg -y -loglevel error -i $f -quality 82 cik/$(basename $f .png).webp; done
+          else python kare.py $KISI $IS 540 28 | grep -c cekim
+            for d in /tmp/k/*/; do ffmpeg -y -loglevel error -framerate 20 -i $d%03d.png -c:v libx264 -preset veryslow -crf 25 -pix_fmt yuv420p -movflags +faststart cik/$(basename $d).mp4; done
+          fi
+          ls -la cik
+      - uses: actions/upload-artifact@v4
+        with: {name: "c-${{ matrix.kisi }}-${{ strategy.job-index }}", path: cik}
+  topla:
+    needs: cek
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "c-*", merge-multiple: true, path: cik}
+      - run: |
+          cd cik && ls -la && git init -q -b insan-cikti && git add -A && git -c user.name=usamekoc -c user.email=usamekoc@users.noreply.github.com commit -qm "Namaz canlandirma ciktisi"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" insan-cikti
