@@ -1,6 +1,6 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from durus import *
 FPS=20
-GEC=dict(tekbir=(['dur','tekbir'],[1.1]),bagla=(['tekbir','kiyam'],[1.1]),elkaldir=(['kiyam','tekbir'],[1.0]),salin=(['tekbir','dur'],[1.0]),ruku=(['kiyam','ruku'],[1.5]),kavme=(['ruku','dur'],[1.4]),secde=(['dur','diz','secde'],[1.3,1.1]),celse=(['secde','otur'],[1.4]),secde2=(['otur','secde'],[1.3]),kalk=(['secde','diz','kiyam'],[1.1,1.4]),sag=(['otur','sag'],[1.0]),sol=(['sag','otur','sol'],[.7,.8]),kiyamdan=(['kiyam','dur'],[.9]),kalkotur=(['otur','diz','kiyam'],[1.0,1.4]))
+GEC=dict(tekbir=(['dur','tekbir'],[1.1]),bagla=(['tekbir','kiyam'],[1.1]),elkaldir=(['kiyam','tekbir'],[1.0]),salin=(['tekbir','dur'],[1.0]),ruku=(['kiyam','ruku'],[1.5]),kavme=(['ruku','dur'],[1.4]),secde=(['dur','diz','secde'],[1.3,1.1]),celse=(['secde','otur'],[1.4]),secde2=(['otur','secde'],[1.3]),kalk=(['secde','diz','kiyam'],[1.1,1.4]),sag=(['otur','sag'],[1.0]),sol=(['sag','otur','sol'],[.7,.8]),druku=(['dur','ruku'],[1.5]),kiyamdan=(['kiyam','dur'],[.9]),kalkotur=(['otur','diz','kiyam'],[1.0,1.4]))
 DURAN=['dur','kiyam','ruku','secde','otur','sag','sol']
 def kaydet(s,f):
     f(s);return dict(b={p.name:p.matrix_basis.decompose() for p in s.pb},ay={y:s.p(f'{y} Foot') for y in'LR'},dz={y:s.p(f'{y} Calf') for y in'LR'},to={y:(s.p(f'{y} Toe0')-s.p(f'{y} Foot')).normalized() for y in'LR'})
@@ -31,7 +31,7 @@ def kareler(ad):
             n=round(sn*FPS);o+=[(d[i],d[i+1],(j/n),None) for j in range(n)]
         n=len(o);tek=len(z)==1
         return [(a,b,yum(t) if tek else (t*t*(3-2*t)*.55+t*.45),None) for a,b,t,_ in o]+[(d[-2],d[-1],1.0,None)]
-    p=ad[2:] ;return [(p,p,0,j/50) for j in range(50)]
+    p=ad.split('_')[-1];p={'sag2':'asag','sol2':'asol'}.get(p,p);return [(p,p,0,j/50) for j in range(50)]
 if __name__=='__main__':
     k,ad,gen,orn=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);atla=int(sys.argv[5]) if len(sys.argv)>5 else 1
     if ad=='resim':
@@ -39,7 +39,16 @@ if __name__=='__main__':
         Y=dict(dur=((-3.3,-2.4,1.35),(0,-.12,.86),62),ruku=((-3.6,-1.5,1.1),(0,-.18,.62),68),secde=((-3.4,-1.9,1.0),(0,-.42,.34),68),otur=((-3.1,-2.3,1.05),(0,-.33,.47),74),sag=((-2.2,-3.2,1.05),(0,-.33,.50),74),sol=((2.2,-3.2,1.05),(0,-.33,.50),74))
         for d in('dur','tekbir','kiyam','ruku','secde','otur','sag','sol'):ara(s,P[d],P[d],0);kamera(*Y.get(d,Y['dur']));cek(f'/tmp/k/{k}_{d}.png')
         s,P=hazir(k,gen,orn,True);ara(s,P['kiyam'],P['kiyam'],0);kamera((-3.6,2.6,1.75),(0,-.75,.78),58);cek(f'/tmp/k/{k}_cenaze.png');sys.exit()
-    s,P=hazir(k,gen,orn)
+    CN=ad.startswith('c_')
+    if CN:
+        GEC.update(c_tekbir=(['dur','tekbir'],[1.1]),c_bagla=(['tekbir','kiyam'],[1.1]),c_sag=(['kiyam','asag'],[1.0]),c_sol=(['asag','kiyam','asol'],[.7,.8]))
+    s,P=hazir(k,gen,orn,CN)
+    if CN:
+        f=E_ if k=='e' else K
+        def sel(y):
+            def g(x):f['kiyam'](x);x.ek('Head',(1,0,0),-14);x.ek('Neck',(0,0,1),-y*26);x.ek('Head',(0,0,1),-y*42)
+            return g
+        P['asag']=kaydet(s,sel(1));P['asol']=kaydet(s,sel(-1));kamera((-3.9,2.3,1.75),(0,-.72,.80),60)
     for a_ in ad.split(','):
         os.makedirs(f'/tmp/k/{k}_{a_}',exist_ok=True);L=kareler(a_)
         for i,(a,b,t,n) in enumerate(L):

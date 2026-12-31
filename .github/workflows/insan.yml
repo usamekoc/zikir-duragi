@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         kisi: [e, k]
-        is: ["resim", "tekbir,bagla,elkaldir", "salin,ruku,kiyamdan", "kavme,celse,secde2", "secde,sag", "kalk,sol", "kalkotur,h_sol", "h_dur,h_kiyam", "h_ruku,h_secde", "h_otur,h_sag", "y_kiyam,y_otur"]
+        is: ["druku", "c_tekbir,c_bagla", "c_sag,c_sol", "c_h_dur,c_h_kiyam", "c_h_sag2,c_h_sol2"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,5 +40,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "c-*", merge-multiple: true, path: cik}
       - run: |
-          cd cik && ls -la && git init -q -b insan-cikti && git add -A && git -c user.name=usamekoc -c user.email=usamekoc@users.noreply.github.com commit -qm "Namaz canlandirma ciktisi"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" insan-cikti
+          cd cik && ls -la && git init -q -b insan-cikti2 && git add -A && git -c user.name=usamekoc -c user.email=usamekoc@users.noreply.github.com commit -qm "Namaz canlandirma ciktisi"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" insan-cikti2
