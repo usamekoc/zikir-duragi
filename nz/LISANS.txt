@@ -1,0 +1,3 @@
+İnsan modelleri: Microsoft Rocketbox, MIT License, Copyright (c) 2020 Microsoft
+https://github.com/microsoft/Microsoft-Rocketbox
+Görüntüler Zikir Durağı için bilgisayarda canlandırıldı. s_*.mp3 dosyaları yapay sesle üretildi.

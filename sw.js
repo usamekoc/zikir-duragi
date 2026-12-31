@@ -1,7 +1,7 @@
-const C="zikir-duragi-v60",Q="zd-kuran-v2",W="zd-kelime-v1",D="zd-dinle-v1";
+const C="zikir-duragi-v61",Q="zd-kuran-v2",W="zd-kelime-v1",D="zd-dinle-v1",N="zd-nz-v1";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-180.png","./q/index.json","./q/dua.json","./q/hadis.json","./q/esma.json","./q/gunhadis.json","./q/soru.json","./q/kardes.json","./q/hafs.ttf","./p/index.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==Q&&k!==W&&k!==D).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==Q&&k!==W&&k!==D&&k!==N).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET")return;
   const u=new URL(e.request.url);
@@ -21,6 +21,7 @@ self.addEventListener("fetch",e=>{
     return;
   }
   if(u.origin===location.origin&&/\/d\/ort[^/]*$/.test(u.pathname)){e.respondWith(caches.open(D).then(c=>c.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));return}
+  if(u.origin===location.origin&&/\/nz\/[^/]+\.(webp|mp4)$/.test(u.pathname)&&!e.request.headers.get("range")){e.respondWith(caches.open(N).then(c=>c.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{if(r.status===200)c.put(e.request,r.clone());return r}))));return}
   if(/\.onnx$/.test(u.pathname))return;
   if(/\.(mp3)$/.test(u.pathname))return;
   e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{
