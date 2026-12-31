@@ -429,7 +429,6 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
     <div id="qPage" hidden></div>
   </div>
   <div class="wp" id="wPop" hidden></div>
-  <div id="hz" role="group" aria-label="Ses hızı" hidden><button data-hz="-1" aria-label="Yavaşlat">−</button><span id="hzT"></span><button data-hz="1" aria-label="Hızlandır">+</button></div>
   <div class="pl" id="qPl" hidden><button id="plStop" aria-label="Durdur">■</button><button id="plPause" aria-label="Duraklat">❚❚</button><span id="plT"></span><button id="plNext" aria-label="Sonraki">›</button><div class="trB"><button id="trBk" aria-label="15 saniye geri">−15</button><input type="range" id="trR" min="0" max="1000" value="0" aria-label="Kaydın neresi"><button id="trFw" aria-label="15 saniye ileri">+15</button></div></div>
   <audio id="qAu" preload="auto"></audio><audio id="qAu2" preload="auto"></audio>
 </main>
@@ -736,6 +735,7 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
 <div class="dlg" id="pop"><div class="box" id="popB" style="max-height:88vh;overflow:auto"></div></div>
 <div class="dlg" id="dlg"><div class="box"><p id="dlgT"></p><div class="acts"><button class="p" id="dlgY">Evet</button><button class="ghost" id="dlgN">Vazgeç</button></div></div></div>
 
+<div id="hz" role="group" aria-label="Ses hızı" hidden><button data-hz="-1" aria-label="Yavaşlat">−</button><span id="hzT"></span><button data-hz="1" aria-label="Hızlandır">+</button></div>
 <script>
 {
 const V=[["sabah","Sabah"],["ogle","Öğle"],["ikindi","İkindi"],["aksam","Akşam"],["yatsi","Yatsı"],["vitir","Vitir"]];
@@ -2101,7 +2101,7 @@ setInterval(srBak,20000);setTimeout(srBak,4000);document.addEventListener("visib
 const hzNe=()=>NP?"n":qPlaying?(G?(G.ar?"o":"m"):P?(P.meal||qSpk?"m":"o"):qSpk?"m":"o"):EZP||TR?"o":"";
 const hzAl=k=>k==="o"?hzY(S.qSet.rate||1):hzY((S.qSet.mrate||.95)/.95);
 function hzKur(k,v){if(k==="o"){S.qSet.rate=v;const A=au();A.playbackRate=A.defaultPlaybackRate=v}else{S.qSet.mrate=v*.95;for(const A of[nEl,mA()])A.playbackRate=A.defaultPlaybackRate=v}save();if($("qRate"))$("qRate").value=String(hzAl("o"));if($("qMRate"))$("qMRate").value=String(hzAl("m"));hzBak()}
-function hzBak(){const k=hzNe(),e=$("hz");if(!k){if(!e.hidden)e.hidden=true;return}const v=hzAl(k),t=`${String(v).replace(".",",")}×<small>${k==="o"?"Okuma":k==="m"?"Meal":"Anlatım"} hızı</small>`;if(e.dataset.t!==t){e.dataset.t=t;$("hzT").innerHTML=t}e.querySelector('[data-hz="-1"]').disabled=v<=HZ[0];e.querySelector('[data-hz="1"]').disabled=v>=HZ[HZ.length-1];const p=$("qPl");e.style.bottom=p.hidden?"":(innerHeight-p.getBoundingClientRect().top+8)+"px";e.hidden=false}
+function hzBak(){const k=hzNe(),e=$("hz");if(!k){if(!e.hidden)e.hidden=true;return}const v=hzAl(k),t=`${String(v).replace(".",",")}×<small>${k==="o"?"Okuma":k==="m"?"Meal":"Anlatım"} hızı</small>`;if(e.dataset.t!==t){e.dataset.t=t;$("hzT").innerHTML=t}e.querySelector('[data-hz="-1"]').disabled=v<=HZ[0];e.querySelector('[data-hz="1"]').disabled=v>=HZ[HZ.length-1];const p=$("qPl");const pr=p.getBoundingClientRect();e.style.bottom=pr.height?(innerHeight-pr.top+8)+"px":"";e.hidden=false}
 $("hz").addEventListener("click",e=>{const b=e.target.closest("[data-hz]"),k=hzNe();if(!b||!k)return;const i=HZ.indexOf(hzAl(k))+(+b.dataset.hz);if(HZ[i])hzKur(k==="o"?"o":"m",HZ[i])});
 setInterval(hzBak,400);
 /* ---- sesli anlatım: hazır kayıtlar n/<özet>.mp3; metin değişirse özet tutmaz, düğme çıkmaz ---- */
