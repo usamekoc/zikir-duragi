@@ -27,7 +27,7 @@ const tur=c=>HRK.includes(c)?"h":MED.includes(c)?"m":c==="ڇ"?"k":"s";
 function kos(L){const R=[];for(const x of L){const s=R[R.length-1];if(s&&s.c===x.c&&(s.w===x.w||tur(x.c)!=="h")){s.n++;s.p=Math.max(s.p,x.p||0)}else R.push({c:x.c,n:1,w:x.w,p:x.p==null?1:x.p,t:x.t})}return R}
 function fark(a,b){if(a.c===b.c)return Math.min(.4,.1*Math.abs(a.n-b.n));const x=tur(a.c),y=tur(b.c);if(x!==y)return(x==="m"&&y==="h"||x==="h"&&y==="m")?1.3:1.9;if(x==="s"&&(YAK.some(g=>g.includes(a.c)&&g.includes(b.c))||GUN.includes(a.c)&&GUN.includes(b.c)))return .7;return 1}
 /* bek: [seslerin dizisi, kelime başına ses sayısı]; duy: çözülen sesler */
-function kiyas(bek,duy){const E0=[];let k=0;bek[1].forEach((n,w)=>{for(let i=0;i<n;i++)E0.push({c:bek[0][k++],w})});const E=kos(E0),D=kos(duy.map(x=>({c:x.c,p:x.p,t:x.t}))),n=E.length,m=D.length,G=[],Y=[];
+function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.12:esik;const E0=[];let k=0;bek[1].forEach((n,w)=>{for(let i=0;i<n;i++)E0.push({c:bek[0][k++],w})});const E=kos(E0),D=kos(duy.map(x=>({c:x.c,p:x.p,t:x.t}))),n=E.length,m=D.length,G=[],Y=[];
   const sil=x=>tur(x.c)==="m"?.8:tur(x.c)==="k"?.5:1;
   for(let i=0;i<=n;i++){G.push(new Float64Array(m+1));Y.push(new Uint8Array(m+1))}for(let i=1;i<=n;i++){G[i][0]=G[i-1][0]+sil(E[i-1]);Y[i][0]=1}for(let j=1;j<=m;j++){G[0][j]=0;Y[0][j]=2}
   for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const a=G[i-1][j-1]+fark(E[i-1],D[j-1]),b=G[i-1][j]+sil(E[i-1]),c=G[i][j-1]+(i===n?.5:sil(D[j-1]));if(a<=b&&a<=c){G[i][j]=a;Y[i][j]=0}else if(b<=c){G[i][j]=b;Y[i][j]=1}else{G[i][j]=c;Y[i][j]=2}}
@@ -37,7 +37,9 @@ function kiyas(bek,duy){const E0=[];let k=0;bek[1].forEach((n,w)=>{for(let i=0;i
   const atla=S.map(x=>x.t>1&&x.y/x.t<.34);atla.forEach((x,w)=>{if(x)R.push({w,a:2,m:"Bu kelime okunmadı ya da çok farklı duyuldu."})});
   const son=E.length-1;let sw=0,basladi=false;const ek=(w,a,m)=>{if(!atla[w]&&!R.some(r=>r.w===w&&r.m===m))R.push({w,a,m})};
   const ariz=x=>{const i=E.indexOf(x);return x.w===K-1&&E.slice(i+1).every(y=>tur(y.c)!=="h"&&tur(y.c)!=="m")};
-  A.forEach(([e,d],q)=>{if(e){sw=e.w;basladi=true;
+  /* model beklenen sesi de olası görüyorsa uyarma */
+  const olas=(q,c)=>{if(!PM)return false;let a=0,b=1e9;for(let i=q-1;i>=0;i--)if(A[i][1]){a=A[i][1].t;break}for(let i=q+1;i<A.length;i++)if(A[i][1]){b=A[i][1].t+.04;break}if(A[q][1]&&b<A[q][1].t+.1)b=A[q][1].t+.1;return PM(c,a,b)>=SN};
+  A.forEach(([e,d],q)=>{if(e){sw=e.w;basladi=true;if((!d||d.c!==e.c)&&olas(q,e.c))return;
       if(!d){const t=tur(e.c);if(t==="m")ek(e.w,e.n>=2?2:1,"Uzatma yapılmadı, sesi "+(e.n>=4?"4":"2")+" ölçü uzat.");else if(t==="k")ek(e.w,1,"Kalkale eksik: durunca harfi hafifçe sıçrat.");else if(t==="h"){if(e.w<K)ek(e.w,2,AD[e.c][0].toUpperCase()+AD[e.c].slice(1)+" duyulmadı.")}else ek(e.w,2,(AD[e.c]||e.c)+" harfi duyulmadı.");return}
       if(e.c===d.c){const t=tur(e.c);if(t==="m"){if(ariz(e)){if(d.n<2)ek(e.w,1,"Sondaki uzatma kısa kaldı.")}else if(e.n<=3&&d.n<2)ek(e.w,1,"Uzatma kısa kaldı, 2 ölçü uzat.");else if(e.n>=4&&d.n<3)ek(e.w,1,"Bu med daha uzun okunur, yaklaşık 4 ölçü.");else if(e.n<=2&&d.n>=4)ek(e.w,1,"Uzatma fazla oldu, 2 ölçü yeter.")}
         else if(t==="s"){if(e.n>=3&&GUN.includes(e.c)&&d.n<2)ek(e.w,1,"Gunne kısa: sesi genizden tut.");else if(e.n===2&&d.n===1&&d.p>.6)ek(e.w,1,"Şedde: "+(AD[e.c]||"harf")+" harfini iki kere okur gibi bastır.")}return}
@@ -52,6 +54,7 @@ function bol(p){const X=26*16000,R=[];let i=0;while(p.length-i>X){let b=i+18*160
 function kirp(p){let m=0;for(const v of p)m=Math.max(m,Math.abs(v));if(m<.004)return null;const e=Math.max(.004,m*.03);let a=0,b=p.length-1;while(a<b&&Math.abs(p[a])<e)a++;while(b>a&&Math.abs(p[b])<e)b--;const q=p.slice(Math.max(0,a-3200),Math.min(p.length,b+4800)),g=.7/m;for(let i=0;i<q.length;i++)q[i]*=Math.min(g,8);return q}
 let OT=null,SEM=null;
 async function yukle(kok,cfg,buf){if(OT)return;const o=self.ort;o.env.wasm.numThreads=1;o.env.wasm.wasmPaths=kok;SEM=cfg;OT=await o.InferenceSession.create(buf,{executionProviders:["wasm"],graphOptimizationLevel:"all"})}
-async function dinle(pcm){const O=[];let t0=0;for(const p of bol(pcm)){const{d,T}=mel(p),o=self.ort,r=await OT.run({mel:new o.Tensor("float32",d,[1,80,T]),riwaya:new o.Tensor("int64",BigInt64Array.from([0n]),[1])}),L=r.logprobs;for(const x of coz(L.data,L.dims[1],L.dims[2],SEM)){x.t+=t0;O.push(x)}t0+=p.length/16000}return O}
+async function dinle(pcm){const O=[],B=[];let t0=0;for(const p of bol(pcm)){const{d,T}=mel(p),o=self.ort,r=await OT.run({mel:new o.Tensor("float32",d,[1,80,T]),riwaya:new o.Tensor("int64",BigInt64Array.from([0n]),[1])}),L=r.logprobs;for(const x of coz(L.data,L.dims[1],L.dims[2],SEM)){x.t+=t0;O.push(x)}B.push([t0,L.dims[1],L.data]);t0+=p.length/16000}
+  O.pm=(c,a,b)=>{const k=SEM.indexOf(c),V=SEM.length;if(k<0)return 0;let m=-1e9;for(const[s,T,D]of B)for(let t=Math.max(0,Math.floor((a-s)/.02));t<=Math.min(T-1,Math.ceil((b-s)/.02));t++)if(D[t*V+k]>m)m=D[t*V+k];return Math.exp(m)};return O}
 self.ZDin={mel,coz,kiyas,bol,kirp,yukle,dinle,var:()=>!!OT};
 })();
