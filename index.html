@@ -203,6 +203,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 @media(prefers-reduced-motion:reduce){#srB{transition:none}}
 .dn{margin-top:12px;padding:12px;border-radius:14px;background:var(--track)}.dn .mik{width:100%;min-height:52px;border-radius:14px;background:var(--pri);color:var(--priInk);font-size:17px;font-weight:700}.dn .mik.on{background:var(--acc);color:#fff}.dn .sv{height:8px;border-radius:9px;background:var(--card);overflow:hidden;margin-top:10px}.dn .sv i{display:block;height:100%;width:0;background:var(--ok)}
 .dn .dnA{font-size:28px;line-height:2.1;text-align:center;direction:rtl;margin:10px 0}.dn .dnA span{padding:0 4px;border-radius:8px}.dn .dnA .e2{background:#d9483b;color:#fff}.dn .dnA .e1{background:#e9b528;color:#2b2100}.dn .dnL{display:grid;gap:8px}.dn .dnL div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4}.dn .dnL b{font-size:24px;line-height:1.7;margin:0;font-weight:400}
+#hz{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 22px rgba(0,0,0,.24);padding:4px}#hz[hidden]{display:none}#hz button{width:46px;height:46px;border-radius:50%;background:var(--pri);color:var(--priInk);font-size:24px;line-height:1;font-weight:700}#hz button:disabled{opacity:.35}#hz span{min-width:78px;text-align:center;font-size:18px;font-weight:700;line-height:1.1}#hz small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 .sb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--track);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;margin:4px 0 8px}.sb.on{background:var(--acc);color:#fff}
 .okunan{outline:3px solid var(--acc);outline-offset:4px;border-radius:8px}
 .vkCt,.vkDy{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}.vkCt::-webkit-scrollbar,.vkDy::-webkit-scrollbar{display:none}
@@ -417,17 +418,18 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
       <p class="small" style="margin:0">Ali Özek ve diğerleri: QuranEnc.com, sürüm 1.0.1. Elmalılı'da altı noktalı eski kelimelere dokununca anlamı çıkar. Hazır olan surelerin meali yapay zekâ sesiyle okunur, diğerlerinde telefonun sesi kullanılır.</p>
       <label>Dinleme<select id="qMode"><option value="ar">Arapça</option><option value="tr">Arapça + Türkçe (kayıt, erkek ses)</option><option value="both">Arapça + meal</option><option value="ml">Sadece meal</option></select></label>
       <label>"Arapça + meal"de meal ne zaman okunsun?<select id="qGr"><option value="d">Durak durak (cümle tamamlanınca)</option><option value="a">Her ayetten sonra</option></select></label>
-      <label>Arapça okuma hızı<select id="qRate"><option value="0.75">Yavaş (0.75×)</option><option value="1">Normal</option><option value="1.25">Hızlı (1.25×)</option><option value="1.5">Çok hızlı (1.5×)</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+      <label>Arapça okuma hızı<select id="qRate"><option value="0.75">0,75× (yavaş)</option><option value="1">1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label>
       <label>Okuyan hafız<select id="qKari"></select></label>
       <p class="small" style="margin:0">"Arapça + Türkçe (kayıt)" tek ses dosyasıdır: Sa'd el-Gâmidî okur, tercümeyi Hayri Küçükdeniz seslendirir (kaynak: mp3quran.net). Hafız ve ses seçimi bu kayıtta geçerli değildir; okunan meal ekrandakinden farklı olabilir. Ortadaki bir ayetten başlatırsan yaklaşık yerden başlar, −15 / +15 ile ayarla.</p>
       <p class="small" style="margin:0">İstediğin ayetten başlatmak için o ayetin altındaki "▶ Buradan dinle"ye bas. Sayfa görünümünde ayet numarasına (yuvarlak işarete) dokun.</p>
       <label>Meali okuyan ses<select id="qVoice"></select></label>
-      <label>Meal okuma hızı<select id="qMRate"><option value="0.75">Yavaş</option><option value="0.95">Normal</option><option value="1.15">Hızlı</option><option value="1.35">Çok hızlı</option></select></label>
+      <label>Meal ve anlatım hızı<select id="qMRate"><option value="0.75">0,75× (yavaş)</option><option value="1">1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label>
     </div>
     <div id="qBody"></div>
     <div id="qPage" hidden></div>
   </div>
   <div class="wp" id="wPop" hidden></div>
+  <div id="hz" role="group" aria-label="Ses hızı" hidden><button data-hz="-1" aria-label="Yavaşlat">−</button><span id="hzT"></span><button data-hz="1" aria-label="Hızlandır">+</button></div>
   <div class="pl" id="qPl" hidden><button id="plStop" aria-label="Durdur">■</button><button id="plPause" aria-label="Duraklat">❚❚</button><span id="plT"></span><button id="plNext" aria-label="Sonraki">›</button><div class="trB"><button id="trBk" aria-label="15 saniye geri">−15</button><input type="range" id="trR" min="0" max="1000" value="0" aria-label="Kaydın neresi"><button id="trFw" aria-label="15 saniye ileri">+15</button></div></div>
   <audio id="qAu" preload="auto"></audio><audio id="qAu2" preload="auto"></audio>
 </main>
@@ -739,6 +741,7 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
 const V=[["sabah","Sabah"],["ogle","Öğle"],["ikindi","İkindi"],["aksam","Akşam"],["yatsi","Yatsı"],["vitir","Vitir"]];
 const PRE=[["Estağfirullah",100],["Salavat-ı şerife",100],["Sübhanallah",33],["Elhamdülillah",33],["Allahu ekber",33],["Kelime-i tevhid",100],["İhlas suresi",11],["Yasin-i şerif",1]];
 const KEY="kaza-takip-v1";
+const HZ=[.75,1,1.25,1.5,1.75,2],hzY=x=>HZ.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
 const locN=l=>{const r={il:String(l.il||""),ilAd:String(l.ilAd||""),ilce:String(l.ilce),ilceAd:String(l.ilceAd||"")};if(isFinite(l.lat)&&isFinite(l.lon)&&l.lat!=null){r.lat=+l.lat;r.lon=+l.lon}return r};
 const blank=()=>({locs:[],debt:Object.fromEntries(V.map(v=>[v[0],0])),done:Object.fromEntries(V.map(v=>[v[0],0])),vitir:true,log:[],daily:{},calc:{},virds:[],vd:{},oruc:{debt:0,done:0,last:""},calcO:{},loc:null,np:{},hatims:[],qLast:null,qPage:0,iyi:{},ortak:[],hName:"",uid:"",locAuto:false,eb:[],ebl:0,goal:null,rd:{},qV:"s",ez:{},tevbe:[],ua:{min:15,on:false},kbPos:null,sr:{f:"v",son:"",i:0,n:0,d:0},qSet:{tec:true,meal:true,mode:"ar"}});
 let S=blank(),ref=null,ready=false,writing=false,pending=false,editId=null;
@@ -754,7 +757,7 @@ function norm(o){const b=blank();if(!o||typeof o!=="object")return b;try{o=JSON.
   if(o.rd&&typeof o.rd==="object")for(const k of Object.keys(o.rd).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-90)){const v=o.rd[k];if(v&&typeof v==="object")b.rd[k]={p:Array.isArray(v.p)?v.p.map(Number).filter(x=>x>0&&x<605):[],x:Math.max(0,+v.x||0)}}
   b.ebl=Math.max(0,Math.min(30,+o.ebl||0));b.qV=o.qV==="p"?"p":"s";
   if(o.ez&&typeof o.ez==="object")for(const k in o.ez){const v=o.ez[k];if(/^\d{1,3}:\d{1,3}$/.test(k)&&v&&/^\d{4}-\d\d-\d\d$/.test(v.d))b.ez[k]={l:Math.max(0,Math.min(5,+v.l||0)),d:v.d}}
-  if(Array.isArray(o.eb))b.eb=o.eb.filter(x=>Number.isInteger(x)&&x>=0&&x<28);if(Array.isArray(o.tevbe))b.tevbe=o.tevbe.filter(x=>typeof x==="string").slice(-400);if(o.ua&&typeof o.ua==="object")b.ua={min:Math.max(0,Math.min(120,+o.ua.min||0)),on:!!o.ua.on};if(Array.isArray(o.kbPos))b.kbPos=o.kbPos;if(o.qSet&&typeof o.qSet==="object")b.qSet={src:o.qSet.src==="e"?"e":"o",gr:o.qSet.gr==="a"?"a":"d",tec:o.qSet.tec!==false,meal:o.qSet.meal!==false,mode:["ar","ml","both","tr"].includes(o.qSet.mode)?o.qSet.mode:"ar",fz:Math.max(.8,Math.min(1.8,+o.qSet.fz||1)),rate:[.75,1,1.25,1.5,1.75,2].includes(+o.qSet.rate)?+o.qSet.rate:1,kari:String(o.qSet.kari||""),voice:typeof o.qSet.voice==="string"?o.qSet.voice:"",mrate:[.75,.95,1.15,1.35].includes(+o.qSet.mrate)?+o.qSet.mrate:.95};return b}
+  if(Array.isArray(o.eb))b.eb=o.eb.filter(x=>Number.isInteger(x)&&x>=0&&x<28);if(Array.isArray(o.tevbe))b.tevbe=o.tevbe.filter(x=>typeof x==="string").slice(-400);if(o.ua&&typeof o.ua==="object")b.ua={min:Math.max(0,Math.min(120,+o.ua.min||0)),on:!!o.ua.on};if(Array.isArray(o.kbPos))b.kbPos=o.kbPos;if(o.qSet&&typeof o.qSet==="object")b.qSet={src:o.qSet.src==="e"?"e":"o",gr:o.qSet.gr==="a"?"a":"d",tec:o.qSet.tec!==false,meal:o.qSet.meal!==false,mode:["ar","ml","both","tr"].includes(o.qSet.mode)?o.qSet.mode:"ar",fz:Math.max(.8,Math.min(1.8,+o.qSet.fz||1)),rate:hzY(+o.qSet.rate||1),kari:String(o.qSet.kari||""),voice:typeof o.qSet.voice==="string"?o.qSet.voice:"",mrate:hzY(+o.qSet.mrate/.95||1)*.95};return b}
 function trim(obj,n){const k=Object.keys(obj).sort();while(k.length>n)delete obj[k.shift()]}
 
 try{const l=localStorage.getItem(KEY);if(l)S=norm(JSON.parse(l))}catch(e){}
@@ -1205,15 +1208,15 @@ function ayHTML(s,a,v){return `<div class="ay" id="a-${s}-${a}" data-s="${s}" da
 <div class="aa"><button data-act="play">▶ Buradan dinle</button><a href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button data-act="mark">Burada kaldım</button></div></div>`}
 function shHTML(s){const x=QI.sure[s-1];return `<div class="sh"><b>${esc(x[1])} Suresi</b><small>${x[3]} ayet · ${x[4]==="makki"?"Mekkî":"Medenî"}</small>${s!==1&&s!==9?`<div class="ar">${BESMELE}</div>`:""}</div>`}
 function showReader(title){$("qHome").hidden=true;$("qRead").hidden=false;$("qTitle").textContent=title;qOpts();scrollTo(0,0)}
-function qOpts(){$("qRead").style.setProperty("--fz",S.qSet.fz||1);$("qPage").classList.toggle("notec",!S.qSet.tec);$("qPage").classList.toggle("nomeal",!S.qSet.meal);$("qBody").classList.toggle("notec",!S.qSet.tec);$("qBody").classList.toggle("nomeal",!S.qSet.meal);$("qTec").classList.toggle("on",!!S.qSet.tec);$("qMeal").classList.toggle("on",!!S.qSet.meal);$("qMode").value=S.qSet.mode||"ar";$("qRate").value=String(S.qSet.rate||1);if(!$("qKari").options.length)$("qKari").innerHTML=RECS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join("");$("qKari").value=String(rid());$("qMRate").value=String(S.qSet.mrate||.95)}
+function qOpts(){$("qRead").style.setProperty("--fz",S.qSet.fz||1);$("qPage").classList.toggle("notec",!S.qSet.tec);$("qPage").classList.toggle("nomeal",!S.qSet.meal);$("qBody").classList.toggle("notec",!S.qSet.tec);$("qBody").classList.toggle("nomeal",!S.qSet.meal);$("qTec").classList.toggle("on",!!S.qSet.tec);$("qMeal").classList.toggle("on",!!S.qSet.meal);$("qMode").value=S.qSet.mode||"ar";$("qRate").value=String(S.qSet.rate||1);if(!$("qKari").options.length)$("qKari").innerHTML=RECS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join("");$("qKari").value=String(rid());$("qMRate").value=String(hzY((S.qSet.mrate||.95)/.95))}
 $("qTec").addEventListener("click",()=>{S.qSet.tec=!S.qSet.tec;save();qOpts()});
 $("qMeal").addEventListener("click",()=>{S.qSet.meal=!S.qSet.meal;save();qOpts()});
 $("qSrc").value=S.qSet.src==="e"?"e":"o";$("qSrc").addEventListener("change",()=>{S.qSet.src=$("qSrc").value;save();renderDua();qStop();for(const k in QC)delete QC[k];const y=$("qPage").hidden&&document.querySelector("#qBody .ay"),l=S.qLast,ctx=qCtx;if(y&&!(l&&$("a-"+l.s+"-"+l.a)))openSure(+y.dataset.s,+y.dataset.a);else{qResume();qCtx=ctx}});
 $("qMode").addEventListener("change",()=>{S.qSet.mode=$("qMode").value;save()});
 $("qGr").value=S.qSet.gr==="a"?"a":"d";$("qGr").addEventListener("change",()=>{S.qSet.gr=$("qGr").value;save()});
-$("qRate").addEventListener("change",()=>{S.qSet.rate=+$("qRate").value;au().playbackRate=S.qSet.rate;save()});
+$("qRate").addEventListener("change",()=>{hzKur("o",+$("qRate").value)});
 $("qKari").addEventListener("change",()=>{S.qSet.kari=$("qKari").value;save()});
-$("qMRate").addEventListener("change",()=>{S.qSet.mrate=+$("qMRate").value;save()});
+$("qMRate").addEventListener("change",()=>{hzKur("m",+$("qMRate").value)});
 $("qVoice").addEventListener("change",()=>{S.qSet.voice=$("qVoice").value;VOX=null;save();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Rahmân ve Rahîm olan Allah'ın adıyla");u.lang="tr-TR";const v=trVoice();if(v)u.voice=v;u.rate=S.qSet.mrate||.95;speechSynthesis.speak(u)}catch(e){}});
 $("qSndB").addEventListener("click",()=>{fillVoices();const p=$("qSnd");p.hidden=!p.hidden;$("qSndB").setAttribute("aria-expanded",String(!p.hidden))});
 $("qAll").addEventListener("click",()=>{let f=null;if($("qPage").hidden){const x=document.querySelector("#qBody .ay");if(x)f=[+x.dataset.s,+x.dataset.a]}else{const w=document.querySelector("#qPage [data-k]");if(w)f=w.dataset.k.split(":").slice(0,2).map(Number)}if(f)qPlayFrom(f[0],f[1])});
@@ -2094,6 +2097,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("#srB button");if
 $("srF2").value=S.sr.f;$("srF2").addEventListener("change",()=>{S.sr.f=$("srF2").value;S.sr.son="";save();toast("Kaydedildi.")});
 setInterval(srBak,20000);setTimeout(srBak,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(srBak,2500)});
 
+/* ---- hız düğmesi: ses çalarken her yerde görünür ---- */
+const hzNe=()=>NP?"n":qPlaying?(G?(G.ar?"o":"m"):P?(P.meal||qSpk?"m":"o"):qSpk?"m":"o"):EZP||TR?"o":"";
+const hzAl=k=>k==="o"?hzY(S.qSet.rate||1):hzY((S.qSet.mrate||.95)/.95);
+function hzKur(k,v){if(k==="o"){S.qSet.rate=v;const A=au();A.playbackRate=A.defaultPlaybackRate=v}else{S.qSet.mrate=v*.95;for(const A of[nEl,mA()])A.playbackRate=A.defaultPlaybackRate=v}save();if($("qRate"))$("qRate").value=String(hzAl("o"));if($("qMRate"))$("qMRate").value=String(hzAl("m"));hzBak()}
+function hzBak(){const k=hzNe(),e=$("hz");if(!k){if(!e.hidden)e.hidden=true;return}const v=hzAl(k),t=`${String(v).replace(".",",")}×<small>${k==="o"?"Okuma":k==="m"?"Meal":"Anlatım"} hızı</small>`;if(e.dataset.t!==t){e.dataset.t=t;$("hzT").innerHTML=t}e.querySelector('[data-hz="-1"]').disabled=v<=HZ[0];e.querySelector('[data-hz="1"]').disabled=v>=HZ[HZ.length-1];const p=$("qPl");e.style.bottom=p.hidden?"":(innerHeight-p.getBoundingClientRect().top+8)+"px";e.hidden=false}
+$("hz").addEventListener("click",e=>{const b=e.target.closest("[data-hz]"),k=hzNe();if(!b||!k)return;const i=HZ.indexOf(hzAl(k))+(+b.dataset.hz);if(HZ[i])hzKur(k==="o"?"o":"m",HZ[i])});
+setInterval(hzBak,400);
 /* ---- sesli anlatım: hazır kayıtlar n/<özet>.mp3; metin değişirse özet tutmaz, düğme çıkmaz ---- */
 let NI=null,NP=null;const nEl=new Audio();
 const sOz=t=>{let a=2166136261,b=5381;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c)>>>0}return a.toString(36)+b.toString(36)};
