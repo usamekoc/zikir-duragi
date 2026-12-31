@@ -1031,7 +1031,7 @@ function renderCt(){const L=S.loc,q=S.locs||[];if(!q.length)vkEd=false;
   $("vkEdit").hidden=!q.length;$("vkEdit").textContent=vkEd?"Bitti":"Düzenle"}
 $("vkEdit").addEventListener("click",()=>{vkEd=!vkEd;renderCt()});
 $("vkCt").addEventListener("click",e=>{let b;if(b=e.target.closest("[data-ctx]")){const x=S.locs.splice(+b.dataset.ctx,1)[0];save();if(x&&S.loc&&!S.locAuto&&S.loc.ilce===x.ilce&&S.locs.length){vkSec(S.locs[0]);return}renderCt();return}
-  if(!(b=e.target.closest("[data-ct]")))return;const k=b.dataset.ct;if(k==="ekle"){openPick();return}if(k==="oto"){if(S.locL&&!S.locAuto)vkSec(S.locL,true);autoLoc(false);return}vkSec(S.locs[+k])});
+  if(!(b=e.target.closest("[data-ct]")))return;const k=b.dataset.ct;if(k==="ekle"){openPick();return}if(k==="oto"){if(S.locL&&!S.locAuto){vkSec(S.locL,true);return}autoLoc(false);return}vkSec(S.locs[+k])});
 function renderNf(){const el=$("nfV");if(!el)return;const r=VD&&S.loc&&VD.ilce===S.loc.ilce?dayRow(new Date()):null;if(!r){el.innerHTML="";return}
   const f=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")},g=toMin(r.Gunes),o=toMin(r.Ogle),a=toMin(r.Aksam),y=toMin(r.Yatsi),i=toMin(r.Imsak),gece=i+1440-a;
   el.innerHTML=`<p style="margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--track);line-height:1.6"><b>Bugün, ${esc(locAd(S.loc))}</b><br>Kuşluk: ${f(g+50)} – ${f(o-45)}<br>Evvâbîn: akşam namazından sonra, yatsıya (${f(y)}) kadar<br>Teheccüd için gecenin son üçte biri: ${f(a+gece*2/3)} – ${f(i)}</p>`}
@@ -1110,8 +1110,9 @@ async function autoLoc(silent){
   }catch(e){say("Konum bulunamadı. İl ve ilçeyi elle seçebilirsin.");renderT()}finally{autoBusy=false}
 }
 async function geoGranted(){try{if(!navigator.permissions||!navigator.permissions.query)return false;const p=await navigator.permissions.query({name:"geolocation"});return p.state==="granted"}catch(e){return false}}
-async function autoLocInit(){if(!S.loc){let asked=false;try{asked=!!localStorage.getItem("zd-geoAsked")}catch(e){}if(!asked){try{localStorage.setItem("zd-geoAsked","1")}catch(e){}autoLoc(false)}return}
-  if(S.locAuto){let t=0;try{t=+localStorage.getItem("zd-autoT")||0}catch(e){}if(Date.now()-t>6*3600e3&&await geoGranted())autoLoc(true)}}
+/* konum kendiliğinden istenmez: yalnız düğmeye basınca. iPhone "izin verildi" dese bile yeniden sorduğu için orada açılışta tazeleme de yapılmaz */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||"")&&navigator.maxTouchPoints>1;
+async function autoLocInit(){if(!S.loc||!S.locAuto||IOS)return;let t=0;try{t=+localStorage.getItem("zd-autoT")||0}catch(e){}if(Date.now()-t>6*3600e3&&await geoGranted())autoLoc(true)}
 addEventListener("online",()=>{fetchVakit();fetchHava()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){vkDay=0;fetchVakit();fetchHava();if(!$("pT").hidden)renderT()}});setTimeout(fetchHava,600);
 setInterval(()=>{if(!$("pT").hidden)renderT()},20000);
 
@@ -1524,6 +1525,8 @@ $("kbStart").addEventListener("click",async()=>{
   $("kbInfo").textContent="Konum alınıyor…";
   try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted")$("kbInfo").textContent="Pusula izni verilmedi."}}catch(e){}
   addEventListener("deviceorientationabsolute",kbOri);addEventListener("deviceorientation",kbOri);
+  const kp=S.kbPos||(S.locL&&S.locL.lat?[S.locL.lat,S.locL.lon]:S.loc&&S.loc.lat?[S.loc.lat,S.loc.lon]:null);
+  if(kp&&$("kbStart").textContent!=="Yenile"){kbBear=kbBearing(+kp[0],+kp[1]);kbDraw();$("kbStart").textContent="Yenile";return}
   if(!navigator.geolocation){kbBear=kbBearing(39,35);kbDraw();return}
   navigator.geolocation.getCurrentPosition(p=>{kbBear=kbBearing(p.coords.latitude,p.coords.longitude);S.kbPos=[+p.coords.latitude.toFixed(3),+p.coords.longitude.toFixed(3)];save();kbDraw();$("kbStart").textContent="Yenile"},
     ()=>{if(S.kbPos){kbBear=kbBearing(S.kbPos[0],S.kbPos[1]);kbDraw()}else{$("kbInfo").textContent="Konum izni gerekiyor. Telefon ayarlarından bu uygulamaya konum izni ver."}},{enableHighAccuracy:true,timeout:15000});
