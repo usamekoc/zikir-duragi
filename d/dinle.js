@@ -38,7 +38,9 @@ function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];
   const son=E.length-1;let sw=0,basladi=false;const ek=(w,a,m)=>{if(!atla[w]&&!R.some(r=>r.w===w&&r.m===m))R.push({w,a,m})};
   const ariz=x=>{const i=E.indexOf(x);return x.w===K-1&&E.slice(i+1).every(y=>tur(y.c)!=="h"&&tur(y.c)!=="m")};
   /* model beklenen sesi de olası görüyorsa uyarma */
-  const olas=(q,c)=>{if(!PM)return false;let a=0,b=1e9;for(let i=q-1;i>=0;i--)if(A[i][1]){a=A[i][1].t;break}for(let i=q+1;i<A.length;i++)if(A[i][1]){b=A[i][1].t+.04;break}if(A[q][1]&&b<A[q][1].t+.1)b=A[q][1].t+.1;return PM(c,a,b)>=SN};
+  const olas=(q,c)=>{if(!PM)return false;let a=duy.a||0,b=duy.b||1e9;for(let i=q-1;i>=0;i--)if(A[i][1]){a=A[i][1].t;break}for(let i=q+1;i<A.length;i++)if(A[i][1]){b=A[i][1].t+.04;break}if(A[q][1]&&b<A[q][1].t+.1)b=A[q][1].t+.1;return PM(c,a,b)>=SN};
+  /* art arda dört ve üstü fazla ses: geri dönüp tekrar okumuş, hata değil */
+  const tek=new Set();for(let q=0;q<A.length;){if(A[q][0]){q++;continue}let z=q;while(z<A.length&&!A[z][0])z++;if(z-q>=4)for(let x=q;x<z;x++)tek.add(x);q=z}
   A.forEach(([e,d],q)=>{if(e){sw=e.w;basladi=true;if((!d||d.c!==e.c)&&olas(q,e.c))return;
       if(!d){const t=tur(e.c);if(t==="m")ek(e.w,e.n>=2?2:1,"Uzatma yapılmadı, sesi "+(e.n>=4?"4":"2")+" ölçü uzat.");else if(t==="k")ek(e.w,1,"Kalkale eksik: durunca harfi hafifçe sıçrat.");else if(t==="h"){if(e.w<K)ek(e.w,2,AD[e.c][0].toUpperCase()+AD[e.c].slice(1)+" duyulmadı.")}else ek(e.w,2,(AD[e.c]||e.c)+" harfi duyulmadı.");return}
       if(e.c===d.c){const t=tur(e.c);if(t==="m"){if(ariz(e)){if(d.n<2)ek(e.w,1,"Sondaki uzatma kısa kaldı.")}else if(e.n<=3&&d.n<2)ek(e.w,1,"Uzatma kısa kaldı, 2 ölçü uzat.");else if(e.n>=4&&d.n<3)ek(e.w,1,"Bu med daha uzun okunur, yaklaşık 4 ölçü.");else if(e.n<=2&&d.n>=4)ek(e.w,1,"Uzatma fazla oldu, 2 ölçü yeter.")}
@@ -47,14 +49,30 @@ function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];
       if(e.c==="ں"&&(d.c==="ن"||d.c==="م"))ek(e.w,1,"İhfâ: nunu açık okuma, genizden gizleyerek oku.");else if(e.c==="۾"&&"نمں".includes(d.c))ek(e.w,1,"Nun burada mime döner ya da mim gizlenir, dudakları hafif kapatıp genizden tut.");
       else if(GUN.includes(e.c)&&GUN.includes(d.c)&&"ں۾".includes(d.c))ek(e.w,1,(AD[e.c]||"")+" açık okunur.");
       else if(a==="h"&&b==="h")ek(e.w,2,AD[e.c][0].toUpperCase()+AD[e.c].slice(1)+" yerine "+AD[d.c]+" duyuldu.");else if(e.c==="و"&&"بف".includes(d.c)){if(d.p>=.6)ek(e.w,1,"Vavdan emin olamadım. Doğrusunu dinleyip karşılaştır.")}else if(d.p>=.6&&AD[e.c]&&AD[d.c])ek(e.w,2,AD[e.c]+" yerine "+AD[d.c]+" duyuldu.");else if(a==="m")ek(e.w,2,"Uzatma farklı duyuldu.")}
-    else if(basladi&&d.p>=.7&&A.slice(q+1).some(x=>x[0])){const t=tur(d.c);const o=A.slice(q+1).find(x=>x[0])[0],w=t==="m"||t==="h"?sw:o.w;if(t==="m"&&d.n>=2)ek(w,2,"Burada uzatma yok, kısa oku.");else if(t==="s")ek(w,2,"Fazladan "+(AD[d.c]||"bir")+" sesi duyuldu.")}});
+    else if(basladi&&!tek.has(q)&&d.p>=.7&&A.slice(q+1).some(x=>x[0])){const t=tur(d.c);const o=A.slice(q+1).find(x=>x[0])[0],w=t==="m"||t==="h"?sw:o.w;if(t==="m"&&d.n>=2)ek(w,2,"Burada uzatma yok, kısa oku.");else if(t==="s")ek(w,2,"Fazladan "+(AD[d.c]||"bir")+" sesi duyuldu.")}});
   R.sort((x,y)=>x.w-y.w||y.a-x.a);return{ort,R,bos:false}}
+/* ---- peş peşe ayetler: kaç ayet okunduğunu bul, sesi ayetlere böl ----
+   beks: ayetlerin beklenen okunuşu, vasl: ayet hemze-i vasılla başlıyor mu */
+function coklu(beks,duy,vasl){const D=[];duy.forEach((x,i)=>{const s=D[D.length-1];if(s&&s.c===x.c&&x.t-s.t<.35)s.n++;else D.push({c:x.c,n:1,i});D[D.length-1].t=x.s||x.t});const E=[],U=[];for(let v=0;v<beks.length;v++){if(v&&E.length>D.length*1.5+60)break;for(const x of kos([...beks[v][0]].map(c=>({c}))))E.push(x);U.push(E.length)}
+  const n=E.length,m=D.length,Y=[];if(!m)return[];const sil=x=>tur(x.c)==="k"?.3:.6,DS=D.map(()=>.45),bit=new Set(U);let P=Float64Array.from({length:m+1},(_,j)=>j*.25),en=1e18,son=0,sj=0;Y.push(new Uint8Array(m+1).fill(2));
+  for(let i=1;i<=n;i++){const Q=new Float64Array(m+1),y=new Uint8Array(m+1),e=E[i-1],s=sil(e);Q[0]=P[0]+s;y[0]=1;for(let j=1;j<=m;j++){const a=P[j-1]+fark(e,D[j-1]),b=P[j]+s,c=Q[j-1]+DS[j-1];if(a<=b&&a<=c)Q[j]=a;else if(b<=c){Q[j]=b;y[j]=1}else{Q[j]=c;y[j]=2}}Y.push(y);P=Q;
+    if(bit.has(i))for(let j=0;j<=m;j++){const v=Q[j]+.5*(m-j);if(v<en-1e-9){en=v;son=i;sj=j}}}
+  const K=U.indexOf(son)+1,B=new Array(K+1).fill(0);B[K]=sj;let i=son,j=sj;while(i>0){const y=Y[i][j];if(y===0){i--;j--}else if(y===1)i--;else j--;const z=U.indexOf(i);if(y!==2&&z>=0&&z<K)B[z+1]=j;if(i===0)B[0]=0}
+  /* iki ayet aynı sesle birleşiyorsa sesi paylaştır */
+  const sin=v=>{const b=B[v],x=E[U[v-1]-1],y=E[U[v-1]];if(y&&x.c===y.c)for(const q of[b-1,b])if(D[q]&&D[q].c===x.c&&D[q].n>1)return D[q].i+Math.min(x.n,D[q].n-1);return b<m?D[b].i:duy.length};
+  const R=[];for(let v=0;v<K;v++){const r0=v?sin(v):0,r1=v===K-1?duy.length:sin(v+1),d=duy.slice(r0,r1),ek=[...beks[v][0]],w=beks[v][1].slice();d.pm=duy.pm;if(r0)d.a=duy[r0-1].t;if(r1<duy.length)d.b=duy[r1].t+.04;
+    const yak=(a,b)=>b<duy.length&&a>=0&&duy[b].t-(duy[a].s||duy[a].t)<.35;
+    /* geçerek okuduysa duruşa has sesler aranmaz */
+    if(v<K-1&&yak(r1-1,r1))while(ek.length>2&&/[ڇهاۥۦ]/.test(ek[ek.length-1])){let z=w.length-1;while(z>=0&&!w[z])z--;if(z<0||w[z]<2)break;w[z]--;ek.pop()}
+    if(v&&vasl[v]&&yak(r0-1,r0)&&ek[0]==="ء"&&w[0]>3){ek.splice(0,2);w[0]-=2}
+    R.push(kiyas([ek.join(""),w],d))}
+  return R}
 /* ---- uzun ses: 26 saniyeyi geçerse sessiz yerden böl ---- */
 function bol(p){const X=26*16000,R=[];let i=0;while(p.length-i>X){let b=i+18*16000,mn=1e9;for(let k=i+14*16000;k<i+X-1600;k+=800){let e=0;for(let z=0;z<1600;z+=4)e+=p[k+z]*p[k+z];if(e<mn){mn=e;b=k+800}}R.push(p.subarray(i,b));i=b}R.push(p.subarray(i));return R.filter(x=>x.length>3200)}
 function kirp(p){let m=0;for(const v of p)m=Math.max(m,Math.abs(v));if(m<.004)return null;const e=Math.max(.004,m*.03);let a=0,b=p.length-1;while(a<b&&Math.abs(p[a])<e)a++;while(b>a&&Math.abs(p[b])<e)b--;const q=p.slice(Math.max(0,a-3200),Math.min(p.length,b+4800)),g=.7/m;for(let i=0;i<q.length;i++)q[i]*=Math.min(g,8);return q}
 let OT=null,SEM=null;
 async function yukle(kok,cfg,buf){if(OT)return;const o=self.ort;o.env.wasm.numThreads=1;o.env.wasm.wasmPaths=kok;SEM=cfg;OT=await o.InferenceSession.create(buf,{executionProviders:["wasm"],graphOptimizationLevel:"all"})}
-async function dinle(pcm){const O=[],B=[];let t0=0;for(const p of bol(pcm)){const{d,T}=mel(p),o=self.ort,r=await OT.run({mel:new o.Tensor("float32",d,[1,80,T]),riwaya:new o.Tensor("int64",BigInt64Array.from([0n]),[1])}),L=r.logprobs;for(const x of coz(L.data,L.dims[1],L.dims[2],SEM)){x.t+=t0;O.push(x)}B.push([t0,L.dims[1],L.data]);t0+=p.length/16000}
+async function dinle(pcm,iler){const O=[],B=[];let t0=0;for(const p of bol(pcm)){if(iler){iler(t0*16000/pcm.length);await new Promise(r=>setTimeout(r,30))}const{d,T}=mel(p),o=self.ort,r=await OT.run({mel:new o.Tensor("float32",d,[1,80,T]),riwaya:new o.Tensor("int64",BigInt64Array.from([0n]),[1])}),L=r.logprobs;for(const x of coz(L.data,L.dims[1],L.dims[2],SEM)){x.t+=t0;O.push(x)}B.push([t0,L.dims[1],L.data]);t0+=p.length/16000}
   O.pm=(c,a,b)=>{const k=SEM.indexOf(c),V=SEM.length;if(k<0)return 0;let m=-1e9;for(const[s,T,D]of B)for(let t=Math.max(0,Math.floor((a-s)/.02));t<=Math.min(T-1,Math.ceil((b-s)/.02));t++)if(D[t*V+k]>m)m=D[t*V+k];return Math.exp(m)};return O}
-self.ZDin={mel,coz,kiyas,bol,kirp,yukle,dinle,var:()=>!!OT};
+self.ZDin={mel,coz,kiyas,coklu,bol,kirp,yukle,dinle,var:()=>!!OT};
 })();
