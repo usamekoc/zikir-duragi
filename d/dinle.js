@@ -27,7 +27,7 @@ const tur=c=>HRK.includes(c)?"h":MED.includes(c)?"m":c==="ڇ"?"k":"s";
 function kos(L){const R=[];for(const x of L){const s=R[R.length-1];if(s&&s.c===x.c&&(s.w===x.w||tur(x.c)!=="h")){s.n++;s.p=Math.max(s.p,x.p||0)}else R.push({c:x.c,n:1,w:x.w,p:x.p==null?1:x.p,t:x.t})}return R}
 function fark(a,b){if(a.c===b.c)return Math.min(.4,.1*Math.abs(a.n-b.n));const x=tur(a.c),y=tur(b.c);if(x!==y)return(x==="m"&&y==="h"||x==="h"&&y==="m")?1.3:1.9;if(x==="s"&&(YAK.some(g=>g.includes(a.c)&&g.includes(b.c))||GUN.includes(a.c)&&GUN.includes(b.c)))return .7;return 1}
 /* bek: [seslerin dizisi, kelime başına ses sayısı]; duy: çözülen sesler */
-function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.12:esik;const E0=[];let k=0;bek[1].forEach((n,w)=>{for(let i=0;i<n;i++)E0.push({c:bek[0][k++],w})});const E=kos(E0),D=kos(duy.map(x=>({c:x.c,p:x.p,t:x.t}))),n=E.length,m=D.length,G=[],Y=[];
+function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];let k=0;bek[1].forEach((n,w)=>{for(let i=0;i<n;i++)E0.push({c:bek[0][k++],w})});const E=kos(E0),D=kos(duy.map(x=>({c:x.c,p:x.p,t:x.t}))),n=E.length,m=D.length,G=[],Y=[];
   const sil=x=>tur(x.c)==="m"?.8:tur(x.c)==="k"?.5:1;
   for(let i=0;i<=n;i++){G.push(new Float64Array(m+1));Y.push(new Uint8Array(m+1))}for(let i=1;i<=n;i++){G[i][0]=G[i-1][0]+sil(E[i-1]);Y[i][0]=1}for(let j=1;j<=m;j++){G[0][j]=0;Y[0][j]=2}
   for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const a=G[i-1][j-1]+fark(E[i-1],D[j-1]),b=G[i-1][j]+sil(E[i-1]),c=G[i][j-1]+(i===n?.5:sil(D[j-1]));if(a<=b&&a<=c){G[i][j]=a;Y[i][j]=0}else if(b<=c){G[i][j]=b;Y[i][j]=1}else{G[i][j]=c;Y[i][j]=2}}
