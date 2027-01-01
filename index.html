@@ -526,7 +526,7 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
 .rk{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.rk th,.rk td{text-align:start;padding:7px 4px;border-bottom:1px solid var(--line)}.rk td:last-child,.rk th:last-child{text-align:end;font-weight:700}
 .cg button.ev{position:relative}.cg button small{display:block;font-size:9px;font-weight:500;opacity:.8;line-height:1}
 .cg button.ek{background:#f2d8a4;color:#5a3d00}.cg button.eb{background:#2f9a5f;color:#fff}.cg button.ea{background:#cfe3ea;color:#0f4c5c}.cg button.rz{background:var(--okBg);color:var(--ink)}
-.evl{display:grid;gap:8px;margin-top:8px}.evl div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--track)}.evl div.k{background:#f6e7c6}.evl div.b{background:var(--okBg)}.evl b{display:block}.evl span{color:var(--mut);font-size:14px}.evl em{font-style:normal;font-weight:700;white-space:nowrap;color:var(--pri)}
+.evl{display:grid;gap:8px;margin-top:8px}.evl div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--track)}.evl div.k{background:#f6e7c6}.evl div.b{background:var(--okBg)}.evl b{display:block}.evl span{color:var(--mut);font-size:14px}.evl em{flex:none;font-style:normal;font-weight:700;white-space:nowrap;color:var(--pri)}
 .nx{text-align:center}.nx .big{font-size:44px;font-weight:800;color:var(--pri);line-height:1.1}.nx h3{margin:4px 0}
 @media (prefers-color-scheme:dark){.evl div.k{background:#3a2e14}.cg button.ek{background:#6b5320;color:#fff}.cg button.ea{background:#1f4552;color:#fff}}
 </style>
@@ -581,7 +581,17 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
   <section class="c bk"><h3>Ramazan Bayramı</h3><p>Ramazan'ın ardından gelen üç günlük bayramdır. Bayram sabahı güneş doğduktan yaklaşık 45 dakika sonra bayram namazı (vâcip) kılınır. Bayramda gusletmek, güzel giyinmek, namaza gitmeden önce tatlı bir şey yemek, büyükleri ve akrabaları ziyaret etmek, küskünlükleri bitirmek sünnettir.</p></section>
 </div>
 </main>
-<main class="wrap or" id="pO" hidden>
+<style>
+#sd{position:fixed;inset:0;z-index:38;background:#fbf7ec;color:#1b1b1b;overflow:hidden;user-select:none;-webkit-user-select:none}#sd[hidden]{display:none}
+#sdT{display:flex;width:300%;height:100%;will-change:transform;touch-action:none}.sdP{width:33.3333%;height:100%;padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
+.sdP .mp{width:100%;max-width:640px;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding:4px 10px;display:flex;flex-direction:column;justify-content:space-between;touch-action:none;background:none}.sdP .mp.az{justify-content:center}.sdP .mpl{line-height:var(--sh)}.sdP .olc .mpl,.sdP .mpl.orta{text-align:center;text-align-last:center}.sdP .mph{margin:2px 0;padding:0;line-height:1.5}.sdP .mk,.sdP .mp .w{cursor:default}.sdP .mp.az .mpTop{position:absolute;top:calc(10px + env(safe-area-inset-top));width:calc(33.3333% - 32px);max-width:620px}.sdB{text-align:center;color:#7a6a45}
+.sdU{position:absolute;left:0;right:0;z-index:2;display:flex;gap:8px;align-items:center;justify-content:space-between;background:rgba(15,76,92,.96);color:#fff;transition:transform .2s;padding:10px 12px}.sdU button,.sdU input{min-height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;border:0;font-weight:600;padding:0 14px;font-size:16px}.sdU button:disabled{opacity:.7}.sdU input{width:110px;text-align:center}.sdU [hidden]{display:none}
+#sdA{top:0;padding-top:calc(10px + env(safe-area-inset-top));transform:translateY(-101%)}#sdZ{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom));transform:translateY(101%)}#sd.ust .sdU{transform:none}
+</style>
+<div id="sd" hidden role="dialog" aria-label="Mushaf sayfası"><div class="sdU" id="sdA"><button id="sdGeri">‹ Geri</button><button id="sdN" aria-label="Sayfaya git"></button><input id="sdGit" type="number" inputmode="numeric" min="1" max="604" placeholder="Sayfa no" hidden></div><div id="sdT"><div class="sdP"></div><div class="sdP"></div><div class="sdP"></div></div><div class="sdU" id="sdZ"><button id="sdOk">✓ Okudum</button><button id="sdMeal">Meal ve dinleme ›</button></div></div>
+<main class="wrap or ts" id="pO" hidden>
+  <div class="seg" id="oSeg" style="padding-top:16px"><button data-os="k">Kaza</button><button data-os="g">Oruç günleri</button><button data-os="b">Bilgi</button></div>
+  <div id="oK">
   <div class="sum">
     <div><div class="n" id="oRem">0</div><div class="l">kalan gün</div></div>
     <div class="stat"><b id="oDone">0</b>tutulan</div>
@@ -590,6 +600,46 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
   <div class="bar"><i id="oBar" style="width:0"></i></div>
   <div class="c card" id="oCard"></div>
   <div class="info">Kaza orucu Ramazan dışında herhangi bir günde tutulabilir. Ramazan Bayramı'nın ilk günü ve Kurban Bayramı'nın dört günü oruç tutulmaz.</div>
+  </div>
+  <div id="oG" hidden>
+  <section class="c bk" id="oNow"></section>
+  <section class="c bk"><h3>Pazartesi ve Perşembe orucu</h3><p>Peygamberimizin düzenli tuttuğu oruçtur, sünnettir. İkisini birden tutamayan yalnız birini de tutabilir.</p>
+  <blockquote class="ay2 hd">"Ameller Pazartesi ve Perşembe günleri Allah'a arz edilir. Ben, amelimin oruçluyken arz edilmesini severim."<small>Tirmizî, Savm 44</small></blockquote>
+  <p>Pazartesi orucu sorulduğunda, o gün doğduğunu ve kendisine vahyin o gün geldiğini söylemiştir (Müslim, Sıyâm 198).</p></section>
+  <section class="c bk"><h3>Her ay üç gün: Eyyâm-ı bîd</h3><p>Hicri ayların 13, 14 ve 15. günleridir. "Aydınlık günler" demektir; çünkü bu gecelerde ay dolunaydır. Bu üç gün oruç tutmak müstehaptır.</p>
+  <blockquote class="ay2 hd">"Her ay üç gün oruç tutmak, bütün yılı oruçlu geçirmek gibidir."<small>Buhârî, Savm 59; Müslim, Sıyâm 197</small></blockquote>
+  <blockquote class="ay2 hd">"Aydan üç gün oruç tutacağın zaman on üç, on dört ve on beşinci günleri tut."<small>Tirmizî, Savm 54</small></blockquote></section>
+  <section class="c bk"><h3>Şaban ayında oruç</h3><p>Peygamberimizin Ramazan dışında en çok oruç tuttuğu aydır (Buhârî, Savm 52). Ramazan'a hazırlık olur.</p></section>
+  <section class="c bk"><h3>Şevval orucu: altı gün</h3><p>Ramazan Bayramı'nın ikinci gününden başlayarak Şevval ayı içinde altı gün tutulur, müstehaptır. Peş peşe ya da aralıklı tutulabilir.</p>
+  <blockquote class="ay2 hd">"Kim Ramazan orucunu tutar, sonra buna Şevval'den altı gün eklerse, bütün yıl oruç tutmuş gibi olur."<small>Müslim, Sıyâm 204</small></blockquote></section>
+  <section class="c bk"><h3>Zilhicce'nin ilk dokuz günü ve Arefe</h3><p>Kurban Bayramı'ndan önceki dokuz gündür. Peygamberimiz bu on günde yapılan iyi amellerin Allah katında çok sevimli olduğunu bildirmiştir (Tirmizî, Savm 52). En faziletlisi dokuzuncu gün, yani Arefe günüdür.</p>
+  <blockquote class="ay2 hd">"Arefe günü tutulan orucun, geçen yılın ve gelecek yılın günahlarına kefaret olacağını Allah'tan umarım."<small>Müslim, Sıyâm 196</small></blockquote>
+  <p>Hacda Arafat'ta olanların, güçsüz düşeceklerse o gün oruç tutmaması daha iyidir.</p></section>
+  <section class="c bk"><h3>Muharrem ve Aşure orucu</h3><p>Aşure, Muharrem ayının onuncu günüdür. Yalnız o gün değil, bir gün öncesi veya bir gün sonrasıyla birlikte tutulur: dokuz ve on, ya da on ve on bir Muharrem.</p>
+  <blockquote class="ay2 hd">"Ramazan'dan sonra en faziletli oruç, Allah'ın ayı Muharrem'de tutulan oruçtur."<small>Müslim, Sıyâm 202</small></blockquote>
+  <blockquote class="ay2 hd">"Aşure günü orucunun, geçen yılın günahlarına kefaret olacağını Allah'tan umarım."<small>Müslim, Sıyâm 196</small></blockquote></section>
+  <section class="c bk"><h3>Dâvûd orucu</h3><p>Bir gün tutup bir gün tutmamaktır. Nafile orucun en faziletlisi sayılır; gücü yetene tavsiye edilir.</p>
+  <blockquote class="ay2 hd">"Allah'ın en sevdiği oruç, Dâvûd'un orucudur. O, bir gün oruç tutar, bir gün tutmazdı."<small>Buhârî, Teheccüd 7; Müslim, Sıyâm 189</small></blockquote></section>
+  <section class="c bk"><h3>Haram aylarda ve kandillerde oruç</h3><p>Zilkade, Zilhicce, Muharrem ve Recep hürmetli aylardır; bu aylarda nafile oruç tutmak müstehaptır. Kandil gününü oruçlu geçirmek de güzel görülmüştür, ama zorunlu değildir.</p></section>
+  <section class="c bk"><h3>Oruç tutulmayan günler</h3><ul class="tl2"><li><b>Ramazan Bayramı'nın birinci günü</b> ve <b>Kurban Bayramı'nın dört günü:</b> Oruç tutmak tahrimen mekruhtur, yani harama yakındır.</li><li><b>Yalnız Aşure günü:</b> Önüne veya arkasına bir gün eklenir.</li><li><b>Yalnız Cuma günü:</b> Nafile için özellikle yalnız Cuma'yı seçmek tenzihen mekruhtur; Perşembe veya Cumartesi eklenir. Kaza orucu Cuma günü tutulabilir.</li><li><b>Ramazan'dan hemen önceki gün:</b> Ramazan olabilir şüphesiyle tutulmaz. O gün zaten oruç âdeti olan tutabilir.</li><li><b>İftar etmeden günleri birbirine eklemek</b> mekruhtur.</li></ul></section>
+  <p class="small">Hükümler Hanefi mezhebine göredir. Hicri günler Diyanet'in dini günler takvimiyle karşılaştırıldı.</p>
+  </div>
+  <div id="oB" hidden>
+  <section class="c bk"><h3>Oruç nedir?</h3><p>Oruç, niyet ederek imsak vaktinden güneş batıncaya kadar yememek, içmemek ve cinsel ilişkiden uzak durmaktır. İslam'ın beş şartından biridir. Ramazan orucu, hicretin ikinci yılında farz kılınmıştır. Akıllı, buluğa ermiş her Müslümana farzdır.</p></section>
+  <section class="c bk"><h3>Oruç çeşitleri</h3><div class="kk"><div><i>1</i><b>Farz</b><p>Ramazan orucu, onun kazası ve kefaret oruçları.</p></div><div><i>2</i><b>Vâcip</b><p>Adak orucu ve başlanıp bozulan nafile orucun kazası.</p></div><div><i>3</i><b>Sünnet ve müstehap</b><p>Pazartesi ve Perşembe, Arefe, Aşure, Şevval ve her ay üç gün gibi nafile oruçlar. Günlerini Oruç günleri bölümünde bulabilirsin.</p></div><div><i>4</i><b>Mekruh</b><p>Ramazan Bayramı'nın ilk günü ve Kurban Bayramı'nın dört günü tutulan oruç.</p></div></div></section>
+  <section class="c bk"><h3>Ne zaman niyet edilir?</h3><ul class="tl2"><li><b>Ramazan ve nafile oruç:</b> Akşamdan itibaren, bir şey yiyip içmemişsen ertesi gün kuşluk vaktine kadar niyet edilebilir.</li><li><b>Kaza ve kefaret orucu:</b> En geç imsak vaktine kadar niyet edilmiş olmalıdır ve hangi oruç olduğu belirtilir.</li></ul><p>Niyet kalpten geçirmekle olur; dille söylemek güzeldir. Örnek: "Niyet ettim Allah rızası için bugünkü nafile oruca."</p></section>
+  <section class="c bk"><h3>Oruçla ilgili diğer ayetler</h3>
+  <blockquote class="ay2">"Sabahın beyaz ipliği (aydınlığı), siyah ipliğinden (karanlığından) ayırt edilinceye kadar yiyin, için, sonra akşama kadar orucu tamamlayın."<small>Bakara 187'den (meal: Dr. Ali Özek ve diğerleri)</small></blockquote>
+  <blockquote class="ay2">"Oruç tutan erkekler ve oruç tutan kadınlar, ırzlarını koruyan erkekler ve (ırzlarını) koruyan kadınlar, Allah'ı çok zikreden erkekler ve zikreden kadınlar var ya; işte Allah, bunlar için bir mağfiret ve büyük bir mükâfat hazırlamıştır."<small>Ahzâb 35'ten (meal: Dr. Ali Özek ve diğerleri)</small></blockquote></section>
+  <section class="c bk"><h3>Hadislerde oruç</h3>
+  <blockquote class="ay2 hd">"Cennette Reyyân denilen bir kapı vardır. Kıyamet günü oradan yalnız oruç tutanlar girer."<small>Buhârî, Savm 4; Müslim, Sıyâm 166</small></blockquote>
+  <blockquote class="ay2 hd">"Oruçlunun iki sevinci vardır: biri iftar ettiği an, diğeri Rabbine kavuştuğu andır."<small>Buhârî, Savm 9; Müslim, Sıyâm 163</small></blockquote>
+  <blockquote class="ay2 hd">"Kim yalan söylemeyi ve yalanla iş yapmayı bırakmazsa, Allah'ın onun yemesini içmesini bırakmasına ihtiyacı yoktur."<small>Buhârî, Savm 8</small></blockquote>
+  <blockquote class="ay2 hd">"Kim bir oruçluya iftar ettirirse, oruçlunun sevabı hiç eksilmeden, bir o kadar sevap da ona yazılır."<small>Tirmizî, Savm 82</small></blockquote></section>
+  <section class="c bk"><h3>Nafile orucu bozarsan</h3><p>Başlanan nafile orucu sebepsiz bozmamak gerekir. Bozan, başka bir gün onun yerine bir gün oruç tutar; kefaret gerekmez.</p></section>
+  <div id="oBR"></div>
+  <p class="small">Hadisler anlamlarıyla kısaca verilmiştir. Hükümler Hanefi mezhebine göredir.</p>
+  </div>
 </main>
 
 <style>
@@ -1196,7 +1246,7 @@ async function renderQHome(){
     c.innerHTML=`${S.qPage?`<button class="p" style="width:100%;margin-top:12px" data-pg="${S.qPage}">Kaldığın sayfadan devam: ${S.qPage}. sayfa</button>`:""}
     <div class="acts" style="margin-top:12px"><input type="number" id="pgIn" min="1" max="604" inputmode="numeric" placeholder="Sayfa (1-604)" style="max-width:180px"><button class="p" id="pgGo">Aç</button></div>
     <p class="small">Mushaf sayfası (Medine hattı, 604 sayfa). Cüz başına git:</p><div class="jz">${PI.jPage.map((p,i)=>`<button data-pg="${p}">${i+1}</button>`).join("")}</div>`;
-    $("pgGo").onclick=()=>openPage(+$("pgIn").value);
+    $("pgGo").onclick=()=>sdYa(+$("pgIn").value);
   }else if(qSegV==="j"){
     c.innerHTML=cont+`<p class="small" style="margin-top:12px">Okumak istediğin cüze dokun.</p><div class="jz">${QI.juz.map((x,i)=>`<button data-go-j="${i+1}">${i+1}</button>`).join("")}</div>`;
   }else if(qSegV==="o"){
@@ -1213,7 +1263,7 @@ async function renderQHome(){
   }
 }
 $("qCont").addEventListener("click",e=>{
-  const pgb=e.target.closest("[data-pg]");if(pgb){openPage(+pgb.dataset.pg);return}
+  const pgb=e.target.closest("[data-pg]");if(pgb){sdYa(+pgb.dataset.pg);return}
   const g=e.target.closest("[data-go-s]");if(g){qCtx=null;openSure(+g.dataset.goS,+g.dataset.goA);return}
   const j=e.target.closest("[data-go-j]");if(j){qCtx=null;openJuz(+j.dataset.goJ);return}
   if(e.target.closest("#hNew")){const id=Date.now().toString(36);S.hatims.push({id,name:"Hatim "+(S.hatims.length+1),start:today(),juz:new Array(30).fill(false),pos:null});addLog("Yeni hatim başlatıldı");save();renderQHome();return}
@@ -1461,25 +1511,28 @@ function wColor(s,a,wi,tok){const v=QC[s][a-1],text=v[0],cps=[...text],[x0,x1]=c
   const cat=new Array(base.length).fill(0);for(const[x,y,k]of v[3])for(let i=Math.max(x,x0);i<Math.min(y,x1);i++)cat[i-x0]=k;
   let h="",open=0;for(let i=0;i<base.length;i++){const k=cat[i];if(k!==open){if(open)h+="</span>";if(k)h+=`<span class="t${k}">`;open=k}h+=base[i]}if(open)h+="</span>";
   return h+esc([...tok].slice(base.length).join(""))}
-async function openPage(n,keep){
-  await qIndex();await pIndex();n=Math.max(1,Math.min(604,n|0||1));curPage=n;if(!keep)qStop();showReader("Sayfa "+n);pageMode(true);
-  const el=$("qPage");el.innerHTML=`<div class="c empty">Yükleniyor…</div>`;
-  try{const d=await pJuz(juzOfPage(n)),pg=d.find(x=>x[0]===n);
+/* sayfanın yalnız kendisi: {h, keys} */
+async function pgMp(n,id){const d=await pJuz(juzOfPage(n)),pg=d.find(x=>x[0]===n);
     let[s,a,wi]=PI.pStart[n-1];const need=new Set([s]);for(const[toks]of pg[1])for(const t of toks)if(Array.isArray(t))need.add(+t[1].split(":")[0]);
     for(const x of need)await qSure(x);if(s<114)try{await qSure(s+1)}catch(e){}
     const keys=[];const kk=(x,y)=>{const k=x+":"+y;if(keys[keys.length-1]!==k)keys.push(k)};
     const tokH=t=>{if(Array.isArray(t)){const r=`<button class="mk" data-k="${t[1]}" aria-label="${t[1]} ayet">${t[0]}</button>`;kk(s,a);a++;wi=0;if(a>QC[s].length){s++;a=1}return r}
       if(/^[\u06DE\u06E9]+$/.test(t))return esc(t);kk(s,a);const r=`<span class="w" data-k="${s}:${a}:${wi}">${wColor(s,a,wi,t)}</span>`;wi++;return r};
-    let h=`<div class="mp${(S.qSet.fz||1)>1?" big":""}" id="mp"><div class="mpTop"><span>${esc(qName(sureOfPage(n)))}</span><span>${juzOfPage(n)}. Cüz</span></div>`;
+    let h=`<div class="mp"${id?` id="${id}"`:""}><div class="mpTop"><span>${esc(qName(sureOfPage(n)))}</span><span>${juzOfPage(n)}. Cüz</span></div>`;
     for(const[toks,head]of pg[1]){
       if(head){h+=`<div class="mph">سُورَةُ ${esc(QI.sure[head-1][2])}</div>`;if(head!==1&&head!==9)h+=`<div class="mpl cc"><span class="in">${BESMELE}</span></div>`}
       h+=`<div class="mpl${n<=2?" cc":""}"><span class="in">${toks.map(tokH).join(" ")}</span></div>`;
     }
-    h+=`<div class="mpNum">${n}</div></div><button class="p" id="pgRead" style="width:100%;margin-top:12px">${rdDay().p.includes(n)?"✓ Bugün okudun":"✓ Bu sayfayı okudum"}${n<604?" · sonrakine geç":""}</button><p class="small" style="text-align:center;margin:6px 0 0">${rdText()}</p><div class="mpNav"><button class="ghost" id="pgNext" ${n>=604?"disabled":""}>‹ Sonraki sayfa</button><button class="ghost" id="pgPrev" ${n<=1?"disabled":""}>Önceki sayfa ›</button></div>
+    return{h:h+`<div class="mpNum">${n}</div></div>`,keys}}
+async function openPage(n,keep){
+  await qIndex();await pIndex();n=Math.max(1,Math.min(604,n|0||1));curPage=n;if(!keep)qStop();showReader("Sayfa "+n);pageMode(true);
+  const el=$("qPage");el.innerHTML=`<div class="c empty">Yükleniyor…</div>`;
+  try{const R=await pgMp(n,"mp"),keys=R.keys;let h=`<button class="p" id="sdAc" style="width:100%;margin-top:10px">⛶ Yalnız sayfayı göster</button>`+R.h;
+    h+=`<button class="p" id="pgRead" style="width:100%;margin-top:12px">${rdDay().p.includes(n)?"✓ Bugün okudun":"✓ Bu sayfayı okudum"}${n<604?" · sonrakine geç":""}</button><p class="small" style="text-align:center;margin:6px 0 0">${rdText()}</p><div class="mpNav"><button class="ghost" id="pgNext" ${n>=604?"disabled":""}>‹ Sonraki sayfa</button><button class="ghost" id="pgPrev" ${n<=1?"disabled":""}>Önceki sayfa ›</button></div>
     <p class="small" style="text-align:center">Sayfayı sağa kaydırınca sonraki sayfaya geçer. Kelimeye dokununca anlamı, ayet numarasına dokununca meali açılır.</p>
     <div class="pml"><h3 style="font-size:20px;margin:0 0 4px">Bu sayfanın meali</h3>${keys.map(k=>{const[x,y]=k.split(":").map(Number);return `<div class="pa" id="pa-${x}-${y}"><b>${esc(qName(x))} ${y}.</b> ${mHTML(x,y)}<div class="aa"><button data-pp="${k}">▶ Dinle</button><button data-okp="${k}" class="okd">🎤 Ben okuyayım</button><a href="https://kuran.diyanet.gov.tr/tefsir/sure/${x}/ayet/${y}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a></div></div>`}).join("")}</div>`;
     el.innerHTML=h;fitPage();S.qPage=n;S.qV="p";save();$("pgRead").onclick=()=>rdPage(n);
-    $("pgNext").onclick=()=>openPage(n+1);$("pgPrev").onclick=()=>openPage(n-1);
+    $("sdAc").onclick=()=>{S.sade=1;save();sdAc(n)};$("pgNext").onclick=()=>openPage(n+1);$("pgPrev").onclick=()=>openPage(n-1);
   }catch(e){el.innerHTML=`<div class="c empty">Bu sayfa yüklenemedi. Bir kere internete bağlanınca kaydedilir.</div>`}
 }
 function fitPage(){const mp=$("mp");if(!mp)return;mp.classList.toggle("big",(S.qSet.fz||1)>1);if((S.qSet.fz||1)>1){mp.style.fontSize=Math.round(24*(S.qSet.fz||1))+"px";return}const W=mp.clientWidth-26;mp.style.fontSize="20px";let mx=0;for(const s of mp.querySelectorAll(".mpl .in"))mx=Math.max(mx,s.getBoundingClientRect().width);if(mx>0)mp.style.fontSize=Math.min(34,20*W/mx*.985)+"px"}
@@ -1496,6 +1549,37 @@ $("qPage").addEventListener("click",async e=>{
   $("wClose").onclick=()=>{p.hidden=true};$("mkOpen").onclick=()=>{p.hidden=true;pageMode(false);qCtx=null;openSure(s,a)};
   $("mkPlay").onclick=()=>{p.hidden=true;qPlayFrom(s,a)};
   }catch(err){p.innerHTML=`<p class="tl">Meal yüklenemedi.</p><div class="acts" style="justify-content:center"><button class="ghost" id="wClose">Kapat</button></div>`;$("wClose").onclick=()=>{p.hidden=true}}});
+
+/* ---- sade sayfa: ekranda yalnız mushaf sayfası, parmakla kaydırınca sıradaki sayfa gelir ---- */
+let SD=null;const sdEl=$("sd"),sdT=$("sdT");
+function sdYa(n){n=Math.max(1,Math.min(604,n|0||1));return S.sade===0?openPage(n):sdAc(n)}
+function sdFit(pn){const mp=pn.querySelector(".mp");if(!mp)return;const L=mp.querySelectorAll(".mpl,.mph"),W=mp.clientWidth-20,H=mp.clientHeight-64;mp.style.fontSize="20px";mp.classList.add("olc");const wl=[...mp.querySelectorAll(".mpl .in")].map(x=>[x.parentElement,x.getBoundingClientRect().width]),mx=Math.max(1,...wl.map(x=>x[1]));mp.classList.remove("olc");for(const[x,w]of wl)x.classList.toggle("orta",w<mx*.62);
+  const n=Math.max(15,L.length),f=Math.min(mx?20*W/mx*.985:20,H/n/1.5,60),az=L.length<12;mp.style.fontSize=f+"px";mp.style.setProperty("--sh",Math.min(H/n,f*(az?2.2:2.6))+"px");mp.classList.toggle("az",az)}
+async function sdDol(pn,n){pn.dataset.n=n;if(n<1||n>604){pn.innerHTML="";return}pn.innerHTML=`<p class="sdB">${n}. sayfa…</p>`;try{const R=await pgMp(n);if(+pn.dataset.n!==n)return;pn.innerHTML=R.h;sdFit(pn)}catch(e){if(+pn.dataset.n===n)pn.innerHTML=`<p class="sdB">Bu sayfa yüklenemedi.<br>Bir kere internete bağlanınca kaydedilir.</p>`}}
+/* paneller soldan sağa: sonraki, şimdiki, önceki (mushaf sağdan sola ilerler) */
+const sdX=(x,t)=>{sdT.style.transition=t?"transform .24s ease-out":"none";sdT.style.transform=`translate3d(calc(-33.3333% + ${x}px),0,0)`};
+function sdYaz(){const n=SD.n;S.qPage=curPage=n;S.qV="p";save();$("sdN").textContent=n+" / 604";$("sdOk").textContent=rdDay().p.includes(n)?"✓ Okundu":"✓ Okudum";$("sdOk").disabled=rdDay().p.includes(n)}
+async function sdAc(n){await qIndex();await pIndex();okKapat();qStop();$("wPop").hidden=true;n=Math.max(1,Math.min(604,n|0||1));
+  if(!SD){SD={n};try{history.pushState({sd:1},"",location.href)}catch(e){}document.documentElement.style.overflow="hidden";if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>{if(SD)SD.w=w;else w.release()}).catch(()=>{})}
+  SD.n=n;sdEl.hidden=false;sdX(0);sdYaz();sdBar(true);const K=sdT.children;await sdDol(K[1],n);if(!SD||SD.n!==n)return;sdDol(K[0],n+1);sdDol(K[2],n-1)}
+function sdBar(v){sdEl.classList.toggle("ust",v);clearTimeout(sdBar.t);if(v)sdBar.t=setTimeout(()=>{if(document.activeElement!==$("sdGit"))sdEl.classList.remove("ust")},4000)}
+function sdGec(y){if(!SD||SD.g)return;const n=SD.n+y;if(n<1||n>604){sdX(0,1);return}SD.g=1;const w=sdEl.clientWidth;sdX(y>0?w:-w,1);
+  setTimeout(()=>{if(!SD)return;SD.g=0;SD.n=n;const K=sdT.children;if(y>0){sdT.prepend(K[2]);sdX(0);sdDol(sdT.children[0],n+1)}else{sdT.append(K[0]);sdX(0);sdDol(sdT.children[2],n-1)}sdYaz();sdT.offsetWidth},250)}
+function sdKap(geri){if(!SD)return;const w=SD.w;SD=null;sdEl.hidden=true;document.documentElement.style.overflow="";if(w)w.release().catch(()=>{});for(const x of sdT.children){x.innerHTML="";x.dataset.n=""}if(!geri&&history.state&&history.state.sd)history.back()}
+addEventListener("popstate",()=>{if(SD){sdKap(true);if($("qRead").hidden)renderQHome()}});
+$("sdGeri").onclick=()=>{sdKap();$("qRead").hidden=true;$("qHome").hidden=false;renderQHome()};
+$("sdMeal").onclick=()=>{const n=SD.n;S.sade=0;save();sdKap();openPage(n)};
+$("sdOk").onclick=()=>{rdAdd(SD.n,0);sdYaz();sdBar(true)};
+$("sdN").onclick=()=>{const g=$("sdGit");g.hidden=false;$("sdN").hidden=true;g.value="";g.focus()};
+$("sdGit").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("sdGit").addEventListener("blur",()=>{const g=$("sdGit"),v=+g.value;g.hidden=true;$("sdN").hidden=false;if(SD&&v>=1&&v<=604)sdAc(v);else sdBar(true)});
+{let x0=null,y0=0,t0=0,yon=0;sdT.addEventListener("touchstart",e=>{if(e.touches.length>1||!SD||SD.g){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();yon=0},{passive:true});
+sdT.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!yon&&Math.hypot(dx,dy)>8)yon=Math.abs(dx)>Math.abs(dy)?1:2;if(yon===1){if(e.cancelable)e.preventDefault();const son=dx>0&&SD.n>=604||dx<0&&SD.n<=1;sdX(son?dx/4:dx)}},{passive:false});
+const bit=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,v=Math.abs(dx)/(Date.now()-t0+1);x0=null;if(yon!==1)return;if(e.type==="touchend"&&(Math.abs(dx)>sdEl.clientWidth*.22||Math.abs(dx)>30&&v>.35))sdGec(dx>0?1:-1);else sdX(0,1)};
+sdT.addEventListener("touchend",bit);sdT.addEventListener("touchcancel",bit)}
+sdT.addEventListener("click",()=>sdBar(!sdEl.classList.contains("ust")));
+addEventListener("keydown",e=>{if(!SD||e.target.id==="sdGit")return;if(e.key==="ArrowLeft"||e.key==="PageDown")sdGec(1);else if(e.key==="ArrowRight"||e.key==="PageUp")sdGec(-1);else if(e.key==="Escape")$("sdGeri").click()});
+addEventListener("resize",()=>{if(SD)for(const x of sdT.children)sdFit(x)});
 
 /* ---- esma, günün hadisi, iyilik ---- */
 let ESMA=null,GH=null;const IYI=["Bir yakınına kendiliğinden selam ver ve hâlini sor.", "Anne ya da babanı ara, gönlünü al.", "Bugün birine içtenlikle gülümse; gülümsemek de sadakadır.", "Yolda gördüğün zararlı bir şeyi kenara çek.", "Bir ihtiyaç sahibine az da olsa sadaka ver.", "Kuşlara ya da sokak hayvanlarına su ve yiyecek bırak.", "Komşunun kapısını çal ya da ona küçük bir ikramda bulun.", "Bir hastayı ziyaret et ya da arayıp geçmiş olsun de.", "Birine teşekkür et; iyiliğini dile getir.", "Kırdığın birinden helallik iste.", "Eşine, çocuğuna ya da bir dostuna güzel bir söz söyle.", "Evdeki bir işi kimse istemeden sen yap.", "Bir yaşlıya yardım et; eşyasını taşı, işini gör.", "Gıybet edilen bir yerde konuyu güzelce değiştir.", "Birinin bir sorusunu sabırla cevapla, bildiğini öğret.", "Uzun zamandır görüşmediğin bir akrabanı ara.", "Bir yetim ya da ihtiyaç sahibi için dua et ve imkânın varsa destek ol.", "Seni kızdıran birini bugün affet.", "Bir mümin kardeşin için gıyabında dua et.", "İsrafı önle: yemeği bitir, ışığı kapat, suyu boşa akıtma.", "Bir kitabı ya da faydalı bir bilgiyi biriyle paylaş.", "Camide ya da sokakta temizliğe yardım et.", "Birine yol göster ya da yardım iste derse yardım et.", "Çocuklarla oyna, onlara vakit ayır.", "Ödünç aldığın bir şeyi zamanında geri ver.", "Bir sofrayı paylaş; birini yemeğe davet et.", "Birinin borcunu kolaylaştır ya da ertele.", "Kimseye söylemeden gizli bir iyilik yap.", "Bugün hiç kimse hakkında kötü söz söyleme.", "Bir dostunu üzüntüsünde teselli et."];
@@ -1658,6 +1742,33 @@ function renderRz(){const t=today(),rz=inRz(t),el=$("aRNow");
   if(rz){const v=vakOf(t);el.innerHTML=`<h3>Ramazan'ın ${dDiff(t)-dDiff(rz[0])+1}. günü</h3>${v?`<div class="row" style="justify-content:space-around;text-align:center"><div><div class="small">İmsak (sahur sonu)</div><div style="font-size:30px;font-weight:800">${v.Imsak}</div></div><div><div class="small">İftar</div><div style="font-size:30px;font-weight:800">${v.Aksam}</div></div></div>`:`<p class="small">İmsak ve iftar saatleri için Ana Sayfa'dan konumunu seç.</p>`}<p class="small" style="margin:8px 0 0">Bayrama ${dDiff(rz[1])+1} gün kaldı.</p>`}
   else{const n=RZ.find(([a])=>a>t);el.innerHTML=n?`<div class="nx"><p class="small" style="margin:0">Ramazan'a</p><div class="big">${dDiff(n[0])} gün</div><p class="small" style="margin:0">İlk oruç: ${trD(n[0])} · İlk sahur bir önceki gece</p></div>`:`<p class="small">Ramazan tarihleri güncellemeyle eklenecek.</p>`}}
 function renderHomeEv(){const el=$("bEv");if(!el)return;const N=nextEv();if(!N.length){el.hidden=true;return}const e=N[0],n=dDiff(e[0]);el.hidden=false;el.innerHTML=`<div class="top"><h3 style="margin:0">Yaklaşan dini gün</h3><a href="#ramazan" class="lnk">Takvim ›</a></div><p style="margin:6px 0 0"><b>${esc(e[1])}</b> · ${trD(e[0])}${e[2]==="k"?" akşamı":""} — <b style="color:var(--pri)">${n===0?"bugün":n===1?"yarın":n+" gün kaldı"}</b></p>`}
+
+/* ---- oruç günleri ve bilgisi ---- */
+/* hicri ay başları: [miladi, ay]; Diyanet'in dini günleriyle aynı günlere denk geliyor */
+const HC=[["2026-12-10",7],["2027-01-09",8],["2027-02-08",9],["2027-03-09",10],["2027-04-08",11],["2027-05-07",12],["2027-06-06",1],["2027-07-05",2],["2027-08-03",3],["2027-09-02",4],["2027-10-01",5],["2027-10-31",6],["2027-11-29",7],["2027-12-29",0]];
+const HAY=["","Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"];
+const gEk=(d,n)=>{const x=parse(d);x.setDate(x.getDate()+n);return ds(x)};
+const hOf=d=>{let r=null;for(const[b,m]of HC)if(b<=d)r=[b,m];return r&&r[1]?{g:Math.round((parse(d)-parse(r[0]))/864e5)+1,a:r[1]}:null};
+/* o günün orucu: {y: tutulmaz, r: ramazan, L: [adlar]} */
+function oGun(d){const h=hOf(d),w=parse(d).getDay(),L=[];if(h){const{g,a}=h;if(a===9)return{r:1,L};if(a===10&&g===1||a===12&&g>=10&&g<=13)return{y:1,L};
+    if(a===12&&g===9)L.push("Arefe orucu");else if(a===12&&g<9)L.push("Zilhicce orucu");if(a===1&&(g===9||g===10))L.push(g===10?"Aşure orucu":"Aşure'den bir gün önce");if(g>=13&&g<=15)L.push("Eyyâm-ı bîd ("+g+" "+HAY[a]+")");
+  }
+  if(w===1)L.push("Pazartesi orucu");if(w===4)L.push("Perşembe orucu");return{L}}
+const oKac=n=>n===0?"Bugün":n===1?"Yarın":n+" gün";
+function renderOG(){const t=today(),h=hOf(t),b=oGun(t),A=[];for(let i=0;i<75&&A.length<8;i++){const d=gEk(t,i),x=oGun(d);if(x.L.length)A.push([d,x.L])}
+  const sat=(ad,d,alt)=>`<div><p style="margin:0"><b>${esc(ad)}</b><span>${alt||trD(d)}</span></p><em>${oKac(Math.max(0,dDiff(d)))}</em></div>`;
+  const kisa=d=>parse(d).toLocaleDateString("tr-TR",{day:"numeric",month:"long"}),O=[];
+  HC.forEach(([b0,m],i)=>{const son=HC[i+1]?gEk(HC[i+1][0],-1):b0,ek=(ad,x,y)=>{const a=gEk(b0,x-1),z=y?gEk(b0,y-1):son;if(z>=t)O.push([a,ad,a===z?trD(a):kisa(a)+" – "+kisa(z)+" "+z.slice(0,4)])};
+    if(m===8)ek("Şaban ayı",1);if(m===9)ek("Ramazan (farz)",1);if(m===10)ek("Şevval: bu tarihler arasında 6 gün",2);if(m===12){ek("Zilhicce'nin ilk günleri",1,8);ek("Arefe",9,9)}if(m===1)ek("Aşure: iki gün birlikte",9,10)});
+  $("oNow").innerHTML=`<p class="small" style="margin:0">Bugün ${trD(t)}${h?` · ${h.g} ${HAY[h.a]}`:""}</p><h3 style="margin:4px 0 0">${b.r?"Ramazan orucu":b.y?"Bugün oruç tutulmaz (bayram)":b.L.length?"Bugün oruç günü: "+esc(b.L.join(", ")):A.length?`Sıradaki oruç günü: ${esc(trD(A[0][0]).replace(/ \d{4}/,""))}`:""}</h3>
+  <h3 style="font-size:17px;margin-top:16px">Önümüzdeki günler</h3><div class="evl">${A.map(([d,L])=>sat(L.join(" · "),d)).join("")}</div>
+  ${O.length?`<h3 style="font-size:17px;margin-top:16px">Yılın özel oruçları</h3><div class="evl">${O.slice(0,6).map(x=>sat(x[1],x[0],x[2])).join("")}</div>`:""}`}
+function oSeg(v){for(const b of $("oSeg").children)b.classList.toggle("on",b.dataset.os===v);$("oK").hidden=v!=="k";$("oG").hidden=v!=="g";$("oB").hidden=v!=="b";if(v==="g")renderOG()}
+$("oSeg").addEventListener("click",e=>{const b=e.target.closest("[data-os]");if(b)oSeg(b.dataset.os)});
+/* Ramazan bölümündeki ortak bilgiler burada da görünür */
+for(const x of $("aR").querySelectorAll(":scope>section"))if(/^(Ramazan ve oruç|Orucun farzları|Orucu bozan|Oruç tutamayanlar)/.test((x.querySelector("h3")||{}).textContent||"")){const c=x.cloneNode(true);$("oBR").append(c)}
+oSeg(S.oruc&&S.oruc.debt?"k":"g");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("oG").hidden)renderOG()});
 
 /* ---- elif-ba ---- */
 const EBL=[["ا", "Elif", "", "Tek başına ses vermez; harekeli olunca (hemze) e, i, ü okunur. Uzatma harfidir.", 0, ["e", "i", "ü"]], ["ب", "Be", "b", "Türkçedeki b gibi.", 1, null], ["ت", "Te", "t", "Türkçedeki t gibi, ince.", 1, null], ["ث", "Se", "s", "Peltek s: dil ucu üst ön dişlerin ucuna değer.", 1, null], ["ج", "Cim", "c", "Türkçedeki c gibi.", 1, null], ["ح", "Ha", "h", "Boğazın ortasından, nefesi sıkarak hafif h.", 1, ["a", "i", "u"]], ["خ", "Hı", "h", "Kalın harf: gırtlağın üstünden hırıltılı h.", 1, "K"], ["د", "Dal", "d", "Türkçedeki d gibi.", 0, null], ["ذ", "Zel", "z", "Peltek z: dil ucu üst ön dişlerin ucuna değer.", 0, null], ["ر", "Ra", "r", "Üstün ve ötreyle kalın (ra, ru), esreyle ince (ri) okunur.", 0, ["a", "i", "u"]], ["ز", "Ze", "z", "Türkçedeki z gibi.", 0, null], ["س", "Sin", "s", "Türkçedeki s gibi, ince.", 1, null], ["ش", "Şın", "ş", "Türkçedeki ş gibi.", 1, null], ["ص", "Sad", "s", "Kalın s: dilin ucu alt dişlerde, ağız dolgun.", 1, "K"], ["ض", "Dad", "d", "Kalın d: dilin yan kenarı azı dişlerine dayanır.", 1, "K"], ["ط", "Tı", "t", "Kalın t: dil ucu üst damakta, ağız dolgun.", 1, "K"], ["ظ", "Zı", "z", "Kalın peltek z: dil ucu üst dişlerin ucunda, ağız dolgun.", 1, "K"], ["ع", "Ayn", "'", "Boğazın ortasından, sesi sıkarak çıkarılır.", 1, ["a", "i", "u"]], ["غ", "Ğayn", "ğ", "Kalın harf: gırtlağın üstünden, gargara sesine benzer.", 1, "K"], ["ف", "Fe", "f", "Türkçedeki f gibi.", 1, null], ["ق", "Kaf", "k", "Kalın k: dilin kökü yumuşak damağa değer.", 1, "K"], ["ك", "Kef", "k", "İnce k: Türkçedeki 'kedi'deki k gibi.", 1, null], ["ل", "Lam", "l", "Türkçedeki l gibi, ince. (Allah lafzında kalın okunabilir.)", 1, null], ["م", "Mim", "m", "Türkçedeki m gibi.", 1, null], ["ن", "Nun", "n", "Türkçedeki n gibi.", 1, null], ["و", "Vav", "v", "Dudaklar yuvarlak, v ile w arası. Uzatma harfidir.", 0, null], ["ه", "He", "h", "Göğüsten gelen yumuşak h.", 1, null], ["ي", "Ye", "y", "Türkçedeki y gibi. Uzatma harfidir.", 1, null]];const EBR="<div class=\"ebr\"><div class=\"c\"><h3>Harekeler</h3><p class=\"small\" style=\"margin:0\">Harflerin nasıl okunacağını gösteren işaretlerdir. Üstün (ـَ) e/a, esre (ـِ) i/ı, ötre (ـُ) ü/u sesi verir. Kalın harfler (خ ص ض ط ظ غ ق) a, ı, u; ince harfler e, i, ü ile okunur.</p><div class=\"ebx\"><button data-ebsay=\"بَ\"><span>بَ</span><small>be</small></button><button data-ebsay=\"بِ\"><span>بِ</span><small>bi</small></button><button data-ebsay=\"بُ\"><span>بُ</span><small>bü</small></button><button data-ebsay=\"قَ\"><span>قَ</span><small>ka</small></button><button data-ebsay=\"قِ\"><span>قِ</span><small>kı</small></button><button data-ebsay=\"قُ\"><span>قُ</span><small>ku</small></button></div></div><div class=\"c\"><h3>Cezm (sükûn)</h3><p class=\"small\" style=\"margin:0\">Harfin üstündeki küçük yuvarlak (ـْ) harfin harekesiz okunacağını gösterir; harf önceki harfe bağlanır.</p><div class=\"ebx\"><button data-ebsay=\"أَبْ\"><span>أَبْ</span><small>eb</small></button><button data-ebsay=\"مِنْ\"><span>مِنْ</span><small>min</small></button><button data-ebsay=\"قُلْ\"><span>قُلْ</span><small>kul</small></button></div></div><div class=\"c\"><h3>Şedde</h3><p class=\"small\" style=\"margin:0\">Harfin üstündeki (ـّ) işaret, harfin iki kere okunacağını gösterir: ilki cezimli, ikincisi harekeli.</p><div class=\"ebx\"><button data-ebsay=\"رَبِّ\"><span>رَبِّ</span><small>rab-bi</small></button><button data-ebsay=\"أُمَّ\"><span>أُمَّ</span><small>üm-me</small></button><button data-ebsay=\"إِنَّ\"><span>إِنَّ</span><small>in-ne</small></button></div></div><div class=\"c\"><h3>Tenvin</h3><p class=\"small\" style=\"margin:0\">İki üstün (ـً) en/an, iki esre (ـٍ) in/ın, iki ötre (ـٌ) ün/un okunur.</p><div class=\"ebx\"><button data-ebsay=\"بًا\"><span>بًا</span><small>ben</small></button><button data-ebsay=\"بٍ\"><span>بٍ</span><small>bin</small></button><button data-ebsay=\"بٌ\"><span>بٌ</span><small>bün</small></button><button data-ebsay=\"نُورٌ\"><span>نُورٌ</span><small>nûrun</small></button></div></div><div class=\"c\"><h3>Med harfleri (uzatma)</h3><p class=\"small\" style=\"margin:0\">Üstünden sonra elif, esreden sonra ye, ötreden sonra vav gelirse bir elif miktarı (iki hareke) uzatılır.</p><div class=\"ebx\"><button data-ebsay=\"بَا\"><span>بَا</span><small>bâ</small></button><button data-ebsay=\"بِي\"><span>بِي</span><small>bî</small></button><button data-ebsay=\"بُو\"><span>بُو</span><small>bû</small></button><button data-ebsay=\"قَالَ\"><span>قَالَ</span><small>kâle</small></button></div></div><div class=\"c\"><h3>Çeker (med işareti)</h3><p class=\"small\" style=\"margin:0\">Harfin üstündeki dalgalı çizgi (ـٓ) uzun uzatılacağını gösterir (4-5 elif miktarı).</p><div class=\"ebx\"><button data-ebsay=\"جَآءَ\"><span>جَآءَ</span><small>câ~e</small></button><button data-ebsay=\"السَّمَآءِ\"><span>السَّمَآءِ</span><small>es-semâ~i</small></button></div></div><div class=\"c\"><h3>Lâm-ı ta'rif (ال)</h3><p class=\"small\" style=\"margin:0\">Kamerî harflerden önce lâm okunur. Şemsî harflerden önce lâm okunmaz, sonraki harf şeddeli okunur.</p><div class=\"ebx\"><button data-ebsay=\"الْقَمَرُ\"><span>الْقَمَرُ</span><small>el-kameru</small></button><button data-ebsay=\"الْحَمْدُ\"><span>الْحَمْدُ</span><small>el-hamdu</small></button><button data-ebsay=\"الشَّمْسُ\"><span>الشَّمْسُ</span><small>eş-şemsu</small></button><button data-ebsay=\"الرَّحْمٰنِ\"><span>الرَّحْمٰنِ</span><small>er-rahmâni</small></button></div></div><div class=\"c\"><h3>Lafzatullah</h3><p class=\"small\" style=\"margin:0\">Allah lafzı, önündeki harf üstün veya ötreli ise kalın (Allah), esreli ise ince okunur.</p><div class=\"ebx\"><button data-ebsay=\"اللّٰهُ\"><span>اللّٰهُ</span><small>Allâhu</small></button><button data-ebsay=\"لِلّٰهِ\"><span>لِلّٰهِ</span><small>lillâhi</small></button><button data-ebsay=\"بِسْمِ اللّٰهِ\"><span>بِسْمِ اللّٰهِ</span><small>bismillâhi</small></button></div></div><div class=\"c\"><h3>Tâ-i merbûta (ة)</h3><p class=\"small\" style=\"margin:0\">Kelime sonundaki yuvarlak te. Geçerken t, durunca h okunur.</p><div class=\"ebx\"><button data-ebsay=\"رَحْمَةٌ\"><span>رَحْمَةٌ</span><small>rahmetun / rahmeh</small></button><button data-ebsay=\"جَنَّةٍ\"><span>جَنَّةٍ</span><small>cennetin / cenneh</small></button></div></div><div class=\"c\"><h3>Elif-i maksûre (ى)</h3><p class=\"small\" style=\"margin:0\">Noktasız ye gibi yazılır ama elif gibi uzatılarak okunur.</p><div class=\"ebx\"><button data-ebsay=\"عَلٰى\"><span>عَلٰى</span><small>alâ</small></button><button data-ebsay=\"هُدًى\"><span>هُدًى</span><small>hüden</small></button></div></div><div class=\"c\"><h3>Vakıf (durak)</h3><p class=\"small\" style=\"margin:0\">Ayet sonunda veya durulan yerde son harf cezimli okunur; iki üstünlü tenvin durunca 'â' olur.</p><div class=\"ebx\"><button data-ebsay=\"الْعَالَمِينَ\"><span>الْعَالَمِينَ</span><small>el-âlemîn</small></button><button data-ebsay=\"عَلِيمًا\"><span>عَلِيمًا</span><small>alîmâ</small></button></div></div></div>";let ebT="d",ebSel=-1,ebQ=null,ebScore=[0,0];
@@ -2043,7 +2154,7 @@ const rdDay=d=>S.rd[d||today()]||{p:[],x:0};const rdN=d=>{const v=rdDay(d);retur
 function rdText(){const n=rdN();return S.goal?`Bugün ${n} / ${S.goal.n} sayfa${n>=S.goal.n?" · hedef tamam":""}`:n?`Bugün ${n} sayfa okudun`:""}
 function rdAdd(pg,x){const k=today(),v=S.rd[k]||(S.rd[k]={p:[],x:0}),b=rdN();if(pg){if(!v.p.includes(pg))v.p.push(pg);if(S.goal)S.goal.pg=pg}if(x)v.x=Math.max(0,v.x+x);save();renderBQ();if(S.goal&&b<S.goal.n&&rdN()>=S.goal.n)toast("Bugünkü hedefin tamam: "+S.goal.n+" sayfa. Allah kabul etsin.")}
 function rdPage(n){rdAdd(n,0);if(n<604)openPage(n+1);else{toast("Son sayfaya ulaştın. Hatmin mübarek olsun.");openPage(n)}}
-function qResume(){location.hash="kuran";qCtx=null;if(S.qV==="p"&&S.qPage)openPage(S.qPage);else if(S.qLast)openSure(S.qLast.s,S.qLast.a);else openPage(S.goal?Math.min(604,S.goal.pg+1):1)}
+function qResume(){location.hash="kuran";qCtx=null;if(S.qV==="p"&&S.qPage)sdYa(S.qPage);else if(S.qLast)openSure(S.qLast.s,S.qLast.a);else sdYa(S.goal?Math.min(604,S.goal.pg+1):1)}
 function renderBQ(){
   const L=S.qLast,pg=S.qV==="p"&&S.qPage,H=S.hatims.filter(h=>h.juz.some(x=>!x)).slice(-1)[0],n=rdN(),G=S.goal;
   const where=pg?`${S.qPage}. sayfa${PI?" · "+esc(qName(sureOfPage(S.qPage))):""}`:L?`${esc(qName(L.s))} suresi, ${L.a}. ayet`:"";
@@ -2273,11 +2384,11 @@ function sOku(el){const c=el.cloneNode(true);for(const x of c.querySelectorAll("
   let t="";const b=[...c.children].find(x=>x.tagName==="B"),p=c.querySelector(":scope>p");if(b&&p){t=b.textContent.trim().replace(/[.:]$/,"")+". "+p.textContent}else t=c.textContent;return sTmz(t)}
 const SOG=".kk>div,.tcv>div,li,p,.dua,blockquote,.ayet";
 /* başlık -> altındaki okunacak bölümler */
-function sBol(root){const R=[];let cur=null;for(const x of root.querySelectorAll("h2,h3,summary,.lead,"+SOG)){if(x.closest("[data-ssz],form,table,.duaC,.vk")||x.closest("#aRNow,#duaList,#eList,#krL,[data-sp=fv]"))continue;if(/^H[23]$/.test(x.tagName)||x.tagName==="SUMMARY"){cur={h:x,L:[]};R.push(cur);continue}
+function sBol(root){const R=[];let cur=null;for(const x of root.querySelectorAll("h2,h3,summary,.lead,"+SOG)){if(x.closest("[data-ssz],form,table,.duaC,.vk")||x.closest("#aRNow,#oNow,#duaList,#eList,#krL,[data-sp=fv]"))continue;if(/^H[23]$/.test(x.tagName)||x.tagName==="SUMMARY"){cur={h:x,L:[]};R.push(cur);continue}
     if(!cur||x.classList.contains("small")&&!x.closest(".ebr")||x.parentElement.closest(SOG))continue;if(x.offsetParent===null&&x.hidden)continue;cur.L.push(x)}return R.filter(x=>x.L.length)}
 const sBas=x=>{const t=sTmz((x.querySelector("b")||x).textContent);return/[.?!]$/.test(t)?t:t+"."};
 const tEsma=x=>x[1]+". "+x[2],tDua=d=>sTmz(d.n+". "+d.m),tHad=x=>x[0],tHarf=L=>L[1]+". "+L[3],tNz=x=>sTmz(x[1]+". "+x[2]);
-const SKOK=()=>[...document.querySelectorAll('[data-sp="si"],[data-sp="fz"],#pB,#aU,#aR,#nB,#nF,#nK')];
+const SKOK=()=>[...document.querySelectorAll('[data-sp="si"],[data-sp="fz"],#pB,#aU,#aR,#nB,#nF,#nK,#oG,#oB')];
 /* bütün metinler: kayıt üretmek için */
 function sHepsi(){const L=[],ek=t=>{if(t&&t.length>3&&!L.includes(t))L.push(t)};const bol=r=>{for(const b of sBol(r)){ek(sBas(b.h));for(const x of b.L)ek(sOku(x))}};for(const r of SKOK())bol(r);
   for(const x of[TECVID_HTML,EBR]){const d=document.createElement("div");d.innerHTML=x;if(x===EBR)bol(d);else for(const y of d.querySelectorAll(".tcv>div"))ek(sOku(y))}
