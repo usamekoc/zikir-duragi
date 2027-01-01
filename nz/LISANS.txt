@@ -1,3 +1,7 @@
 İnsan modelleri: Microsoft Rocketbox, MIT License, Copyright (c) 2020 Microsoft
 https://github.com/microsoft/Microsoft-Rocketbox
-Görüntüler Zikir Durağı için bilgisayarda canlandırıldı. s_*.mp3 dosyaları yapay sesle üretildi.
+Görüntüler Zikir Durağı için bilgisayarda canlandırıldı.
+
+m_*.mp3: Recitation by Muhammad Jumah for OpenDua (https://opendua.org), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/  https://opendua.org/licence/audio
+Değişiklik: kayıtlar kesildi, ses düzeyi eşitlendi. Selam iki kayıttan birleştirildi.
