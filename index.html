@@ -2537,9 +2537,9 @@ async function pyCiz(D,tm){const[r1,r2,yz,vu]=PYT[tm],W=1080,cv=document.createE
   c.strokeStyle=vu;c.globalAlpha=.16;c.lineWidth=2;for(const[x,y,q]of[[W-90,110,150],[90,H-330,120]])for(let n=1;n<=3;n++){const z=q*n/2;for(const u of[0,Math.PI/4]){c.save();c.translate(x,y);c.rotate(u);c.strokeRect(-z/2,-z/2,z,z);c.restore()}}c.globalAlpha=1;
   let y=Math.max(90,(H-210-top)/2);c.textAlign="center";c.textBaseline="middle";for(const[f,t,lh,rk,rtl]of B){if(f){c.font=f;c.fillStyle=rk;c.direction=rtl?"rtl":"ltr";c.fillText(t,W/2,y+lh/2)}y+=lh}
   c.direction="ltr";const fy=H-150;c.globalAlpha=.35;c.fillStyle=vu;c.fillRect(100,fy-30,W-200,2);c.globalAlpha=1;
-  c.textAlign="left";const ix=100;if(ic){c.save();c.beginPath();if(c.roundRect)c.roundRect(ix,fy,92,92,22);else c.rect(ix,fy,92,92);c.clip();c.drawImage(ic,ix,fy,92,92);c.restore()}c.fillStyle=yz;c.font="700 38px Georgia,serif";c.fillText("Zikir Durağı",ix+114,fy+28);c.fillStyle=vu;c.font="400 26px Inter,system-ui,sans-serif";c.fillText(PYU.replace("https://","").replace(/\/$/,""),ix+114,fy+70);
+  c.textAlign="left";const ix=100;if(ic){c.save();c.beginPath();if(c.roundRect)c.roundRect(ix,fy,92,92,22);else c.rect(ix,fy,92,92);c.clip();c.drawImage(ic,ix,fy,92,92);c.restore()}c.fillStyle=yz;c.font="700 38px Georgia,serif";c.fillText("Zikir Durağı",ix+114,fy+28);c.fillStyle=vu;c.font="400 26px Inter,system-ui,sans-serif";c.fillText("Namaz · Kur'an · Dua · Zikir",ix+114,fy+70);
   return cv}
-const pyAd=u=>"Zikir-Duragi."+u,pyYz=D=>[D.ar,D.bas,D.buyuk?D.tr:"“"+D.tr.replace(/^["“]|["”]$/g,"")+"”",[D.src,D.alt].filter(Boolean).join(" · ")].filter(Boolean).join("\n\n")+"\n\nZikir Durağı\n"+PYU;
+const pyAd=u=>"Zikir-Duragi."+u,pyYz=D=>[D.ar,D.bas,D.buyuk?D.tr:"“"+D.tr.replace(/^["“]|["”]$/g,"")+"”",[D.src,D.alt].filter(Boolean).join(" · ")].filter(Boolean).join("\n\n")+"\n\nZikir Durağı uygulamasından";
 async function pyGon(o){try{if(o.files){const ok=navigator.canShare&&navigator.canShare({files:o.files});if(ok){await navigator.share({files:o.files});return}const a=document.createElement("a");a.href=URL.createObjectURL(o.files[0]);a.download=o.files[0].name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);toast("Dosya indirildi.");return}
     if(navigator.share)await navigator.share(o);else{await navigator.clipboard.writeText(o.text);toast("Yazı kopyalandı.")}}catch(e){if(e&&e.name==="AbortError")return;toast("Paylaşma açılamadı. Bir daha bas.")}}
 const pyTur=()=>{if(!self.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return"";return["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(x=>{try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}})||""};
@@ -2561,7 +2561,7 @@ for(const e of document.querySelectorAll(".ay2,.hd:not(.ay2),.ayet")){if(e.close
 $("pyUy").onclick=()=>pyGon({text:"Zikir Durağı: namaz vakitleri, Kur'an, dua ve zikir. Ücretsiz, reklamsız.\n"+PYU});
 
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=80,acGun=today();let ynAt=0;
+const ZDV=81,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}
