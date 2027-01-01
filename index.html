@@ -583,12 +583,12 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
 </main>
 <style>
 #sd{position:fixed;inset:0;z-index:38;background:#fbf7ec;color:#1b1b1b;overflow:hidden;user-select:none;-webkit-user-select:none}#sd[hidden]{display:none}
-#sdT{display:flex;width:300%;height:100%;will-change:transform;touch-action:none}.sdP{width:33.3333%;height:100%;padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
+#sdT{display:flex;width:300%;height:100%;touch-action:none}.sdP{overflow:hidden;width:33.3333%;height:100%;padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
 .sdP .mp{width:100%;max-width:640px;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding:4px 10px;display:flex;flex-direction:column;justify-content:space-between;touch-action:none;background:none}.sdP .mp.az{justify-content:center}.sdP .mpl{line-height:var(--sh)}.sdP .olc .mpl,.sdP .mpl.orta{text-align:center;text-align-last:center}.sdP .mph{margin:2px 0;padding:0;line-height:1.5}.wp.sdp{z-index:39;max-height:52vh;overflow:auto}.wp.yuk{top:0;bottom:auto;border-radius:0 0 18px 18px;padding-top:calc(16px + env(safe-area-inset-top));box-shadow:0 6px 24px rgba(0,0,0,.18)}.sdP .mp.az .mpTop{position:absolute;top:calc(10px + env(safe-area-inset-top));width:calc(33.3333% - 32px);max-width:620px}.sdB{text-align:center;color:#7a6a45}
 .sdU{position:absolute;left:0;right:0;z-index:2;display:flex;gap:8px;align-items:center;justify-content:space-between;background:rgba(15,76,92,.96);color:#fff;transition:transform .2s;padding:10px 12px}.sdU button,.sdU input{min-height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;border:0;font-weight:600;padding:0 14px;font-size:16px}.sdU button:disabled{opacity:.7}.sdU input{width:110px;text-align:center}.sdU [hidden]{display:none}
 #sdA{top:0;padding-top:calc(10px + env(safe-area-inset-top));transform:translateY(-101%)}#sdZ{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom));transform:translateY(101%)}#sd.ust .sdU{transform:none}
 </style>
-<div id="sd" hidden role="dialog" aria-label="Mushaf sayfası"><div class="sdU" id="sdA"><button id="sdGeri">‹ Geri</button><button id="sdN" aria-label="Sayfaya git"></button><input id="sdGit" type="number" inputmode="numeric" min="1" max="604" placeholder="Sayfa no" hidden></div><div id="sdT"><div class="sdP"></div><div class="sdP"></div><div class="sdP"></div></div><div class="sdU" id="sdZ"><button id="sdOk">✓ Okudum</button><button id="sdMeal">Meal ve dinleme ›</button></div></div>
+<div id="sd" hidden role="dialog" aria-label="Mushaf sayfası"><div class="sdU" id="sdA"><button id="sdGeri">‹ Geri</button><button id="sdN" aria-label="Sayfaya git"></button><input id="sdGit" type="number" inputmode="numeric" min="1" max="604" placeholder="Sayfa no" hidden></div><div id="sdT"><div class="sdP"></div><div class="sdP"></div><div class="sdP"></div></div><div class="sdU" id="sdZ"><button id="sdOk">✓ Okudum</button><button id="sdSig" hidden>Sığdır</button><button id="sdMeal">Meal ve dinleme ›</button></div></div>
 <main class="wrap or ts" id="pO" hidden>
   <div class="seg" id="oSeg" style="padding-top:16px"><button data-os="k">Kaza</button><button data-os="g">Oruç günleri</button><button data-os="b">Bilgi</button></div>
   <div id="oK">
@@ -1556,19 +1556,19 @@ async function mpTik(e){
 /* ---- sade sayfa: ekranda yalnız mushaf sayfası, parmakla kaydırınca sıradaki sayfa gelir ---- */
 let SD=null;const sdEl=$("sd"),sdT=$("sdT");
 function sdYa(n){n=Math.max(1,Math.min(604,n|0||1));return S.sade===0?openPage(n):sdAc(n)}
-function sdFit(pn){const mp=pn.querySelector(".mp");if(!mp)return;const L=mp.querySelectorAll(".mpl,.mph"),W=mp.clientWidth-20,H=mp.clientHeight-64;mp.style.fontSize="20px";mp.classList.add("olc");const wl=[...mp.querySelectorAll(".mpl .in")].map(x=>[x.parentElement,x.getBoundingClientRect().width]),mx=Math.max(1,...wl.map(x=>x[1]));mp.classList.remove("olc");for(const[x,w]of wl)x.classList.toggle("orta",w<mx*.62);
-  const n=Math.max(15,L.length),f=Math.min(mx?20*W/mx*.985:20,H/n/1.5,60),az=L.length<12;mp.style.fontSize=f+"px";mp.style.setProperty("--sh",Math.min(H/n,f*(az?2.2:2.6))+"px");mp.classList.toggle("az",az)}
+function sdFit(pn){const mp=pn.querySelector(".mp");if(!mp)return;mp.style.transform="";const L=mp.querySelectorAll(".mpl,.mph"),W=mp.clientWidth-20,H=mp.clientHeight-64;mp.style.fontSize="20px";mp.classList.add("olc");const wl=[...mp.querySelectorAll(".mpl .in")].map(x=>[x.parentElement,x.getBoundingClientRect().width]),mx=Math.max(1,...wl.map(x=>x[1]));mp.classList.remove("olc");for(const[x,w]of wl)x.classList.toggle("orta",w<mx*.62);
+  const n=Math.max(15,L.length),f=Math.min(mx?20*W/mx*.985:20,H/n/1.5,60),az=L.length<12;mp.style.fontSize=f+"px";mp.style.setProperty("--sh",Math.min(H/n,f*(az?2.2:2.6))+"px");mp.classList.toggle("az",az);if(pn===sdT.children[1])sdZm(pn)}
 async function sdDol(pn,n){pn.dataset.n=n;if(n<1||n>604){pn.innerHTML="";return}pn.innerHTML=`<p class="sdB">${n}. sayfa…</p>`;try{const R=await pgMp(n);if(+pn.dataset.n!==n)return;pn.innerHTML=R.h;sdFit(pn)}catch(e){if(+pn.dataset.n===n)pn.innerHTML=`<p class="sdB">Bu sayfa yüklenemedi.<br>Bir kere internete bağlanınca kaydedilir.</p>`}}
 /* paneller soldan sağa: sonraki, şimdiki, önceki (mushaf sağdan sola ilerler) */
 const sdX=(x,t)=>{sdT.style.transition=t?"transform .24s ease-out":"none";sdT.style.transform=`translate3d(calc(-33.3333% + ${x}px),0,0)`};
 function sdYaz(){const n=SD.n;S.qPage=curPage=n;S.qV="p";save();$("sdN").textContent=n+" / 604";$("sdOk").textContent=rdDay().p.includes(n)?"✓ Okundu":"✓ Okudum";$("sdOk").disabled=rdDay().p.includes(n)}
 async function sdAc(n){await qIndex();await pIndex();okKapat();qStop();$("wPop").hidden=true;n=Math.max(1,Math.min(604,n|0||1));
   if(!SD){SD={n};try{history.pushState({sd:1},"",location.href)}catch(e){}document.documentElement.style.overflow="hidden";if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>{if(SD)SD.w=w;else w.release()}).catch(()=>{})}
-  SD.n=n;$("wPop").classList.add("sdp");sdEl.classList.toggle("notec",!S.qSet.tec);sdEl.hidden=false;sdX(0);sdYaz();sdBar(true);const K=sdT.children;await sdDol(K[1],n);if(!SD||SD.n!==n)return;sdDol(K[0],n+1);sdDol(K[2],n-1)}
+  SD.n=n;Z.x=-1e5;Z.y=0;$("wPop").classList.add("sdp");sdEl.classList.toggle("notec",!S.qSet.tec);sdEl.hidden=false;sdX(0);sdYaz();sdBar(true);const K=sdT.children;await sdDol(K[1],n);if(!SD||SD.n!==n)return;sdDol(K[0],n+1);sdDol(K[2],n-1)}
 function sdBar(v){sdEl.classList.toggle("ust",v);clearTimeout(sdBar.t);if(v)sdBar.t=setTimeout(()=>{if(document.activeElement!==$("sdGit"))sdEl.classList.remove("ust")},4000)}
-function sdGec(y){if(!SD||SD.g)return;sdPk();const n=SD.n+y;if(n<1||n>604){sdX(0,1);return}SD.g=1;const w=sdEl.clientWidth;sdX(y>0?w:-w,1);
-  setTimeout(()=>{if(!SD)return;SD.g=0;SD.n=n;const K=sdT.children;if(y>0){sdT.prepend(K[2]);sdX(0);sdDol(sdT.children[0],n+1)}else{sdT.append(K[0]);sdX(0);sdDol(sdT.children[2],n-1)}sdYaz();sdT.offsetWidth},250)}
-function sdKap(geri){if(!SD)return;sdPk();$("wPop").classList.remove("sdp","yuk");const w=SD.w;SD=null;sdEl.hidden=true;document.documentElement.style.overflow="";if(w)w.release().catch(()=>{});for(const x of sdT.children){x.innerHTML="";x.dataset.n=""}if(!geri&&history.state&&history.state.sd)history.back()}
+function sdGec(y){if(!SD||SD.g)return;sdPk();const n=SD.n+y;if(n<1||n>604){sdX(0,1);return}SD.g=1;const w=sdEl.clientWidth;if(Z.s>1)sdBas(sdT.children[y>0?0:2]);sdX(y>0?w:-w,1);
+  setTimeout(()=>{if(!SD)return;SD.g=0;SD.n=n;const K=sdT.children;if(y>0){sdT.prepend(K[2]);sdX(0);sdDol(sdT.children[0],n+1)}else{sdT.append(K[0]);sdX(0);sdDol(sdT.children[2],n-1)}for(const k of[0,2]){const m=sdT.children[k].querySelector(".mp");if(m)m.style.transform=""}sdYaz();sdT.offsetWidth},250)}
+function sdKap(geri){if(!SD)return;sdPk();$("wPop").classList.remove("sdp","yuk");const w=SD.w;SD=null;Z.s=1;sdEl.hidden=true;document.documentElement.style.overflow="";if(w)w.release().catch(()=>{});for(const x of sdT.children){x.innerHTML="";x.dataset.n=""}if(!geri&&history.state&&history.state.sd)history.back()}
 addEventListener("popstate",()=>{if(SD){sdKap(true);if($("qRead").hidden)renderQHome()}});
 $("sdGeri").onclick=()=>{sdKap();$("qRead").hidden=true;$("qHome").hidden=false;renderQHome()};
 $("sdMeal").onclick=()=>{const n=SD.n;S.sade=0;save();sdKap();openPage(n)};
@@ -1576,10 +1576,24 @@ $("sdOk").onclick=()=>{rdAdd(SD.n,0);sdYaz();sdBar(true)};
 $("sdN").onclick=()=>{const g=$("sdGit");g.hidden=false;$("sdN").hidden=true;g.value="";g.focus()};
 $("sdGit").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("sdGit").addEventListener("blur",()=>{const g=$("sdGit"),v=+g.value;g.hidden=true;$("sdN").hidden=false;if(SD&&v>=1&&v<=604)sdAc(v);else sdBar(true)});
-{let x0=null,y0=0,t0=0,yon=0;sdT.addEventListener("touchstart",e=>{if(e.touches.length>1||!SD||SD.g){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();yon=0},{passive:true});
-sdT.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!yon&&Math.hypot(dx,dy)>8)yon=Math.abs(dx)>Math.abs(dy)?1:2;if(yon===1){if(e.cancelable)e.preventDefault();const son=dx>0&&SD.n>=604||dx<0&&SD.n<=1;sdX(son?dx/4:dx)}},{passive:false});
-const bit=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,v=Math.abs(dx)/(Date.now()-t0+1);x0=null;if(yon!==1)return;if(e.type==="touchend"&&(Math.abs(dx)>sdEl.clientWidth*.22||Math.abs(dx)>30&&v>.35))sdGec(dx>0?1:-1);else sdX(0,1)};
-sdT.addEventListener("touchend",bit);sdT.addEventListener("touchcancel",bit)}
+/* yaklaştırma: Z.s büyütme, x/y kayma; yaklaşıkken tek parmak sayfayı gezdirir, kenarda çekince sayfa değişir */
+const Z={s:1,x:0,y:0};
+function sdZm(pn){const m=(pn||sdT.children[1]).querySelector(".mp");if(!m)return;const w=m.offsetWidth,h=m.offsetHeight;Z.s=Math.max(1,Math.min(3.5,Z.s));Z.x=Math.min(0,Math.max(w*(1-Z.s),Z.x));Z.y=Math.min(0,Math.max(h*(1-Z.s),Z.y));m.style.transformOrigin="0 0";m.style.transform=Z.s>1?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:"";$("sdSig").hidden=Z.s===1}
+const sdBas=pn=>{Z.x=-1e5;Z.y=0;sdZm(pn)};
+$("sdSig").onclick=()=>{Z.s=1;sdZm();sdBar(true)};
+{let x0=null,y0=0,t0=0,yon=0,zx=0,zy=0,pn=null,cok=false;
+const bas=t=>{x0=t.clientX;y0=t.clientY;t0=Date.now();yon=0;zx=Z.x;zy=Z.y};
+const iki=e=>{const[a,b]=e.touches,r=sdT.children[1].querySelector(".mp");if(!r)return null;const q=sdEl.getBoundingClientRect(),ox=r.offsetLeft-sdT.children[1].offsetLeft,oy=r.offsetTop-q.top;return{u:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,x:(a.clientX+b.clientX)/2-ox,y:(a.clientY+b.clientY)/2-oy}};
+sdT.addEventListener("touchstart",e=>{if(!SD||SD.g){x0=null;return}if(e.touches.length===2){x0=null;sdX(0);sdPk();const k=iki(e);if(k){pn={...k,s:Z.s,zx:Z.x,zy:Z.y};cok=true;sdBar(false)}return}if(e.touches.length===1){cok=false;bas(e.touches[0])}},{passive:true});
+sdT.addEventListener("touchmove",e=>{if(pn&&e.touches.length===2){if(e.cancelable)e.preventDefault();const k=iki(e);if(!k)return;const s=Math.max(1,Math.min(3.5,pn.s*k.u/pn.u));Z.x=k.x-(pn.x-pn.zx)*s/pn.s;Z.y=k.y-(pn.y-pn.zy)*s/pn.s;Z.s=s;sdZm();return}
+  if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!yon&&Math.hypot(dx,dy)>8)yon=Math.abs(dx)>Math.abs(dy)?1:2;if(!yon)return;if(Z.s>1){if(e.cancelable)e.preventDefault();Z.x=zx+dx;Z.y=zy+dy;sdZm();return}
+  if(yon===1){if(e.cancelable)e.preventDefault();const son=dx>0&&SD.n>=604||dx<0&&SD.n<=1;sdX(son?dx/4:dx)}},{passive:false});
+const bit=e=>{if(pn){if(e.touches.length===1){pn=null;if(Z.s<1.06){Z.s=1;sdZm()}bas(e.touches[0])}else if(!e.touches.length){pn=null;x0=null}return}
+  if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0,v=Math.abs(dx)/(Date.now()-t0+1);x0=null;
+  if(Z.s>1){const fazla=zx+dx-Z.x;if(!cok&&e.type==="touchend"&&Math.abs(dx)>Math.abs(dy)*1.3&&Math.abs(fazla)>70)sdGec(fazla>0?1:-1);return}
+  if(yon!==1)return;if(!cok&&e.type==="touchend"&&(Math.abs(dx)>sdEl.clientWidth*.22||Math.abs(dx)>30&&v>.35))sdGec(dx>0?1:-1);else sdX(0,1)};
+sdT.addEventListener("touchend",bit);sdT.addEventListener("touchcancel",bit);for(const t of["gesturestart","gesturechange"])sdEl.addEventListener(t,e=>e.preventDefault());
+sdEl.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();const m=sdT.children[1].querySelector(".mp");if(!m)return;const r=m.getBoundingClientRect(),s0=Z.s,px=(e.clientX-r.left)/s0,py=(e.clientY-r.top)/s0;Z.s=Math.max(1,Math.min(3.5,s0*Math.exp(-e.deltaY/200)));Z.x+=px*(s0-Z.s);Z.y+=py*(s0-Z.s);sdZm()},{passive:false})}
 /* kelime: anlamı ve tecvidi; ayet numarası: meali; boş yer: düğmeler */
 const sdPk=()=>{$("wPop").hidden=true;for(const x of document.querySelectorAll(".w.sel"))x.classList.remove("sel")};
 sdT.addEventListener("click",e=>{const w=e.target.closest(".w,.mk"),p=$("wPop");if(w){sdBar(false);p.classList.toggle("yuk",w.getBoundingClientRect().top>innerHeight*.45);mpTik(e);return}if(!p.hidden){sdPk();return}sdBar(!sdEl.classList.contains("ust"))});
