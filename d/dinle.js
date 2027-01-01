@@ -20,7 +20,7 @@ function mel(pcm){hazir();const L=pcm.length+H,T0=Math.floor(L/H),T=T0-T0%2,out=
 /* ---- CTC çözümü: en iyi yol ---- */
 function coz(lp,T,V,sem){const O=[];let p=-1;for(let t=0;t<T;t++){let b=0,v=-1e9;for(let k=0;k<V;k++){const x=lp[t*V+k];if(x>v){v=x;b=k}}if(b!==p&&b>0)O.push({c:sem[b],p:Math.exp(v),t:t*.02});else if(b>0&&O.length){const o=O[O.length-1];o.p=Math.max(o.p,Math.exp(v));o.s=(t+1)*.02}p=b}return O}
 /* ---- karşılaştırma ---- */
-const DUR=.3,HRK="َُِ",MED="اۥۦ",GUN="ںن۾م";
+const DUR=.3,ATL=8,HRK="َُِ",MED="اۥۦ",GUN="ںن۾م";
 const AD={"َ":"üstün","ُ":"ötre","ِ":"esre","ء":"hemze","ب":"be","ت":"te","ث":"peltek se","ج":"cim","ح":"ha","خ":"hı","د":"dal","ذ":"zel","ر":"ra","ز":"ze","س":"sin","ش":"şın","ص":"sad","ض":"dad","ط":"tı","ظ":"zı","ع":"ayın","غ":"gayın","ف":"fe","ق":"kaf","ك":"kef","ل":"lam","م":"mim","ن":"nun","ه":"he","و":"vav","ي":"ye"};
 const YAK=["سصث","زذظ","تط","دضظ","هحخ","ءع","قك","كخ","غخ"];
 const tur=c=>HRK.includes(c)?"h":MED.includes(c)?"m":c==="ڇ"?"k":"s";
@@ -60,11 +60,11 @@ function kiyas(bek,duy,esik){const PM=duy.pm,PM0=duy.a,SN=esik==null?.05:esik;co
   R.sort((x,y)=>x.w-y.w||y.a-x.a);return{ort,R,bos:false,dur:Math.max(0,...DR.values())}}
 /* ---- peş peşe ayetler: kaç ayet okunduğunu bul, sesi ayetlere böl ----
    beks: ayetlerin beklenen okunuşu, vasl: ayet hemze-i vasılla başlıyor mu */
-function coklu(beks,duy,vasl){const D=[];duy.forEach((x,i)=>{const s=D[D.length-1];if(s&&s.c===x.c&&x.t-s.t<.35)s.n++;else D.push({c:x.c,n:1,i});D[D.length-1].t=x.s||x.t});const E=[],U=[];for(let v=0;v<beks.length;v++){if(v&&E.length>D.length*1.5+60)break;for(const x of kos([...beks[v][0]].map(c=>({c}))))E.push(x);U.push(E.length)}
-  const n=E.length,m=D.length,Y=[];if(!m)return[];const sil=x=>tur(x.c)==="k"?.3:.6,DS=D.map(()=>.45),bit=new Set(U);let P=Float64Array.from({length:m+1},(_,j)=>j*.25),en=1e18,son=0,sj=0;Y.push(new Uint8Array(m+1).fill(2));
-  for(let i=1;i<=n;i++){const Q=new Float64Array(m+1),y=new Uint8Array(m+1),e=E[i-1],s=sil(e);Q[0]=P[0]+s;y[0]=1;for(let j=1;j<=m;j++){const a=P[j-1]+fark(e,D[j-1]),b=P[j]+s,c=Q[j-1]+DS[j-1];if(a<=b&&a<=c)Q[j]=a;else if(b<=c){Q[j]=b;y[j]=1}else{Q[j]=c;y[j]=2}}Y.push(y);P=Q;
+function coklu(beks,duy,vasl,hepsi){const D=[];duy.forEach((x,i)=>{const s=D[D.length-1];if(s&&s.c===x.c&&x.t-s.t<.35)s.n++;else D.push({c:x.c,n:1,i});D[D.length-1].t=x.s||x.t});const E=[],U=[];for(let v=0;v<beks.length;v++){if(v&&!hepsi&&E.length>D.length*1.5+60)break;for(const x of kos([...beks[v][0]].map(c=>({c}))))E.push(x);U.push(E.length)}
+  const n=E.length,m=D.length,Y=[];if(!m)return[];const sil=x=>tur(x.c)==="k"?.3:.6,DS=D.map(()=>.45),bit=new Set(U);let P=Float64Array.from({length:m+1},(_,j)=>j*.25),en=1e18,son=0,sj=0;Y.push(new Uint8Array(m+1).fill(2));let PS=P,YS=null;
+  for(let i=1;i<=n;i++){const Q=new Float64Array(m+1),y=new Uint8Array(m+1),e=E[i-1],s=sil(e);Q[0]=P[0]+s;y[0]=1;for(let j=1;j<=m;j++){const a=P[j-1]+fark(e,D[j-1]),b=P[j]+s,c=Q[j-1]+DS[j-1];if(a<=b&&a<=c)Q[j]=a;else if(b<=c){Q[j]=b;y[j]=1}else{Q[j]=c;y[j]=2}}if(bit.has(i))for(let j=0;j<=m;j++){const a=PS[j]+(YS&&YS[j]===3?1.5:ATL);if(a<Q[j]){Q[j]=a;y[j]=3}}/* ayet toptan atlanmış */Y.push(y);P=Q;if(bit.has(i)){PS=Q;YS=y}
     if(bit.has(i))for(let j=0;j<=m;j++){const v=Q[j]+.5*(m-j);if(v<en-1e-9){en=v;son=i;sj=j}}}
-  const K=U.indexOf(son)+1,B=new Array(K+1).fill(0);B[K]=sj;let i=son,j=sj;while(i>0){const y=Y[i][j];if(y===0){i--;j--}else if(y===1)i--;else j--;const z=U.indexOf(i);if(y!==2&&z>=0&&z<K)B[z+1]=j;if(i===0)B[0]=0}
+  const K=U.indexOf(son)+1,B=new Array(K+1).fill(0);B[K]=sj;let i=son,j=sj;while(i>0){const y=Y[i][j];if(y===3){const q=U.indexOf(i);i=q?U[q-1]:0}else if(y===0){i--;j--}else if(y===1)i--;else j--;const z=U.indexOf(i);if(y!==2&&z>=0&&z<K)B[z+1]=j;if(i===0)B[0]=0}
   /* iki ayet aynı sesle birleşiyorsa sesi paylaştır */
   const sin=v=>{const b=B[v],x=E[U[v-1]-1],y=E[U[v-1]];if(y&&x.c===y.c)for(const q of[b-1,b])if(D[q]&&D[q].c===x.c&&D[q].n>1)return D[q].i+Math.min(x.n,D[q].n-1);return b<m?D[b].i:duy.length};
   const R=[];for(let v=0;v<K;v++){const r0=v?sin(v):0,r1=v===K-1?duy.length:sin(v+1),d=duy.slice(r0,r1),ek=[...beks[v][0]],w=beks[v][1].slice();d.pm=duy.pm;if(r0)d.a=duy[r0-1].t;if(r1<duy.length)d.b=duy[r1].t+.04;
@@ -86,6 +86,6 @@ async function dinle(pcm,iler){const O=[],B=[];let t0=0;for(const p of bol(pcm))
 function yavas(p,k){const n=Math.floor(p.length/k),o=new Float32Array(n);for(let i=0;i<n;i++){const x=i*k,j=x|0,f=x-j;o[i]=p[j]*(1-f)+(p[j+1]||0)*f}return o}
 function birles(x,y){if(x.bos||y.bos)return x;const k=new Set(y.R.filter(z=>z.a===2).map(z=>z.w)),h=new Set(y.R.map(z=>z.w));return{...x,R:x.R.filter(z=>h.has(z.w)).map(z=>z.a===2&&!k.has(z.w)?{...z,a:1}:z)}}
 async function iki(pcm,x,iler){if(x.bos||!x.R.length)return x;const a=x.ilk?0:Math.max(0,Math.floor((x.t0-.12)*16000)),b=Math.min(pcm.length,Math.ceil((x.t1+.35)*16000)),d=await dinle(yavas(pcm.subarray(a,b),.93),iler);if(!x.ilk)d.a=.001;return birles(x,kiyas(x.bek,d))}
-async function oku(pcm,beks,vasl,iler){const L=coklu(beks,await dinle(pcm,iler&&(o=>iler(o*.7))),vasl||[]);if(L.length)L[L.length-1].t1=pcm.length/16000;const n=L.filter(x=>!x.bos&&x.R.length).length;let k=0;for(let i=0;i<L.length;i++)if(!L[i].bos&&L[i].R.length){if(iler)iler(.7+.3*k++/n);await new Promise(r=>setTimeout(r,0));L[i]=await iki(pcm,L[i])}return L}
+async function oku(pcm,beks,vasl,iler,hepsi){const L=coklu(beks,await dinle(pcm,iler&&(o=>iler(o*.7))),vasl||[],hepsi);if(L.length)L[L.length-1].t1=pcm.length/16000;const n=L.filter(x=>!x.bos&&x.R.length).length;let k=0;for(let i=0;i<L.length;i++)if(!L[i].bos&&L[i].R.length){if(iler)iler(.7+.3*k++/n);await new Promise(r=>setTimeout(r,0));L[i]=await iki(pcm,L[i])}return L}
 self.ZDin={oku,birles,mel,coz,kiyas,coklu,bol,kirp,yukle,dinle,var:()=>!!OT};
 })();
