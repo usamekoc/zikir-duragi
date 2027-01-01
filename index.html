@@ -225,6 +225,11 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .kr{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:16px 16px 18px;background:linear-gradient(180deg,color-mix(in oklab,var(--k) 20%,var(--card)),var(--card) 62%);border-color:color-mix(in oklab,var(--k) 32%,var(--line))}
 .kr h3{font-size:20px;margin:0 0 8px}.krI{max-height:372px;overflow:hidden;position:relative}.krI.uz::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--card));pointer-events:none}.kr.acik .krI{max-height:none}.kr.acik .krI.uz::after{display:none}.krD{width:100%;margin-top:8px;background:var(--track);color:var(--ink)}
 .kr .r a,.kr a{color:var(--pri)}
+.bqS{display:flex;justify-content:space-between;align-items:center;gap:12px}.bqS b{display:block;font-size:17px}.bqS span{color:var(--mut);font-size:15px}.bqA{display:flex;gap:14px}.bqA:empty{display:none}.bqA .lnk{padding:0;font-size:15px}#bQ{padding-bottom:10px}
+.pyK{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--track);color:var(--ink);font-weight:600;font-size:15px;margin:2px 6px 6px 0}.pyK::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--pym) center/contain no-repeat;mask:var(--pym) center/contain no-repeat}
+:root{--pym:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M7 8l5-5 5 5M5 13v7h14v-7'/%3E%3C/svg%3E")}
+.kr>.pyK{position:absolute;top:10px;right:10px;margin:0;width:44px;height:44px;padding:0;justify-content:center;font-size:0;background:color-mix(in oklab,var(--card) 70%,transparent)}.kr h3{padding-right:44px}
+.pyO{display:block;max-width:100%;max-height:44vh;margin:0 auto;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.2)}.pyT{display:flex;justify-content:center;gap:10px;margin:12px 0}.pyT button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}.pyT button.on{box-shadow:0 0 0 3px var(--pri)}.pyG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pyG button{min-height:52px;background:var(--track);color:var(--ink)}.pyG button.p{background:var(--pri);color:var(--priInk)}.pyC{width:100%;margin-top:10px}
 </style>
 <main class="wrap vk" id="pT" hidden>
   <div class="vkTop">
@@ -265,7 +270,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   .ua{display:grid;gap:10px;margin-top:10px}
   .ua .row{align-items:center}
   .ua input[type=number]{max-width:110px}
-  .toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:30;background:var(--acc);color:#fff;border-radius:14px;padding:14px 16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:70;background:var(--acc);color:#fff;border-radius:14px;padding:14px 16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   </style>
   <section class="c kb" id="kbBox" hidden><h3>Kıble pusulası</h3><p class="small" style="margin:0">Telefonunu yere paralel tut. Yeşil ok Kâbe yönünü gösterir.</p>
     <div class="dial"><div class="me"></div><div class="rose" id="kbRose"><span>K</span><div class="kaaba" id="kbArrow" hidden></div></div></div>
@@ -800,7 +805,7 @@ label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}
 .chk input{width:22px;min-height:22px;height:22px}
 .manual{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:10px}
-.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:60}
 .dlg.on{display:grid}
 .dlg .box{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}
 .dlg .box p{margin:0 0 14px}
@@ -811,6 +816,7 @@ label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 <section class="c bk" id="hsB"><h3>Hesap bilgilerim</h3>
   <div id="accB"></div>
 </section>
+<section class="c bk" id="hsG" hidden><h3>Şifre ve güvenlik</h3><div id="accG"></div></section>
 <section class="c bk"><h3>Ayarlar</h3>
   <label>Küçük sorular (siyer, tarih, namaz)<select id="srF2"><option value="v">Her vakit bir soru</option><option value="g">Günde bir soru</option><option value="k">Kapalı</option></select></label>
   <div id="ynS" class="acts" style="align-items:center;margin-top:14px"><button class="ghost" id="ynB">Yenilik var mı, bak</button><span class="small" id="ynV"></span></div>
@@ -827,6 +833,7 @@ label{font-size:14px;color:var(--mut);display:grid;gap:4px}
   <details class="hes2"><summary>Yedeği başka yolla al</summary><div class="acts"><button class="ghost" id="bDown">Dosya olarak indir</button><button class="ghost" id="bCopy">Yedeği kopyala</button></div></details>
   <p class="d" id="bMsg" style="margin-top:10px"></p>
 </section>
+<section class="c bk" id="hsP"><h3>Uygulamayı paylaş</h3><p class="d">Zikir Durağı ücretsizdir ve reklamsızdır. Bağlantıyı gönderdiğin kişi hemen açıp kullanabilir.</p><div class="acts"><button class="p" id="pyUy">Bağlantıyı paylaş</button></div></section>
 <p class="d" style="margin:18px 4px 0"><a href="gizlilik.html" style="color:inherit">Gizlilik ve kaynaklar ›</a></p>
 
 
@@ -1315,7 +1322,7 @@ function arHTML(text,seg,s,a){
 }
 const BESMELE="بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ";
 function ayHTML(s,a,v){return `<div class="ay" id="a-${s}-${a}" data-s="${s}" data-a="${a}"><div class="ar">${arHTML(v[0],v[3],s,a)}</div><div class="ml"><b>${a}.</b> ${mHTML(s,a)}</div>
-<div class="aa"><button data-act="play">▶ Buradan dinle</button><button data-act="oku" class="okd">🎤 Ben okuyayım</button><a href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button data-act="mark">Burada kaldım</button></div></div>`}
+<div class="aa"><button data-act="play">▶ Buradan dinle</button><button data-act="oku" class="okd">🎤 Ben okuyayım</button><a href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button data-act="mark">Burada kaldım</button><button data-py="a:${s}:${a}">Paylaş</button></div></div>`}
 function shHTML(s){const x=QI.sure[s-1];return `<div class="sh"><b>${esc(x[1])} Suresi</b><small>${x[3]} ayet · ${x[4]==="makki"?"Mekkî":"Medenî"}</small>${s!==1&&s!==9?`<div class="ar">${BESMELE}</div>`:""}</div>`}
 function showReader(title){$("qHome").hidden=true;$("qRead").hidden=false;$("qTitle").textContent=title;qOpts();scrollTo(0,0)}
 function qOpts(){$("qRead").style.setProperty("--fz",S.qSet.fz||1);$("qPage").classList.toggle("notec",!S.qSet.tec);$("qPage").classList.toggle("nomeal",!S.qSet.meal);$("qBody").classList.toggle("notec",!S.qSet.tec);$("qBody").classList.toggle("nomeal",!S.qSet.meal);$("qTec").classList.toggle("on",!!S.qSet.tec);$("qMeal").classList.toggle("on",!!S.qSet.meal);$("qMode").value=S.qSet.mode||"ar";$("qRate").value=String(S.qSet.rate||1);if(!$("qKari").options.length)$("qKari").innerHTML=RECS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join("");$("qKari").value=String(rid());$("qMRate").value=String(hzY((S.qSet.mrate||.95)/.95))}
@@ -1561,7 +1568,7 @@ async function openPage(n,keep){
   try{const R=await pgMp(n,"mp"),keys=R.keys;let h=`<button class="p" id="sdAc" style="width:100%;margin-top:10px">⛶ Yalnız sayfayı göster</button>`+R.h;
     h+=`<button class="p" id="pgRead" style="width:100%;margin-top:12px">${rdDay().p.includes(n)?"✓ Bugün okudun":"✓ Bu sayfayı okudum"}${n<604?" · sonrakine geç":""}</button><p class="small" style="text-align:center;margin:6px 0 0">${rdText()}</p><div class="mpNav"><button class="ghost" id="pgNext" ${n>=604?"disabled":""}>‹ Sonraki sayfa</button><button class="ghost" id="pgPrev" ${n<=1?"disabled":""}>Önceki sayfa ›</button></div>
     <p class="small" style="text-align:center">Sayfayı sağa kaydırınca sonraki sayfaya geçer. Kelimeye dokununca anlamı, ayet numarasına dokununca meali açılır.</p>
-    <div class="pml"><h3 style="font-size:20px;margin:0 0 4px">Bu sayfanın meali</h3>${keys.map(k=>{const[x,y]=k.split(":").map(Number);return `<div class="pa" id="pa-${x}-${y}"><b>${esc(qName(x))} ${y}.</b> ${mHTML(x,y)}<div class="aa"><button data-pp="${k}">▶ Dinle</button><button data-okp="${k}" class="okd">🎤 Ben okuyayım</button><a href="https://kuran.diyanet.gov.tr/tefsir/sure/${x}/ayet/${y}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a></div></div>`}).join("")}</div>`;
+    <div class="pml"><h3 style="font-size:20px;margin:0 0 4px">Bu sayfanın meali</h3>${keys.map(k=>{const[x,y]=k.split(":").map(Number);return `<div class="pa" id="pa-${x}-${y}"><b>${esc(qName(x))} ${y}.</b> ${mHTML(x,y)}<div class="aa"><button data-pp="${k}">▶ Dinle</button><button data-okp="${k}" class="okd">🎤 Ben okuyayım</button><button data-py="a:${k}">Paylaş</button><a href="https://kuran.diyanet.gov.tr/tefsir/sure/${x}/ayet/${y}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a></div></div>`}).join("")}</div>`;
     el.innerHTML=h;fitPage();S.qPage=n;S.qV="p";save();$("pgRead").onclick=()=>rdPage(n);
     $("sdAc").onclick=()=>{S.sade=1;save();sdAc(n)};$("pgNext").onclick=()=>openPage(n+1);$("pgPrev").onclick=()=>openPage(n-1);
   }catch(e){el.innerHTML=`<div class="c empty">Bu sayfa yüklenemedi. Bir kere internete bağlanınca kaydedilir.</div>`}
@@ -1579,7 +1586,7 @@ async function mpTik(e){
   const w=e.target.closest(".mp .w");if(w){const[s,a,i]=w.dataset.k.split(":").map(Number);wordPop(s,a,i,w);return}
   const b=e.target.closest(".mk");if(!b)return;const[s,a]=b.dataset.k.split(":").map(Number);const p=$("wPop");p.hidden=false;p.innerHTML=`<p class="tl">Yükleniyor…</p>`;
   try{const d=await qSure(s);p.innerHTML=`<p style="font-weight:700;text-align:center;margin:0 0 6px">${esc(qName(s))}, ${a}. ayet</p><p class="m" style="font-size:17px">${esc(d[a-1][1])}</p>
-  <div class="acts" style="justify-content:center"><button class="p" id="mkPlay">▶ Buradan itibaren dinle</button><a class="ghost" style="padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)" href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button class="ghost" id="mkOpen">Ayet görünümünde aç</button><button class="ghost" id="wClose">Kapat</button></div><p class="small" style="text-align:center">Meal: ${S.qSet.src==="e"?"Elmalılı Hamdi Yazır (özgün)":"Dr. Ali Özek ve diğerleri · QuranEnc.com 1.0.1"}</p>`;
+  <div class="acts" style="justify-content:center"><button class="p" id="mkPlay">▶ Buradan itibaren dinle</button><a class="ghost" style="padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)" href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button class="ghost" data-py="a:${s}:${a}">Paylaş</button><button class="ghost" id="mkOpen">Ayet görünümünde aç</button><button class="ghost" id="wClose">Kapat</button></div><p class="small" style="text-align:center">Meal: ${S.qSet.src==="e"?"Elmalılı Hamdi Yazır (özgün)":"Dr. Ali Özek ve diğerleri · QuranEnc.com 1.0.1"}</p>`;
   $("wClose").onclick=()=>{p.hidden=true};$("mkOpen").onclick=()=>{p.hidden=true;sdKap();pageMode(false);qCtx=null;openSure(s,a)};
   $("mkPlay").onclick=async()=>{p.hidden=true;await sdCik();qPlayFrom(s,a)};
   }catch(err){p.innerHTML=`<p class="tl">Meal yüklenemedi.</p><div class="acts" style="justify-content:center"><button class="ghost" id="wClose">Kapat</button></div>`;$("wClose").onclick=()=>{p.hidden=true}}}
@@ -1635,7 +1642,7 @@ addEventListener("resize",()=>{if(SD)for(const x of sdT.children)sdFit(x)});
 let ESMA=null,GH=null;const IYI=["Bir yakınına kendiliğinden selam ver ve hâlini sor.", "Anne ya da babanı ara, gönlünü al.", "Bugün birine içtenlikle gülümse; gülümsemek de sadakadır.", "Yolda gördüğün zararlı bir şeyi kenara çek.", "Bir ihtiyaç sahibine az da olsa sadaka ver.", "Kuşlara ya da sokak hayvanlarına su ve yiyecek bırak.", "Komşunun kapısını çal ya da ona küçük bir ikramda bulun.", "Bir hastayı ziyaret et ya da arayıp geçmiş olsun de.", "Birine teşekkür et; iyiliğini dile getir.", "Kırdığın birinden helallik iste.", "Eşine, çocuğuna ya da bir dostuna güzel bir söz söyle.", "Evdeki bir işi kimse istemeden sen yap.", "Bir yaşlıya yardım et; eşyasını taşı, işini gör.", "Gıybet edilen bir yerde konuyu güzelce değiştir.", "Birinin bir sorusunu sabırla cevapla, bildiğini öğret.", "Uzun zamandır görüşmediğin bir akrabanı ara.", "Bir yetim ya da ihtiyaç sahibi için dua et ve imkânın varsa destek ol.", "Seni kızdıran birini bugün affet.", "Bir mümin kardeşin için gıyabında dua et.", "İsrafı önle: yemeği bitir, ışığı kapat, suyu boşa akıtma.", "Bir kitabı ya da faydalı bir bilgiyi biriyle paylaş.", "Camide ya da sokakta temizliğe yardım et.", "Birine yol göster ya da yardım iste derse yardım et.", "Çocuklarla oyna, onlara vakit ayır.", "Ödünç aldığın bir şeyi zamanında geri ver.", "Bir sofrayı paylaş; birini yemeğe davet et.", "Birinin borcunu kolaylaştır ya da ertele.", "Kimseye söylemeden gizli bir iyilik yap.", "Bugün hiç kimse hakkında kötü söz söyleme.", "Bir dostunu üzüntüsünde teselli et."];
 async function loadEsma(){try{ESMA=await (await fetch("q/esma.json")).json()}catch(e){ESMA=null}try{GH=await (await fetch("q/gunhadis.json")).json()}catch(e){GH=null}renderEsma();renderHadis()}
 const zName=t=>"Yâ "+t.replace(/^(el|er|es|eş|ez|et|ed|en)-/,"").replace(/^./,c=>c.toLocaleUpperCase("tr"));
-function esCard(x,i,top){return `<div class="c${top?" esTop":""}" data-esi="${i}"><div class="eh"><i>${i+1}</i><div class="ear">${esc(x[0])}</div></div><b>${esc(x[1])}${top?` <span class="badge" style="font-size:13px">· Günün esması</span>`:""}</b><p>${esc(x[2])}</p>${i?`<button class="lnk" data-ez="${i}">Zikirlerime ekle (${esc(zName(x[1]))})</button>`:""}</div>`}
+function esCard(x,i,top){return `<div class="c${top?" esTop":""}" data-esi="${i}"><div class="eh"><i>${i+1}</i><div class="ear">${esc(x[0])}</div></div><b>${esc(x[1])}${top?` <span class="badge" style="font-size:13px">· Günün esması</span>`:""}</b><p>${esc(x[2])}</p>${i?`<button class="lnk" data-ez="${i}">Zikirlerime ekle (${esc(zName(x[1]))})</button>`:""}<br><button class="pyK" data-py="e:${i}">Paylaş</button></div>`}
 function renderEsma(){
   if(!ESMA){krKoy("bEsma",`<h3>Günün esması</h3><p class="small">Yüklenemedi; internete bağlanınca gelir.</p>`);return}
   const t=dayNo()%ESMA.length,x=ESMA[t];
@@ -2167,10 +2174,12 @@ function lockHTML(el){if($("lkC"))return;const L=aLock;el.innerHTML=`<h3 style="
   $("lkX").onclick=()=>{aLock=null;renderAcc()};
   $("lkO").onclick=async()=>{const c=rcFix($("lkC").value);if(c.length!==20){M("Kod 20 karakter olmalı.");return}M("Bekle…");const dk=await tryD(await kPw(c,L.d.k.rs),L.d.k.r);if(!dk){M("Kod yanlış. Kontrol edip tekrar yaz.");return}try{await aOpen(L,dk,await envPw(L.d.k,dk,L.pw),{rw:true})}catch(e){M("Bağlanılamadı. Tekrar dene.")}};
   $("lkN").onclick=()=>ask("Hesaptaki eski kayıtlar kalıcı olarak silinsin, hesap bu telefondaki kayıtlarla yeniden başlasın mı? Bu geri alınamaz.",async()=>{try{const n=await envNew(L.pw),v=await enc(await kRaw(n.dk),JSON.stringify(S)),at=Date.now(),r=await fetch(`${FB}/u/${L.uid}.json?auth=${L.t.t}`,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({at,v,k:n.k})});if(!r.ok)throw 0;ACC=null;await aOpen(L,n.dk,n.k,{nc:true})}catch(e){M("Bağlanılamadı. Tekrar dene.")}})}
-function renderAcc(){const el=$("accB");if(!el)return;
+function renderAcc(){const el=$("accB");if(!el)return;$("hsG").hidden=!(ACC&&!ACC.out&&!aLock&&FBK);
   if(!FBK){el.innerHTML=`<p class="d">Üyelik yakında açılacak. Şimdilik aşağıdaki Yedek bölümünden yedek alabilirsin.</p>`;return}
   if(aLock)return lockHTML(el);
-  if(ACC&&!ACC.out){el.innerHTML=`${ACC.nc?`<div class="card" style="border-color:#e9b528"><b>Kurtarma kodunu henüz kaydetmedin.</b><p class="d">Şifreni unutursan yeni telefonda kayıtlarını ancak bu kod açar.</p></div>`:""}<p class="d">Giriş yapılan hesap: <b>${esc(ACC.email)}</b></p><p class="d">${aNote?esc(aNote):ACC.hold?"Hangi kayıtların kalacağını henüz seçmedin; eşitleme duruyor.":ACC.dirty?"Değişiklikler birazdan kaydedilecek.":"✓ Kayıtların hesabında güncel."}</p><div class="acts"><button class="p" id="acS">Şimdi eşitle</button><button class="ghost" id="acC">Kurtarma kodum</button><button class="ghost" id="acO">Çıkış yap</button></div><p class="d" style="font-size:14px">Çıkış yapınca kayıtlar bu telefonda kalır.</p><div class="acts"><button class="lnk" id="acD">Hesabımı ve buluttaki kayıtlarımı sil</button></div>`;
+  if(ACC&&!ACC.out){el.innerHTML=`${ACC.nc?`<div class="card" style="border-color:#e9b528"><b>Kurtarma kodunu henüz kaydetmedin.</b><p class="d">Şifreni unutursan yeni telefonda kayıtlarını ancak bu kod açar.</p></div>`:""}<p class="d">Giriş yapılan hesap: <b>${esc(ACC.email)}</b></p><p class="d">${aNote?esc(aNote):ACC.hold?"Hangi kayıtların kalacağını henüz seçmedin; eşitleme duruyor.":ACC.dirty?"Değişiklikler birazdan kaydedilecek.":"✓ Kayıtların hesabında güncel."}</p><div class="acts"><button class="p" id="acS">Şimdi eşitle</button><button class="ghost" id="acO">Çıkış yap</button></div><p class="d" style="font-size:14px">Çıkış yapınca kayıtlar bu telefonda kalır.</p>`;
+    $("accG").innerHTML=`<p class="d">Kayıtların şifrenle kilitlidir. Şifreni unutursan kurtarma kodun kayıtlarını açar.</p><div class="acts"><button class="ghost" id="acR">Şifremi değiştir</button><button class="ghost" id="acC">Kurtarma kodum</button></div><p class="d" id="acRM" role="status"></p><div class="acts"><button class="lnk" id="acD">Hesabımı ve buluttaki kayıtlarımı sil</button></div>`;
+    $("acR").onclick=()=>ask(`${ACC.email} adresine şifre değiştirme bağlantısı gönderilsin mi? Değiştirdikten sonra bu telefonda yeni şifrenle bir kere giriş yaparsın; kayıtların durur.`,async()=>{const M=t=>{if($("acRM"))$("acRM").textContent=t};M("Bekle…");try{await aReq("sendOobCode",{requestType:"PASSWORD_RESET",email:ACC.email});M("Bağlantı gönderildi. E-postana ve gereksiz posta klasörüne bak.")}catch(e){M("Gönderilemedi. Biraz sonra tekrar dene.")}});
     $("acC").onclick=rcShow;$("acS").onclick=async()=>{if(ACC.hold){try{const d=await aGet();if(d)aAsk(d);else{delete ACC.hold;accSave();aSync(false)}}catch(e){toast("İnternet bağlantısı gerekiyor.")}return}ACC.dirty=true;aSync(false)};$("acO").onclick=()=>ask("Çıkış yapılsın mı? Kayıtların bu telefonda ve hesabında kalır.",()=>{dkKeep();ACC=null;aTok=null;accSave();renderAcc()});
     $("acD").onclick=()=>ask("Hesabın ve buluttaki kayıtların kalıcı olarak silinsin mi? Bu geri alınamaz. Bu telefondaki kayıtlar kalır.",async()=>{try{const t=await aToken();await aReq("lookup",{idToken:t});const d=await aDb("");await aDb("","DELETE");try{await aReq("delete",{idToken:t})}catch(e){if(d)await aDb("","PUT",d);throw e}ACC=null;aTok=null;accSave();try{localStorage.removeItem("zd-dk")}catch(e){}renderAcc();toast("Hesabın silindi.")}catch(e){toast(e.message&&!/^db|giris/.test(e.message)?e.message:"Silinemedi. Tekrar dene.")}});return}
   if($("acE")&&!(ACC&&ACC.out&&!el.dataset.out))return;el.dataset.out=ACC&&ACC.out?"1":"";
@@ -2189,7 +2198,7 @@ function sehGec(y){const K=sehL(),n=K.length;if(n<2)return false;const i=((Math.
 B.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!yon&&Math.hypot(dx,dy)>10)yon=Math.abs(dx)>Math.abs(dy)?1:2;if(yon===1)g.style.transform=`translateX(${dx}px)`},{passive:true});
 const bit=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(yon===1&&e.type==="touchend"&&Math.abs(dx)>55)sehGec(dx<0?1:-1);else{g.style.transition="transform .2s";g.style.transform=""}};B.addEventListener("touchend",bit);B.addEventListener("touchcancel",bit)}
 /* ---- ana ekran: kaydırmalı kartlar ve hızlı düğmeler ---- */
-function krKoy(id,h){const e=$(id);e.classList.remove("acik");e.innerHTML=`<div class="krI">${h}</div>`;krOlc()}
+function krKoy(id,h){const e=$(id);e.classList.remove("acik");e.innerHTML=`<div class="krI">${h}</div><button class="pyK" data-py="c:${id}" aria-label="Paylaş">Paylaş</button>`;krOlc()}
 function krOlc(){clearTimeout(krOlc.t);krOlc.t=setTimeout(()=>{if($("pT").hidden)return;for(const c of $("krs").children){const i=c.querySelector(".krI");if(!i||c.hidden||c.classList.contains("acik"))continue;const u=i.scrollHeight>i.clientHeight+6;i.classList.toggle("uz",u);let b=c.querySelector(".krD");if(u&&!b){b=document.createElement("button");b.className="krD";b.textContent="Devamını oku";c.append(b)}else if(!u&&b)b.remove()}},120)}
 const krG=()=>[...$("krs").children].filter(x=>!x.hidden);
 function krNok(){$("krN").innerHTML=krG().map((x,i)=>`<button data-krn="${i}" aria-label="${esc(x.dataset.ad)}"></button>`).join("");krSec()}
@@ -2210,7 +2219,7 @@ $("dSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-d]"
 const dayNo=()=>{const n=new Date();return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(n.getFullYear(),0,0))/864e5)};
 const duaM=d=>S.qSet.src==="e"&&d.e?d.e:d.m;
 const duI=d=>d.o?"h"+HDUA.indexOf(d):"a"+DUA.indexOf(d);
-const duaHTML=(d,top,lab)=>`<div class="c" data-dui="${duI(d)}" style="margin-top:10px">${top?`<span class="badge">Günün duası${lab?" · "+lab:""}</span>`:""}<h3 style="font-size:18px;margin:4px 0 6px">${esc(d.n)}</h3><div class="ar">${esc(d.ar)}</div>${d.o?`<p class="m" style="font-style:italic">${esc(d.o)}</p>`:""}<p class="m">${esc(duaM(d))}</p><p class="r">${d.o?"Hadis · ":"Ayet · "}${esc(d.r)}</p></div>`;
+const duaHTML=(d,top,lab)=>`<div class="c" data-dui="${duI(d)}" style="margin-top:10px">${top?`<span class="badge">Günün duası${lab?" · "+lab:""}</span>`:""}<h3 style="font-size:18px;margin:4px 0 6px">${esc(d.n)}</h3><div class="ar">${esc(d.ar)}</div>${d.o?`<p class="m" style="font-style:italic">${esc(d.o)}</p>`:""}<p class="m">${esc(duaM(d))}</p><p class="r">${d.o?"Hadis · ":"Ayet · "}${esc(d.r)}</p><button class="pyK" data-py="d:${duI(d)}">Paylaş</button></div>`;
 const pick=L=>L&&L.length?L[dayNo()%L.length]:null;
 function bDuaBlock(d,lab){return d?`<div data-dui="${duI(d)}">${lab?`<span class="badge">${lab}</span>`:""}<p style="font-weight:600;margin:4px 0">${esc(d.n)}</p><div class="ar">${esc(d.ar)}</div>${d.o?`<p class="m" style="font-style:italic">${esc(d.o)}</p>`:""}<p class="m">${esc(duaM(d))}</p><p class="r">${esc(d.r)}</p></div>`:""}
 function renderDua(){
@@ -2236,8 +2245,8 @@ function renderBQ(){
     g=`<div class="gl"><div class="top"><b>Bugün ${n} / ${G.n} sayfa${n>=G.n?" ✓":""}</b><button class="lnk" id="gEd">Hedefi değiştir</button></div><div class="pb" style="margin:4px 0 8px"><i style="width:${Math.min(100,n/G.n*100)}%"></i></div><div class="g7">${days.join("")}</div>
     <p class="small" style="margin:8px 0 0">${G.pg>=604?"Bu hatmi bitirdin. Yeni hatme 1. sayfadan başlayabilirsin.":`Bu hızla hatim <b>${e.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}</b> günü biter (${G.pg}. sayfaya kadar okundu sayılıyor).`}</p>
     <div class="acts" style="margin-top:8px"><button class="ghost" id="gP">+1 sayfa (basılı mushaftan)</button>${rdDay().x?`<button class="ghost" id="gM">Geri al</button>`:""}</div></div>`}
-  $("bQ").innerHTML=`<h3>Kur'an-ı Kerim</h3><p class="small" style="margin:0 0 8px">${where?`Kaldığın yer: <b>${where}</b>`:"Okumaya başla; kaldığın yer burada görünecek."}</p>
-  <div class="acts" style="margin-top:0"><button class="p" id="bQgo">${where?"Kaldığım yerden devam et":"Okumaya başla"}</button>${G?"":`<button class="ghost" id="gNew">Günlük hedef koy</button>`}${H?`<button class="ghost" id="bHgo">${esc(H.name)}: ${H.juz.filter(Boolean).length}/30</button>`:""}</div>
+  $("bQ").innerHTML=`<div class="bqS"><div><b>Kur'an-ı Kerim</b><span>${where||"Okumaya başla"}</span></div><button class="p" id="bQgo">${where?"Devam et":"Aç"}</button></div>
+  <div class="bqA">${G?"":`<button class="lnk" id="gNew">Günlük hedef koy</button>`}${H?`<button class="lnk" id="bHgo">${esc(H.name)}: ${H.juz.filter(Boolean).length}/30</button>`:""}</div>
   <div id="gForm" class="gl" hidden><label>Günde kaç sayfa?<select id="gN">${[1,2,3,4,5,10,20].map(x=>`<option value="${x}">${x} sayfa · hatim ${x===20?"yaklaşık 1 ay":x>=10?"yaklaşık 2 ay":Math.round(604/x/30.4)+" ay"}</option>`).join("")}</select></label><label style="margin-top:8px">Hangi sayfadan başlıyorsun?<input type="number" id="gS" min="1" max="604" inputmode="numeric" value="${G?Math.min(604,G.pg+1):(S.qPage||1)}"></label><div class="acts"><button class="p" id="gOk">Kaydet</button>${G?`<button class="lnk" id="gDel">Hedefi kaldır</button>`:""}</div></div>${g}`;
   $("bQgo").onclick=qResume;if(H)$("bHgo").onclick=()=>{location.hash="kuran";qSeg("h")};
   const op=()=>{$("gForm").hidden=!$("gForm").hidden;if(G&&[1,2,3,4,5,10,20].includes(G.n))$("gN").value=String(G.n)};
@@ -2432,7 +2441,7 @@ $("fvAra").addEventListener("click",()=>{const s=$("fvS").value.trim();if(s.leng
 $("fvSor").addEventListener("click",async()=>{const s=$("fvS").value.trim();if(s)try{await navigator.clipboard.writeText(s);toast("Sorun kopyalandı. Açılan sayfada giriş yapınca yapıştır.")}catch(e){}open("https://diyk.diyanet.gov.tr/sign-in?loginType=Citizen","_blank","noopener")});
 /* ---- kardeşlik köşesi ---- */
 let KAR=null;const karH=(x,g)=>`<p style="font-size:18px;margin:4px 0 8px;line-height:1.5">${x[0]==="a"?"":"“"}${esc(x[1])}${x[0]==="a"?"":"”"}</p><p class="r" style="font-size:14px;color:var(--mut);margin:0">${x[0]==="a"?"Ayet":"Hadis"} · ${esc(x[2])}</p>`;
-async function loadKar(){try{KAR=await(await fetch("q/kardes.json")).json()}catch(e){return}const i=dayNo()%KAR.length;$("bKar").hidden=false;krKoy("bKar",`<h3>Müminler kardeştir</h3><div data-kri="${i}">${karH(KAR[i])}</div><p class="r" style="margin:10px 0 0"><a href="#kitap" data-kit="kr">Hepsini oku</a></p>`);krNok();$("krL").innerHTML=KAR.map((x,i)=>`<div class="c" style="margin-top:10px" data-kri="${i}">${karH(x)}</div>`).join("")}
+async function loadKar(){try{KAR=await(await fetch("q/kardes.json")).json()}catch(e){return}const i=dayNo()%KAR.length;$("bKar").hidden=false;krKoy("bKar",`<h3>Müminler kardeştir</h3><div data-kri="${i}">${karH(KAR[i])}</div><p class="r" style="margin:10px 0 0"><a href="#kitap" data-kit="kr">Hepsini oku</a></p>`);krNok();$("krL").innerHTML=KAR.map((x,i)=>`<div class="c" style="margin-top:10px" data-kri="${i}">${karH(x)}<br><button class="pyK" data-py="k:${i}">Paylaş</button></div>`).join("")}
 loadKar();
 /* ---- merak kutusu: küçük sorular ---- */
 let SOR=null,srAc=false;const SRK={S:["Siyer","si"],T:["İslam tarihi",""],N:["Namaz","n"],K:["Kur'an","q"],P:["Peygamberler",""],G:["Genel bilgi",""]};
@@ -2501,8 +2510,58 @@ function sKart(){if(!NI)return;
     for(const c of q.querySelectorAll(".ldr:not([data-sb])")){c.dataset.sb=1;const hd=c.querySelector("h3"),p=c.querySelector("p");if(hd&&p&&nVar(sOku(p)))hd.after(sBtn("🔊 Dinle",()=>[{u:nU(sBas(hd))},{u:nU(sOku(p)),el:p}]))}}}
 (async()=>{try{const r=await fetch("n/index.json");if(!r.ok)return;NI=new Set(await r.json())}catch(e){return}for(const r of SKOK())sKoy(r);sKart();let t=0;const g=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(sKart,60)});for(const i of["qCont","eList","duaList","bDua","bDua2","bHadis","bKar","krL","nzB"]){const x=$(i);if(x)g.observe(x,{childList:true})}})();
 
+/* ---- paylaş: ayet, hadis, dua, esma ve sözler; kart, videolu kart, ses ya da yazı ---- */
+const PYU="https://usamekoc.github.io/zikir-duragi/",PYT={deniz:["#0b3a4a","#15807a","#fff","#bfe6df"],gece:["#070d26","#2a4272","#fff","#c3d2f2"],gul:["#4e1a30","#ab5840","#fff","#f6d5c6"],krem:["#fdf9ee","#efe3c6","#1d2b2a","#8a6a2b"]};
+let PYD=null,pyTm="deniz";try{pyTm=localStorage.getItem("zd-pyt")||"deniz"}catch(e){}if(!PYT[pyTm])pyTm="deniz";
+/* düğmeden paylaşılacak içeriği bul: {ar, tr, src, ses} */
+async function pyVeri(k,b){const[t,x,y]=k.split(":"),ned=/Elmal/;
+  if(t==="a"){const s=+x,a=+y;await qSure(s);const E=S.qSet.src==="e",tr=QC[s][a-1][1];let ses=null;if(tr){await mIdx();if(mHas(s)&&!mDup(s,a))ses=mK()+"/"+String(s).padStart(3,"0")+String(a).padStart(3,"0")+".mp3"}
+    let m=tr,a2=a;while(mDup(s,a2)&&a2>1)m=QC[s][--a2-1][1];return{ar:QC[s][a-1][0],tr:m,src:qName(s)+" suresi, "+(a2<a?a2+"-"+a:a)+". ayet",alt:"Meal: "+(E?"Elmalılı Hamdi Yazır":"Dr. Ali Özek ve diğerleri · QuranEnc.com"),ses}}
+  if(t==="d"||t==="c"&&/^bDua/.test(x)){const d=t==="d"?(x[0]==="h"?HDUA:DUA)[+x.slice(1)]:pick(x==="bDua2"?HDUA:DUA),h=!!d.o;return{ar:d.ar,tr:duaM(d),src:h?d.r:d.r.replace(/,\s*/," suresi, ")+". ayet",alt:h?d.n:"Meal: "+(S.qSet.src==="e"&&d.e?"Elmalılı Hamdi Yazır":"Dr. Ali Özek ve diğerleri · QuranEnc.com"),ses:(h||S.qSet.src!=="e")&&nVar(tDua(d))?nU(tDua(d)):null}}
+  if(t==="k"||x==="bKar"){const v=KAR[t==="k"?+x:dayNo()%KAR.length],q=sTmz(v[1]);return{tr:v[1],src:v[2],alt:v[0]==="a"?"":"Hadis-i şerif",ses:nVar(q)?nU(q):null}}
+  if(x==="bHadis"){const v=GH[dayNo()%GH.length];return{tr:v[0],src:v[1],alt:"Hadis-i şerif",ses:nVar(tHad(v))?nU(tHad(v)):null}}
+  if(t==="e"||x==="bEsma"){const i=t==="e"?+x:dayNo()%99,v=ESMA[i];return{ar:v[0],bas:v[1],tr:v[2],src:"Esmâ-ül Hüsnâ",buyuk:1,ses:nVar(tEsma(v))?nU(tEsma(v)):null}}
+  if(t==="q"){const e=b.previousElementSibling,c=e.cloneNode(true),m=c.querySelector("small");if(m)m.remove();const tx=c.textContent.trim().replace(/^["“]|["”]$/g,""),o=sOku(e),h=e.classList.contains("hd");return{tr:tx,src:m?m.textContent.trim().replace(/\s*\(meal:.*\)$/,""):"",alt:h?"Hadis-i şerif":"Meal: Dr. Ali Özek ve diğerleri · QuranEnc.com",ses:nVar(o)?nU(o):null}}
+  throw 0}
+function pySar(c,t,w){const L=[];let s="";for(const k of t.split(/\s+/)){const y=s?s+" "+k:k;if(c.measureText(y).width>w&&s){L.push(s);s=k}else s=y}if(s)L.push(s);return L}
+async function pyCiz(D,tm){const[r1,r2,yz,vu]=PYT[tm],W=1080,cv=document.createElement("canvas"),c=cv.getContext("2d");try{await Promise.all([document.fonts.load("60px Hafs","بسم"),document.fonts.load("italic 500 40px Zarif")])}catch(e){}
+  const ic=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="icon-192.png"});
+  let H=1350,B,k=1,top;const kur=()=>{B=[];const ek=(f,t,lh,renk,bos,rtl)=>{c.font=f;for(const x of pySar(c,t,W-200))B.push([f,x,lh,renk,rtl]);B.push([null,null,bos])};
+    if(D.ar)ek(`${Math.round((D.buyuk?150:66)*k)}px Hafs,"Amiri Quran",serif`,D.ar,Math.round((D.buyuk?230:128)*k),yz,Math.round(26*k),true);
+    if(D.bas)ek(`700 ${Math.round(62*k)}px Inter,system-ui,sans-serif`,D.bas,Math.round(80*k),yz,20);
+    ek(`500 ${Math.round(46*k)}px Georgia,"Noto Serif",serif`,D.buyuk?D.tr:"“"+D.tr.replace(/^["“]|["”]$/g,"")+"”",Math.round(66*k),yz,Math.round(30*k));
+    if(D.src)ek(`700 32px Inter,system-ui,sans-serif`,D.src,44,vu,4);if(D.alt)ek(`400 25px Inter,system-ui,sans-serif`,D.alt,36,vu,0);top=B.reduce((a,x)=>a+x[2],0)};
+  for(k of[...(D.buyuk?[1.2]:[1.5,1.35,1.2,1.1]),1,.9,.8,.72,.64,.57,.5]){kur();if(top<=H-400)break}if(top>H-400)H=Math.ceil((top+400)/2)*2;
+  cv.width=W;cv.height=H;const g=c.createLinearGradient(0,0,W*.5,H);g.addColorStop(0,r1);g.addColorStop(1,r2);c.fillStyle=g;c.fillRect(0,0,W,H);
+  /* köşelerde sekiz kollu yıldız süsü */
+  c.strokeStyle=vu;c.globalAlpha=.16;c.lineWidth=2;for(const[x,y,q]of[[W-90,110,150],[90,H-330,120]])for(let n=1;n<=3;n++){const z=q*n/2;for(const u of[0,Math.PI/4]){c.save();c.translate(x,y);c.rotate(u);c.strokeRect(-z/2,-z/2,z,z);c.restore()}}c.globalAlpha=1;
+  let y=Math.max(90,(H-210-top)/2);c.textAlign="center";c.textBaseline="middle";for(const[f,t,lh,rk,rtl]of B){if(f){c.font=f;c.fillStyle=rk;c.direction=rtl?"rtl":"ltr";c.fillText(t,W/2,y+lh/2)}y+=lh}
+  c.direction="ltr";const fy=H-150;c.globalAlpha=.35;c.fillStyle=vu;c.fillRect(100,fy-30,W-200,2);c.globalAlpha=1;
+  c.textAlign="left";const ix=100;if(ic){c.save();c.beginPath();if(c.roundRect)c.roundRect(ix,fy,92,92,22);else c.rect(ix,fy,92,92);c.clip();c.drawImage(ic,ix,fy,92,92);c.restore()}c.fillStyle=yz;c.font="700 38px Georgia,serif";c.fillText("Zikir Durağı",ix+114,fy+28);c.fillStyle=vu;c.font="400 26px Inter,system-ui,sans-serif";c.fillText(PYU.replace("https://","").replace(/\/$/,""),ix+114,fy+70);
+  return cv}
+const pyAd=u=>"Zikir-Duragi."+u,pyYz=D=>[D.ar,D.bas,D.buyuk?D.tr:"“"+D.tr.replace(/^["“]|["”]$/g,"")+"”",[D.src,D.alt].filter(Boolean).join(" · ")].filter(Boolean).join("\n\n")+"\n\nZikir Durağı\n"+PYU;
+async function pyGon(o){try{if(o.files){const ok=navigator.canShare&&navigator.canShare({files:o.files});if(ok){await navigator.share({files:o.files});return}const a=document.createElement("a");a.href=URL.createObjectURL(o.files[0]);a.download=o.files[0].name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);toast("Dosya indirildi.");return}
+    if(navigator.share)await navigator.share(o);else{await navigator.clipboard.writeText(o.text);toast("Yazı kopyalandı.")}}catch(e){if(e&&e.name==="AbortError")return;toast("Paylaşma açılamadı. Bir daha bas.")}}
+const pyTur=()=>{if(!self.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return"";return["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(x=>{try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}})||""};
+/* kart + ses = video; telefonda, sesin süresi kadar sürede hazırlanır */
+async function pyVid(D,cv,il){const A=new(self.AudioContext||self.webkitAudioContext)();try{await A.resume();const r=await fetch(D.ses);if(!r.ok)throw 0;const ab=await r.arrayBuffer(),bf=await new Promise((y,n)=>{const q=A.decodeAudioData(ab,y,n);if(q&&q.catch)q.catch(n)}),W=720,H=Math.round(cv.height*W/cv.width/2)*2,v=document.createElement("canvas");v.width=W;v.height=H;const c=v.getContext("2d"),t=PYT[pyTm];c.drawImage(cv,0,0,W,H);
+    const ds_=A.createMediaStreamDestination(),s=A.createBufferSource();s.buffer=bf;s.connect(ds_);const st=v.captureStream(15);for(const x of ds_.stream.getAudioTracks())st.addTrack(x);const mt=pyTur(),R=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:1.6e6,audioBitsPerSecond:128e3}),P=[];R.ondataavailable=e=>{if(e.data&&e.data.size)P.push(e.data)};const bit=new Promise((y,n)=>{R.onstop=y;R.onerror=n});
+    R.start(500);const t0=A.currentTime+.25,top=bf.duration+.7;s.start(t0);await new Promise((y,n)=>{const i=setInterval(()=>{const g=A.currentTime-t0;if(PYD!==D){clearInterval(i);try{s.stop()}catch(e){}n(new Error("iptal"));return}const o=Math.max(0,Math.min(1,g/bf.duration));c.drawImage(cv,0,0,W,H);c.fillStyle=t[3];c.globalAlpha=.3;c.fillRect(0,H-8,W,8);c.globalAlpha=1;c.fillRect(0,H-8,W*o,8);il(Math.round(o*100));if(g>=top){clearInterval(i);y()}},66)});R.stop();await bit;const tip=mt.split(";")[0];return new File(P,pyAd(tip==="video/mp4"?"mp4":"webm"),{type:tip})}finally{A.close().catch(()=>{})}}
+async function pyAc(k,b){let D;try{D=await pyVeri(k,b)}catch(e){toast("Bu içerik şu an hazır değil. İnternete bağlanıp tekrar dene.");return}PYD=D;const vd=D.ses&&pyTur(),P=$("pop"),kap=()=>{PYD=null;P.classList.remove("on")};let cv=null,dos=null,vdo=null;
+  $("popB").innerHTML=`<h3 style="margin:0 0 10px">Nasıl paylaşmak istersin?</h3><img class="pyO" id="pyO" alt="Paylaşılacak kart"><div class="pyT" role="group" aria-label="Kart rengi">${Object.entries(PYT).map(([n,x])=>`<button data-pyt="${n}" aria-label="${n}" style="background:linear-gradient(135deg,${x[0]},${x[1]})"></button>`).join("")}</div><div class="pyG"><button class="p" id="pyR">Kart</button>${vd?`<button id="pyV">Sesli video</button>`:""}${D.ses?`<button id="pyS">Ses</button>`:""}<button id="pyY">Yazı</button></div><p class="small" id="pyM" role="status" style="margin:8px 0 0;text-align:center">${D.ses&&k[0]==="a"?"Seste meal okunur.":""}</p><button class="ghost pyC" id="pyX">Kapat</button>`;P.classList.add("on");
+  const M=t=>{if($("pyM"))$("pyM").textContent=t};const ciz=async()=>{for(const x of document.querySelectorAll("[data-pyt]"))x.classList.toggle("on",x.dataset.pyt===pyTm);vdo=null;if($("pyV"))$("pyV").textContent="Sesli video";const q=await pyCiz(D,pyTm);if(PYD!==D)return;cv=q;const bl=await new Promise(r=>q.toBlob(r,"image/jpeg",.92));dos=new File([bl],pyAd("jpg"),{type:"image/jpeg"});if($("pyO")){if($("pyO").src)URL.revokeObjectURL($("pyO").src);$("pyO").src=URL.createObjectURL(bl)}};
+  let sesD=null;if(D.ses)fetch(D.ses).then(r=>r.ok?r.blob():null).then(x=>{if(x)sesD=new File([x],pyAd("mp3"),{type:"audio/mpeg"})}).catch(()=>{});
+  $("popB").querySelector(".pyT").onclick=e=>{const x=e.target.closest("[data-pyt]");if(!x||$("pyV")&&$("pyV").disabled)return;pyTm=x.dataset.pyt;try{localStorage.setItem("zd-pyt",pyTm)}catch(y){}ciz()};
+  $("pyX").onclick=kap;$("pyR").onclick=()=>{if(dos)pyGon({files:[dos]});else M("Kart hazırlanıyor…")};$("pyY").onclick=()=>pyGon({text:pyYz(D)});
+  if($("pyS"))$("pyS").onclick=()=>{if(sesD)pyGon({files:[sesD]});else M("Ses iniyor, birazdan tekrar bas.")};
+  if($("pyV"))$("pyV").onclick=async()=>{const u=$("pyV");if(vdo){pyGon({files:[vdo]});return}if(!cv)return;u.disabled=true;try{const f=await pyVid(D,cv,n=>{u.textContent=`Hazırlanıyor %${n}`});if(PYD!==D)return;vdo=f;u.textContent="Videoyu gönder";u.classList.add("p");M("Video hazır. “Videoyu gönder”e bas.")}catch(e){if(PYD===D){u.textContent="Sesli video";M("Video hazırlanamadı. Kartı ya da sesi paylaşabilirsin.")}}finally{u.disabled=false}};
+  ciz()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-py]");if(b){e.preventDefault();pyAc(b.dataset.py,b)}});
+for(const e of document.querySelectorAll(".ay2,.hd:not(.ay2),.ayet")){if(e.closest("#popB")||!e.textContent.trim())continue;const b=document.createElement("button");b.className="pyK";b.dataset.py="q";b.textContent="Paylaş";e.after(b)}
+$("pyUy").onclick=()=>pyGon({text:"Zikir Durağı: namaz vakitleri, Kur'an, dua ve zikir. Ücretsiz, reklamsız.\n"+PYU});
+
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=79,acGun=today();let ynAt=0;
+const ZDV=80,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}
