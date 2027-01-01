@@ -215,11 +215,14 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .gok .kl{text-align:center;margin:16px 0 0;font-size:16px}.gok .say{text-align:center;font:700 clamp(50px,16vw,76px)/1.05 ui-rounded,"SF Pro Rounded",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.gok .say i{font-style:normal;opacity:.55;margin:0 .03em;position:relative;top:-.06em}
 .gok .cb{height:6px;border-radius:9px;background:rgba(255,255,255,.22);margin:12px 4px 16px;overflow:hidden}.gok .cb b{display:block;height:100%;border-radius:9px;background:#fff}
 .gok .vs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:rgba(0,0,0,.2);border-radius:18px;padding:5px}.gok .vs div{text-align:center;border-radius:14px;padding:8px 0}.gok .vs span{display:block;font-size:13px}.gok .vs b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.gok .vs em{display:block;font-style:normal;font-size:12px;white-space:nowrap}.gok .vs .now{background:#fff;color:#0b2f3d}
+.vkDy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;overflow:visible}.vkDy button{min-width:0;padding:7px 0;text-align:center;font-size:13px}.vkDy button small{font-size:12px}
+.vkCt{flex-wrap:wrap;overflow:visible}
+.gok{touch-action:pan-y}.gok .nk{display:flex;justify-content:center;gap:7px;margin-top:10px}.gok .nk i{width:7px;height:7px;border-radius:9px;background:#fff;opacity:.4}.gok .nk i.on{width:20px;opacity:1}
 .hiz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.hiz button{display:grid;justify-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 2px 10px;font-size:14px;color:var(--ink)}.hiz svg{width:28px;height:28px;fill:none;stroke:var(--pri);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hiz button.on{background:var(--pri);color:var(--priInk)}.hiz button.on svg{stroke:var(--priInk)}
 .vk .c{border-radius:20px}
 .krB{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 10px}.krB h2{font-size:24px}.krN{display:flex}.krN button{min-height:44px;min-width:24px;padding:0;background:none;display:grid;place-items:center}.krN button::before{content:"";width:8px;height:8px;border-radius:9px;background:var(--mut);opacity:.4;transition:.2s}.krN button.on::before{width:22px;opacity:1;background:var(--pri)}
-.krs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 14px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.krs::-webkit-scrollbar{display:none}
-.kr{flex:0 0 88%;max-width:420px;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:16px 16px 18px;background:linear-gradient(180deg,color-mix(in oklab,var(--k) 20%,var(--card)),var(--card) 62%);border-color:color-mix(in oklab,var(--k) 32%,var(--line))}
+.krs{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 14px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.krs::-webkit-scrollbar{display:none}
+.kr{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:16px 16px 18px;background:linear-gradient(180deg,color-mix(in oklab,var(--k) 20%,var(--card)),var(--card) 62%);border-color:color-mix(in oklab,var(--k) 32%,var(--line))}
 .kr h3{font-size:20px;margin:0 0 8px}.krI{max-height:372px;overflow:hidden;position:relative}.krI.uz::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--card));pointer-events:none}.kr.acik .krI{max-height:none}.kr.acik .krI.uz::after{display:none}.krD{width:100%;margin-top:8px;background:var(--track);color:var(--ink)}
 .kr .r a,.kr a{color:var(--pri)}
 </style>
@@ -288,7 +291,6 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
     <section class="c kr" id="bHadis" data-ad="Günün hadisi" style="--k:#7a57b8"></section>
     <section class="c kr" id="bKar" data-ad="Müminler kardeştir" style="--k:#c8553d" hidden></section>
   </div>
-  <section class="c bk" id="bBk" hidden></section>
   <p class="small">Vakitler Diyanet İşleri Başkanlığı'nın aylık vakit tablosundan alınır (ezanvakti.emushaf.net üzerinden). İnternet varken bir ay ilerisi kaydedilir; sonra internetsiz de görünür. Hava durumu: <a href="https://open-meteo.com/">Open-Meteo.com</a> tahminidir (CC BY 4.0).</p>
 
 </main>
@@ -1149,7 +1151,7 @@ function renderT(){
   const hd=new Date(now);hd.setHours(0,toMin(nextRow[NAMES[ni][0]]),0,0);if(hd<=now)hd.setDate(hd.getDate()+1);vkHedef=+hd;const bas=mins[cur<0?5:cur]-(cur<0?1440:0),top=Math.max(1,nm+left-bas),yz=Math.max(0,Math.min(100,(nm-bas)/top*100)),gc=cur<0?5:cur;
   $("vkBody").innerHTML=`<div class="gok g${gc}"><div class="ust"><span>${now.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}${row.Hicri?`<br>${esc(row.Hicri)}`:""}</span>${hn?`<span>${hn.e} ${hn.d}°<br>${hn.ad}</span>`:""}</div>
   <p class="kl"><b>${NAMES[ni][1]}</b> vaktine kalan</p><div class="say" id="vkSay" role="timer" aria-live="off">${sayH(vkHedef-Date.now())}</div><div class="cb"><b style="width:${yz.toFixed(1)}%"></b></div>
-  <div class="vs">${NAMES.map(([k,n],i)=>{const w=hvAt(iso,sr[k]);return`<div class="${vkDay===0&&i===cur?"now":""}"><span>${n}</span><b>${esc(sr[k])}</b>${w?`<em title="${w.ad}">${w.e} ${w.d}°</em>`:""}</div>`}).join("")}</div></div>
+  <div class="vs">${NAMES.map(([k,n],i)=>{const w=hvAt(iso,sr[k]);return`<div class="${vkDay===0&&i===cur?"now":""}"><span>${n}</span><b>${esc(sr[k])}</b>${w?`<em title="${w.ad}">${w.e} ${w.d}°</em>`:""}</div>`}).join("")}</div>${(K=>K.length>1?`<div class="nk" aria-hidden="true">${K.map((x,i)=>`<i class="${i===sehI(K)?"on":""}"></i>`).join("")}</div>`:"")(sehL())}</div>
   <div class="vkDy" role="group" aria-label="Günler">${D.map(n=>{const g=hvGun(isoG(n));return`<button data-vd="${n}" class="${n===vkDay?"on":""}">${gAd(n)}${g?`<small>${g.e} ${g.x}°</small>`:""}</button>`}).join("")}</div>
   ${vkDay||hg?`<p class="small" style="margin:10px 0 0">${vkDay?`<b>${sel.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</b>${sr.Hicri?" · "+esc(sr.Hicri):""}${hg?"<br>":""}`:""}${hg?`${hg.e} ${hg.ad}, en yüksek ${hg.x}°, en düşük ${hg.n}°${hg.y>=20?`, yağış ihtimali %${hg.y}`:""}`:""}</p>`:""}
   ${VD.src==="hesap"?`<p class="small">Diyanet tablosuna ulaşılamadı; vakitler Diyanet yöntemiyle hesaplandı, birkaç dakika farklı olabilir.</p>`:""}`;
@@ -2179,6 +2181,13 @@ function renderAcc(){const el=$("accB");if(!el)return;
     try{const j=await aReq(m,{email,password,returnSecureToken:true});await aEnter(j,j.email||email,password)}catch(e){if($("acM"))M(/^db|giris|sunucu/.test(e.message)?"Şu an bağlanılamadı. Biraz sonra Giriş yap ile tekrar dene.":e.message)}};
   $("acN").onclick=()=>run("signUp");$("acL").onclick=()=>run("signInWithPassword");
   $("acF").onclick=async()=>{const email=$("acE").value.trim();if(!email){M("Önce e-postanı yaz.");return}try{await aReq("sendOobCode",{requestType:"PASSWORD_RESET",email})}catch(e){if(e.code!=="EMAIL_NOT_FOUND"){M(e.message);return}}M("Bu e-postayla hesap varsa şifre yenileme bağlantısı gönderildi. Gereksiz posta klasörüne de bak. Yeni şifreyle girince kurtarma kodun istenebilir.")}}
+/* vakit kartını yana kaydırınca sıradaki şehir gelir */
+const sehL=()=>[...(S.locL||S.locAuto&&S.loc?[[S.locAuto?S.loc:S.locL,true]]:[]),...(S.locs||[]).map(x=>[x,false])];
+const sehI=K=>K.findIndex(([x,o])=>S.loc&&x.ilce===S.loc.ilce&&o===!!S.locAuto);
+function sehGec(y){const K=sehL(),n=K.length;if(n<2)return false;const i=((Math.max(0,sehI(K))+y)%n+n)%n;vkSec(K[i][0],K[i][1]);const g=$("vkBody").querySelector(".gok");if(g&&g.animate)g.animate([{transform:`translateX(${y*60}%)`,opacity:.2},{transform:"none",opacity:1}],{duration:260,easing:"ease-out"});return true}
+{let x0=null,y0=0,yon=0,g=null;const B=$("vkBody");B.addEventListener("touchstart",e=>{g=e.target.closest(".gok");x0=g&&e.touches.length===1&&sehL().length>1?e.touches[0].clientX:null;y0=e.touches[0].clientY;yon=0},{passive:true});
+B.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!yon&&Math.hypot(dx,dy)>10)yon=Math.abs(dx)>Math.abs(dy)?1:2;if(yon===1)g.style.transform=`translateX(${dx}px)`},{passive:true});
+const bit=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(yon===1&&e.type==="touchend"&&Math.abs(dx)>55)sehGec(dx<0?1:-1);else{g.style.transition="transform .2s";g.style.transform=""}};B.addEventListener("touchend",bit);B.addEventListener("touchcancel",bit)}
 /* ---- ana ekran: kaydırmalı kartlar ve hızlı düğmeler ---- */
 function krKoy(id,h){const e=$(id);e.classList.remove("acik");e.innerHTML=`<div class="krI">${h}</div>`;krOlc()}
 function krOlc(){clearTimeout(krOlc.t);krOlc.t=setTimeout(()=>{if($("pT").hidden)return;for(const c of $("krs").children){const i=c.querySelector(".krI");if(!i||c.hidden||c.classList.contains("acik"))continue;const u=i.scrollHeight>i.clientHeight+6;i.classList.toggle("uz",u);let b=c.querySelector(".krD");if(u&&!b){b=document.createElement("button");b.className="krD";b.textContent="Devamını oku";c.append(b)}else if(!u&&b)b.remove()}},120)}
@@ -2493,7 +2502,7 @@ function sKart(){if(!NI)return;
 (async()=>{try{const r=await fetch("n/index.json");if(!r.ok)return;NI=new Set(await r.json())}catch(e){return}for(const r of SKOK())sKoy(r);sKart();let t=0;const g=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(sKart,60)});for(const i of["qCont","eList","duaList","bDua","bDua2","bHadis","bKar","krL","nzB"]){const x=$(i);if(x)g.observe(x,{childList:true})}})();
 
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=78,acGun=today();let ynAt=0;
+const ZDV=79,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}
