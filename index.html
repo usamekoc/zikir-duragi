@@ -584,7 +584,7 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
 <style>
 #sd{position:fixed;inset:0;z-index:38;background:#fbf7ec;color:#1b1b1b;overflow:hidden;user-select:none;-webkit-user-select:none}#sd[hidden]{display:none}
 #sdT{display:flex;width:300%;height:100%;will-change:transform;touch-action:none}.sdP{width:33.3333%;height:100%;padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
-.sdP .mp{width:100%;max-width:640px;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding:4px 10px;display:flex;flex-direction:column;justify-content:space-between;touch-action:none;background:none}.sdP .mp.az{justify-content:center}.sdP .mpl{line-height:var(--sh)}.sdP .olc .mpl,.sdP .mpl.orta{text-align:center;text-align-last:center}.sdP .mph{margin:2px 0;padding:0;line-height:1.5}.sdP .mk,.sdP .mp .w{cursor:default}.sdP .mp.az .mpTop{position:absolute;top:calc(10px + env(safe-area-inset-top));width:calc(33.3333% - 32px);max-width:620px}.sdB{text-align:center;color:#7a6a45}
+.sdP .mp{width:100%;max-width:640px;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding:4px 10px;display:flex;flex-direction:column;justify-content:space-between;touch-action:none;background:none}.sdP .mp.az{justify-content:center}.sdP .mpl{line-height:var(--sh)}.sdP .olc .mpl,.sdP .mpl.orta{text-align:center;text-align-last:center}.sdP .mph{margin:2px 0;padding:0;line-height:1.5}.wp.sdp{z-index:39;max-height:52vh;overflow:auto}.wp.yuk{top:0;bottom:auto;border-radius:0 0 18px 18px;padding-top:calc(16px + env(safe-area-inset-top));box-shadow:0 6px 24px rgba(0,0,0,.18)}.sdP .mp.az .mpTop{position:absolute;top:calc(10px + env(safe-area-inset-top));width:calc(33.3333% - 32px);max-width:620px}.sdB{text-align:center;color:#7a6a45}
 .sdU{position:absolute;left:0;right:0;z-index:2;display:flex;gap:8px;align-items:center;justify-content:space-between;background:rgba(15,76,92,.96);color:#fff;transition:transform .2s;padding:10px 12px}.sdU button,.sdU input{min-height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;border:0;font-weight:600;padding:0 14px;font-size:16px}.sdU button:disabled{opacity:.7}.sdU input{width:110px;text-align:center}.sdU [hidden]{display:none}
 #sdA{top:0;padding-top:calc(10px + env(safe-area-inset-top));transform:translateY(-101%)}#sdZ{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom));transform:translateY(101%)}#sd.ust .sdU{transform:none}
 </style>
@@ -1347,7 +1347,7 @@ async function wordPop(s,a,i,el){
     p.innerHTML=`<div class="ar">${esc(el.textContent)}</div>${x.translation&&x.translation.language_name&&x.translation.language_name!=="turkish"?`<div class="tl" style="margin:6px 0">Bu kelimenin Türkçe karşılığı kaynakta yok. Ayetin meali:</div><p class="m" style="text-align:center">${esc(QC[s]?QC[s][a-1][1]:"")}</p>`:`<div class="tr">${esc(x.translation&&x.translation.text||"")}</div>`}<div class="tl">${esc(x.transliteration&&x.transliteration.text||"")}</div>${tH}
     <div class="acts" style="justify-content:center">${x.audio_url?`<button class="ghost" id="wPlay">▶ Kelimeyi dinle</button>`:""}<button class="p" id="wFrom">▶ Bu ayetten dinle</button><button class="ghost" id="wClose">Kapat</button></div>
     <p class="small" style="text-align:center">${esc(qName(s))} ${a}. ayet, ${i+1}. kelime · Kelime meali: Quran.com</p>`;
-    $("wFrom").onclick=()=>{p.hidden=true;el.classList.remove("sel");qPlayFrom(s,a)};if(x.audio_url)$("wPlay").onclick=()=>{const u=new Audio("https://audio.qurancdn.com/"+x.audio_url);u.play().catch(()=>{})};
+    $("wFrom").onclick=async()=>{p.hidden=true;el.classList.remove("sel");await sdCik();qPlayFrom(s,a)};if(x.audio_url)$("wPlay").onclick=()=>{const u=new Audio("https://audio.qurancdn.com/"+x.audio_url);u.play().catch(()=>{})};
   }catch(err){p.innerHTML=`<div class="ar">${esc(el.textContent)}</div>${tH}<p class="tl">Kelime anlamı için bir kere internet gerekiyor.</p><div class="acts" style="justify-content:center"><button class="ghost" id="wClose">Kapat</button></div>`}
   $("wClose").onclick=()=>{p.hidden=true;el.classList.remove("sel")};
 }
@@ -1540,15 +1540,18 @@ addEventListener("resize",()=>{if(!$("qPage").hidden)fitPage()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!$("qPage").hidden)fitPage()});
 let tx=null;$("qPage").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 $("qPage").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)openPage(curPage+(dx>0?1:-1))});
-$("qPage").addEventListener("click",async e=>{
+/* sade sayfadan dinlemeye geçerken normal sayfayı aç */
+async function sdCik(){if(!SD)return;const n=SD.n;sdKap();await openPage(n,true)}
+$("qPage").addEventListener("click",mpTik);
+async function mpTik(e){
   const pp=e.target.closest("[data-pp]");if(pp){const[s,a]=pp.dataset.pp.split(":").map(Number);qPlayFrom(s,a);return}
   const w=e.target.closest(".mp .w");if(w){const[s,a,i]=w.dataset.k.split(":").map(Number);wordPop(s,a,i,w);return}
   const b=e.target.closest(".mk");if(!b)return;const[s,a]=b.dataset.k.split(":").map(Number);const p=$("wPop");p.hidden=false;p.innerHTML=`<p class="tl">Yükleniyor…</p>`;
   try{const d=await qSure(s);p.innerHTML=`<p style="font-weight:700;text-align:center;margin:0 0 6px">${esc(qName(s))}, ${a}. ayet</p><p class="m" style="font-size:17px">${esc(d[a-1][1])}</p>
   <div class="acts" style="justify-content:center"><button class="p" id="mkPlay">▶ Buradan itibaren dinle</button><a class="ghost" style="padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)" href="https://kuran.diyanet.gov.tr/tefsir/sure/${s}/ayet/${a}?kaynak=1" target="_blank" rel="noopener">Tefsire git ›</a><button class="ghost" id="mkOpen">Ayet görünümünde aç</button><button class="ghost" id="wClose">Kapat</button></div><p class="small" style="text-align:center">Meal: ${S.qSet.src==="e"?"Elmalılı Hamdi Yazır (özgün)":"Dr. Ali Özek ve diğerleri · QuranEnc.com 1.0.1"}</p>`;
-  $("wClose").onclick=()=>{p.hidden=true};$("mkOpen").onclick=()=>{p.hidden=true;pageMode(false);qCtx=null;openSure(s,a)};
-  $("mkPlay").onclick=()=>{p.hidden=true;qPlayFrom(s,a)};
-  }catch(err){p.innerHTML=`<p class="tl">Meal yüklenemedi.</p><div class="acts" style="justify-content:center"><button class="ghost" id="wClose">Kapat</button></div>`;$("wClose").onclick=()=>{p.hidden=true}}});
+  $("wClose").onclick=()=>{p.hidden=true};$("mkOpen").onclick=()=>{p.hidden=true;sdKap();pageMode(false);qCtx=null;openSure(s,a)};
+  $("mkPlay").onclick=async()=>{p.hidden=true;await sdCik();qPlayFrom(s,a)};
+  }catch(err){p.innerHTML=`<p class="tl">Meal yüklenemedi.</p><div class="acts" style="justify-content:center"><button class="ghost" id="wClose">Kapat</button></div>`;$("wClose").onclick=()=>{p.hidden=true}}}
 
 /* ---- sade sayfa: ekranda yalnız mushaf sayfası, parmakla kaydırınca sıradaki sayfa gelir ---- */
 let SD=null;const sdEl=$("sd"),sdT=$("sdT");
@@ -1561,11 +1564,11 @@ const sdX=(x,t)=>{sdT.style.transition=t?"transform .24s ease-out":"none";sdT.st
 function sdYaz(){const n=SD.n;S.qPage=curPage=n;S.qV="p";save();$("sdN").textContent=n+" / 604";$("sdOk").textContent=rdDay().p.includes(n)?"✓ Okundu":"✓ Okudum";$("sdOk").disabled=rdDay().p.includes(n)}
 async function sdAc(n){await qIndex();await pIndex();okKapat();qStop();$("wPop").hidden=true;n=Math.max(1,Math.min(604,n|0||1));
   if(!SD){SD={n};try{history.pushState({sd:1},"",location.href)}catch(e){}document.documentElement.style.overflow="hidden";if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>{if(SD)SD.w=w;else w.release()}).catch(()=>{})}
-  SD.n=n;sdEl.hidden=false;sdX(0);sdYaz();sdBar(true);const K=sdT.children;await sdDol(K[1],n);if(!SD||SD.n!==n)return;sdDol(K[0],n+1);sdDol(K[2],n-1)}
+  SD.n=n;$("wPop").classList.add("sdp");sdEl.classList.toggle("notec",!S.qSet.tec);sdEl.hidden=false;sdX(0);sdYaz();sdBar(true);const K=sdT.children;await sdDol(K[1],n);if(!SD||SD.n!==n)return;sdDol(K[0],n+1);sdDol(K[2],n-1)}
 function sdBar(v){sdEl.classList.toggle("ust",v);clearTimeout(sdBar.t);if(v)sdBar.t=setTimeout(()=>{if(document.activeElement!==$("sdGit"))sdEl.classList.remove("ust")},4000)}
-function sdGec(y){if(!SD||SD.g)return;const n=SD.n+y;if(n<1||n>604){sdX(0,1);return}SD.g=1;const w=sdEl.clientWidth;sdX(y>0?w:-w,1);
+function sdGec(y){if(!SD||SD.g)return;sdPk();const n=SD.n+y;if(n<1||n>604){sdX(0,1);return}SD.g=1;const w=sdEl.clientWidth;sdX(y>0?w:-w,1);
   setTimeout(()=>{if(!SD)return;SD.g=0;SD.n=n;const K=sdT.children;if(y>0){sdT.prepend(K[2]);sdX(0);sdDol(sdT.children[0],n+1)}else{sdT.append(K[0]);sdX(0);sdDol(sdT.children[2],n-1)}sdYaz();sdT.offsetWidth},250)}
-function sdKap(geri){if(!SD)return;const w=SD.w;SD=null;sdEl.hidden=true;document.documentElement.style.overflow="";if(w)w.release().catch(()=>{});for(const x of sdT.children){x.innerHTML="";x.dataset.n=""}if(!geri&&history.state&&history.state.sd)history.back()}
+function sdKap(geri){if(!SD)return;sdPk();$("wPop").classList.remove("sdp","yuk");const w=SD.w;SD=null;sdEl.hidden=true;document.documentElement.style.overflow="";if(w)w.release().catch(()=>{});for(const x of sdT.children){x.innerHTML="";x.dataset.n=""}if(!geri&&history.state&&history.state.sd)history.back()}
 addEventListener("popstate",()=>{if(SD){sdKap(true);if($("qRead").hidden)renderQHome()}});
 $("sdGeri").onclick=()=>{sdKap();$("qRead").hidden=true;$("qHome").hidden=false;renderQHome()};
 $("sdMeal").onclick=()=>{const n=SD.n;S.sade=0;save();sdKap();openPage(n)};
@@ -1577,7 +1580,9 @@ $("sdGit").addEventListener("blur",()=>{const g=$("sdGit"),v=+g.value;g.hidden=t
 sdT.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!yon&&Math.hypot(dx,dy)>8)yon=Math.abs(dx)>Math.abs(dy)?1:2;if(yon===1){if(e.cancelable)e.preventDefault();const son=dx>0&&SD.n>=604||dx<0&&SD.n<=1;sdX(son?dx/4:dx)}},{passive:false});
 const bit=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,v=Math.abs(dx)/(Date.now()-t0+1);x0=null;if(yon!==1)return;if(e.type==="touchend"&&(Math.abs(dx)>sdEl.clientWidth*.22||Math.abs(dx)>30&&v>.35))sdGec(dx>0?1:-1);else sdX(0,1)};
 sdT.addEventListener("touchend",bit);sdT.addEventListener("touchcancel",bit)}
-sdT.addEventListener("click",()=>sdBar(!sdEl.classList.contains("ust")));
+/* kelime: anlamı ve tecvidi; ayet numarası: meali; boş yer: düğmeler */
+const sdPk=()=>{$("wPop").hidden=true;for(const x of document.querySelectorAll(".w.sel"))x.classList.remove("sel")};
+sdT.addEventListener("click",e=>{const w=e.target.closest(".w,.mk"),p=$("wPop");if(w){sdBar(false);p.classList.toggle("yuk",w.getBoundingClientRect().top>innerHeight*.45);mpTik(e);return}if(!p.hidden){sdPk();return}sdBar(!sdEl.classList.contains("ust"))});
 addEventListener("keydown",e=>{if(!SD||e.target.id==="sdGit")return;if(e.key==="ArrowLeft"||e.key==="PageDown")sdGec(1);else if(e.key==="ArrowRight"||e.key==="PageUp")sdGec(-1);else if(e.key==="Escape")$("sdGeri").click()});
 addEventListener("resize",()=>{if(SD)for(const x of sdT.children)sdFit(x)});
 
