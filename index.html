@@ -259,6 +259,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   .duaC .r{font-size:13px;color:var(--mut)}
   </style>
   <div class="hiz" id="hiz"><button data-hiz="kb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Kıble</button><button data-hiz="zk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18.5" cy="14.5" r="2"/><circle cx="6" cy="8" r="2"/><circle cx="5.5" cy="14.5" r="2"/><circle cx="12" cy="18" r="2"/><path d="M12 20v3"/></svg>Zikir çek</button><button data-hiz="nz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11c0-4 8-4 8-8 0 4 8 4 8 8v10zM10 21v-5a2 2 0 014 0v5"/></svg>Namaz kıl</button><button data-hiz="ua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>Uyarı</button></div>
+  <div class="c hfM" id="hfAna" hidden></div>
   <style>
   .kb{margin-top:16px}
   .dial{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:12px auto;border-radius:50%;background:var(--card);border:2px solid var(--line);box-shadow:inset 0 0 0 10px var(--track)}
@@ -475,7 +476,7 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
 </style>
 <main class="wrap qk" id="pQ" hidden>
   <div id="qHome">
-    <div class="seg" id="qSeg" style="padding-top:0"><button data-q="s" class="on">Sureler</button><button data-q="j">Cüzler</button><button data-q="p">Sayfa</button><button data-q="h">Hatimlerim</button><button data-q="o">Ortak hatim</button><button data-q="z">Ezber</button><button data-q="e">Elif-Ba</button><button data-q="t">Tecvid</button></div>
+    <div class="seg" id="qSeg" style="padding-top:0"><button data-q="s" class="on">Sureler</button><button data-q="j">Cüzler</button><button data-q="p">Sayfa</button><button data-q="h">Hatimlerim</button><button data-q="o">Ortak hatim</button><button data-q="z">Ezber</button><button data-q="y">Ezber takibi</button><button data-q="e">Elif-Ba</button><button data-q="t">Tecvid</button></div>
     <div id="qCont"></div>
   </div>
   <div id="qRead" class="rd" hidden>
@@ -738,6 +739,11 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
 .kitM{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.kitM{grid-template-columns:repeat(4,1fr)}}.kitM button{text-align:start;min-height:84px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink)}.kitM b{display:block;font-size:18px}.kitM span{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}.kitG{padding:10px 12px 0}#kitW:not(.vwin) .vbody{display:none}
 .pgD{border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-top:10px}.pgD summary{display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;list-style:none}.pgD summary::-webkit-details-marker{display:none}.pgD summary i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--track);display:grid;place-items:center;font-weight:700;font-size:14px}.pgD summary b{display:block;font-size:18px}.pgD summary small{color:var(--mut);font-size:14px}.pgD[open] summary i{background:var(--pri);color:var(--priInk)}.pgD[open]{padding-bottom:14px}.pgK{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pgK a{display:inline-flex;align-items:center;min-height:44px;border-radius:99px;background:var(--pri);color:var(--priInk);font-size:15px;font-weight:600;padding:0 16px;text-decoration:none}.ktS{display:block;font-weight:600;margin:6px 0 4px}.ktS input{display:block;width:100%;margin-top:6px}.ktL{display:grid;gap:10px}@media(min-width:700px){.ktL{grid-template-columns:1fr 1fr}}.ktB{border:1px solid var(--line);border-radius:16px;padding:14px}.ktB b{display:block;font-size:18px}.ktB span{display:block;color:var(--mut);font-size:15px;margin-top:2px}.ktB small{display:block;color:var(--mut);font-size:13px;margin-top:8px}.siirB .siir{margin:14px 0 4px;font-size:16px}.siirB .pgE{margin:0 4px}.pgK button{min-height:40px;border-radius:99px;background:var(--track);color:var(--ink);font-size:14px;padding:0 12px}
 .siir{margin:12px 0 6px;padding:12px 14px;border-radius:14px;background:var(--track);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.65}.siir p{margin:0}.siir p+p{margin-top:12px}.siir .fa{font-size:20px;line-height:2;text-align:right}
+.hfM{margin-top:12px}.hfM>button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;background:none;color:var(--ink);border-top:1px solid var(--line);border-radius:0;padding:4px 0;text-align:start}.hfM>button span{color:var(--mut);font-size:15px;font-weight:400}
+.hfK{display:grid;gap:6px;width:100%;text-align:start;color:var(--ink);font-weight:400}.hfK b{font-size:19px}.hfK small{color:var(--mut);font-size:14px}.hfK .pb{margin:0;display:block}
+.hf2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-top:12px}.hfR{border-top:1px solid var(--line);padding:10px 0;margin-top:10px;display:grid;gap:8px}.hfR>div{display:flex;gap:6px;flex-wrap:wrap}.hfR>div button{min-height:44px;border-radius:12px;background:var(--track);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px;flex:0 1 auto}.hfR>div button.on{background:var(--pri);color:var(--priInk)}.hfR>div button.q2{background:var(--ok);color:#fff}.hfR>div button.q1{background:#f2d8a4;color:#5a3d00}.hfR>div button.q0{background:#b3372a;color:#fff}
+.hfS{background:none;color:var(--ink);text-align:start;padding:0;min-height:44px}.hfS b{display:block;font-size:17px}.hfS small{color:var(--mut);font-size:14px;font-weight:400}.hfH{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:10px;padding:12px 0}.hfH span{flex:1}.hfH b{min-width:32px;text-align:center;font-size:20px}.hfH button{width:48px;height:48px;border-radius:12px;background:var(--track);color:var(--ink);font-size:22px;padding:0}.hfG select{min-height:44px;width:auto;max-width:150px}.hfC{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.hfT{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}.hfT i{font-style:normal;font-size:13px;text-align:center;padding:8px 0;border-radius:9px;background:var(--track);color:var(--mut)}.hfT i.d{background:var(--ok);color:#fff;font-weight:700}.hfT i.b{outline:2px solid var(--pri)}.hfL{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:2px}.hfL span{color:var(--mut);font-size:15px}.hfL em{font-size:15px}.hfQ{align-items:center;margin-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pyN{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--track);color:var(--ink);text-decoration:none;font-weight:600}
 </style>
 <main class="wrap ts" id="pS" hidden>
@@ -1112,7 +1118,7 @@ const PRE=[["Estağfirullah",100],["Salavat-ı şerife",100],["Sübhanallah",33]
 const KEY="kaza-takip-v1";
 const HZ=[.75,1,1.25,1.5,1.75,2],hzY=x=>HZ.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
 const locN=l=>{const r={il:String(l.il||""),ilAd:String(l.ilAd||""),ilce:String(l.ilce),ilceAd:String(l.ilceAd||"")};if(isFinite(l.lat)&&isFinite(l.lon)&&l.lat!=null){r.lat=+l.lat;r.lon=+l.lon}return r};
-const blank=()=>({locs:[],debt:Object.fromEntries(V.map(v=>[v[0],0])),done:Object.fromEntries(V.map(v=>[v[0],0])),vitir:true,log:[],daily:{},calc:{},virds:[],vd:{},oruc:{debt:0,done:0,last:""},calcO:{},loc:null,np:{},hatims:[],qLast:null,qPage:0,iyi:{},ortak:[],hName:"",uid:"",locAuto:false,eb:[],ebl:0,goal:null,rd:{},qV:"s",ez:{},tevbe:[],ua:{min:15,on:false},kbPos:null,sr:{f:"v",son:"",i:0,n:0,d:0},qSet:{tec:true,meal:true,mode:"ar"}});
+const blank=()=>({locs:[],debt:Object.fromEntries(V.map(v=>[v[0],0])),done:Object.fromEntries(V.map(v=>[v[0],0])),vitir:true,log:[],daily:{},calc:{},virds:[],vd:{},oruc:{debt:0,done:0,last:""},calcO:{},loc:null,np:{},hatims:[],qLast:null,qPage:0,iyi:{},ortak:[],hName:"",uid:"",locAuto:false,eb:[],ebl:0,goal:null,rd:{},qV:"s",ez:{},hf:[],hk:"",tevbe:[],ua:{min:15,on:false},kbPos:null,sr:{f:"v",son:"",i:0,n:0,d:0},qSet:{tec:true,meal:true,mode:"ar"}});
 let S=blank(),ref=null,ready=false,writing=false,pending=false,editId=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1126,13 +1132,19 @@ function norm(o){const b=blank();if(!o||typeof o!=="object")return b;try{o=JSON.
   if(o.rd&&typeof o.rd==="object")for(const k of Object.keys(o.rd).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-90)){const v=o.rd[k];if(v&&typeof v==="object")b.rd[k]={p:Array.isArray(v.p)?v.p.map(Number).filter(x=>x>0&&x<605):[],x:Math.max(0,+v.x||0)}}
   b.ebl=Math.max(0,Math.min(30,+o.ebl||0));b.qV=o.qV==="p"?"p":"s";
   if(o.ez&&typeof o.ez==="object")for(const k in o.ez){const v=o.ez[k];if(/^\d{1,3}:\d{1,3}$/.test(k)&&v&&/^\d{4}-\d\d-\d\d$/.test(v.d))b.ez[k]={l:Math.max(0,Math.min(5,+v.l||0)),d:v.d}}
+  if(Array.isArray(o.hf))b.hf=o.hf.filter(x=>x&&x.id&&x.ad).slice(0,60).map(x=>{const G=/^\d{4}-\d\d-\d\d$/,A=(v,m)=>Array.isArray(v)?[...new Set(v.map(Number))].filter(y=>Number.isInteger(y)&&y>0&&y<=m):[],r={id:String(x.id).replace(/[^a-z0-9]/gi,""),ad:String(x.ad).slice(0,30),t:x.t==="s"?"s":"h",u:"dbs".includes(x.u||"-")?x.u:"d",n:Math.max(1,Math.min(3,x.n|0||1)),hc:Math.max(0,x.hc|0),pg:{},ez:{},su:A(x.su,114),du:Array.isArray(x.du)?[...new Set(x.du)].filter(y=>Number.isInteger(y)&&y>=0&&y<10):[],gun:{},geri:null};
+    for(const k in x.pg||{}){const v=x.pg[k];if(+k>0&&+k<605&&Array.isArray(v)&&G.test(v[2]))r.pg[+k]=[v[0]===1?1:2,Math.max(0,Math.min(5,v[1]|0)),v[2]]}
+    for(const k in x.ez||{}){const v=x.ez[k];if(/^\d{1,3}:\d{1,3}$/.test(k)&&v&&G.test(v.d))r.ez[k]={l:Math.max(0,Math.min(5,+v.l||0)),d:v.d}}
+    for(const k in x.gun||{})if(G.test(k)&&Array.isArray(x.gun[k])){const L=x.gun[k].filter(y=>y&&"das".includes(y.t||"-")).slice(0,30).map(y=>y.t==="d"?{t:"d",c:y.c|0,h:A(y.h,604),s:A(y.s,604),v:A(y.v,604),k:Math.max(0,Math.min(99,y.k|0)),n:String(y.n||"").slice(0,120)}:y.t==="a"?{t:"a",e:Math.max(0,y.e|0),r:Math.max(0,y.r|0)}:{t:"s",a:(Array.isArray(y.a)?y.a:[]).map(z=>String(z).slice(0,40)).slice(0,120)});if(L.length)r.gun[k]=L}
+    const g=x.geri;if(g&&G.test(g.g)&&g.z&&typeof g.z==="object"){const z={};for(const k in g.z){const v=g.z[k];if(+k>0&&+k<605)z[+k]=Array.isArray(v)&&G.test(v[2])?[v[0]===1?1:2,Math.max(0,Math.min(5,v[1]|0)),v[2]]:0}r.geri={g:g.g,z,hc:Math.max(0,g.hc|0)}}return r});
+  if(typeof o.hk==="string"&&b.hf.some(x=>x.id===o.hk))b.hk=o.hk;
   if(Array.isArray(o.eb))b.eb=o.eb.filter(x=>Number.isInteger(x)&&x>=0&&x<28);if(Array.isArray(o.tevbe))b.tevbe=o.tevbe.filter(x=>typeof x==="string").slice(-400);if(o.ua&&typeof o.ua==="object")b.ua={min:Math.max(0,Math.min(120,+o.ua.min||0)),on:!!o.ua.on};if(Array.isArray(o.kbPos))b.kbPos=o.kbPos;if(o.qSet&&typeof o.qSet==="object")b.qSet={src:o.qSet.src==="e"?"e":"o",gr:o.qSet.gr==="a"?"a":"d",oku:"ds".includes(o.qSet.oku||"-")?o.qSet.oku:"1",tec:o.qSet.tec!==false,meal:o.qSet.meal!==false,mode:["ar","ml","both","tr"].includes(o.qSet.mode)?o.qSet.mode:"ar",fz:Math.max(.8,Math.min(1.8,+o.qSet.fz||1)),rate:hzY(+o.qSet.rate||1),kari:String(o.qSet.kari||""),voice:typeof o.qSet.voice==="string"?o.qSet.voice:"",mrate:hzY(+o.qSet.mrate/.95||1)*.95};return b}
 function trim(obj,n){const k=Object.keys(obj).sort();while(k.length>n)delete obj[k.shift()]}
 
 try{const l=localStorage.getItem(KEY);if(l)S=norm(JSON.parse(l))}catch(e){}
 
 let accReady=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof accDirty==="function"&&accReady)accDirty();if(ref&&ready){pending=true;flush()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof accDirty==="function"&&accReady){accDirty();hfAna()}if(ref&&ready){pending=true;flush()}}
 async function flush(){
   if(writing||!pending)return;writing=true;pending=false;
   try{await ref.set(JSON.parse(JSON.stringify(S)));$("sync").textContent="Kayıt: hesabına kaydedildi"}catch(e){$("sync").textContent="Kayıt: bu cihaz (hesaba yazılamadı)"}
@@ -1527,7 +1539,7 @@ async function renderQHome(){
   const c=$("qCont");
   if(qSegV==="t"){c.innerHTML=TECVID_HTML;return}
   if(qSegV==="e"){renderEB(c);return}
-  if(qSegV==="z"){renderEz(c);return}
+  if(qSegV==="z"){await renderEz(c);return}if(qSegV==="y"){await renderHf(c);return}
   try{await qIndex()}catch(e){c.innerHTML=`<div class="c empty" style="margin-top:12px">Kur'an verisi yüklenemedi. İnternete bağlanıp tekrar dene.</div>`;return}
   const L=S.qLast;const cont=L?`<button class="p" style="width:100%;margin-top:12px" data-go-s="${L.s}" data-go-a="${L.a}">Kaldığın yerden devam: ${esc(qName(L.s))} ${L.a}. ayet</button>`:"";
   if(qSegV==="s"){
@@ -2124,25 +2136,26 @@ document.addEventListener("click",e=>{const root=$("qCont");if(!root||!root.cont
 /* ---- ezber ---- */
 const EZG=[1,3,7,14,30,60];let EZ={s:112,a:1,n:5,hide:0,rev:null,open:false},EZP=null,ezRaf=0;
 const ezPlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
-const ezDue=()=>Object.keys(S.ez).filter(k=>S.ez[k].d<=today()).map(k=>k.split(":").map(Number)).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+const ezDue=()=>Object.keys(EZM()).filter(k=>EZM()[k].d<=today()).map(k=>k.split(":").map(Number)).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
 const EZQ=[1,112,113,114,108,103,110,111,109,107,106,105,97];
 /* bulunduğun ayetin durağı nerede bitiyor */
 const ezSon=(s=EZ.s,a=EZ.a)=>{const g=gBol(s).find(x=>x[0]<=a&&x[1]>=a);return g?g[1]:a};
+const hfSec=()=>S.hf.length?`<div class="ezq hfQ"><span class="small">Kim için?</span>${[{id:"",ad:"Ben"},...S.hf].map(x=>`<button data-hk="${x.id}" class="${(S.hk||"")===x.id?"on":""}">${esc(x.ad)}</button>`).join("")}</div>`:"";
 async function renderEz(c){
   try{await qIndex();if(EZ.rev)[EZ.s,EZ.a]=EZ.rev[0];await qSure(EZ.s)}catch(e){c.innerHTML=`<div class="c empty" style="margin-top:12px">Sure yüklenemedi. İnternete bağlanıp tekrar dene.</div>`;return}
   if(qSegV!=="z")return;
-  const{s,a}=EZ,d=QC[s],v=d[a-1],k=s+":"+a,due=ezDue(),rv=!!EZ.rev,lr=d.filter((_,i)=>S.ez[s+":"+(i+1)]).length,tot=Object.keys(S.ez).length,hd=rv?(EZ.open?0:2):EZ.hide;
-  const card=`<div class="c ezc${hd?" h"+hd:""}" id="ezc"><div class="top"><h3 style="margin:0">${esc(qName(s))} ${a}. ayet</h3>${S.ez[k]&&!rv?`<span class="badge" style="color:var(--ok)">✓ Ezberde</span>`:""}</div><div class="ar">${arHTML(v[0],S.qSet.tec?v[3]:[],s,a)}</div>${hd?`<p class="small" style="text-align:center;margin:4px 0">Kapalı kelimeye dokununca açılır.</p>`:""}<div class="ml">${mHTML(s,a)}</div>`;
-  if(rv){c.innerHTML=`<div class="c" style="margin-top:12px"><div class="top"><b>Tekrar: ${EZ.rev.length} ayet kaldı</b><button class="lnk" data-ez="revx">Bitir</button></div><p class="small" style="margin:4px 0 0">Ayeti ezberinden oku, sonra "Göster"e basıp kontrol et.</p></div>${card}
+  const{s,a}=EZ,d=QC[s],v=d[a-1],k=s+":"+a,due=ezDue(),rv=!!EZ.rev,lr=d.filter((_,i)=>EZM()[s+":"+(i+1)]).length,tot=Object.keys(EZM()).length,hd=rv?(EZ.open?0:2):EZ.hide;
+  const card=`<div class="c ezc${hd?" h"+hd:""}" id="ezc"><div class="top"><h3 style="margin:0">${esc(qName(s))} ${a}. ayet</h3>${EZM()[k]&&!rv?`<span class="badge" style="color:var(--ok)">✓ Ezberde</span>`:""}</div><div class="ar">${arHTML(v[0],S.qSet.tec?v[3]:[],s,a)}</div>${hd?`<p class="small" style="text-align:center;margin:4px 0">Kapalı kelimeye dokununca açılır.</p>`:""}<div class="ml">${mHTML(s,a)}</div>`;
+  if(rv){c.innerHTML=`<div class="c" style="margin-top:12px"><div class="top"><b>${S.hk&&hfK(S.hk)?esc(hfK(S.hk).ad)+" · ":""}Tekrar: ${EZ.rev.length} ayet kaldı</b><button class="lnk" data-ez="revx">Bitir</button></div><p class="small" style="margin:4px 0 0">Ayeti ezberinden oku, sonra "Göster"e basıp kontrol et.</p></div>${card}
     <div class="acts">${EZ.open?`<button class="p" data-ez="ok">Hatırladım</button><button class="ghost" data-ez="no">Unuttum</button>`:`<button class="p" data-ez="show">Göster</button>`}<button class="ghost" data-ez="play1">🔊 Dinle</button></div></div>`;return}
-  c.innerHTML=`${due.length?`<div class="c" style="margin-top:12px;border-color:var(--acc)"><b>Bugün tekrar edilecek ${due.length} ayet var</b><p class="small" style="margin:4px 0 0">Ezber unutulmasın diye 1, 3, 7, 14, 30 ve 60 gün arayla sorulur.</p><div class="acts"><button class="p" data-ez="rev">Tekrara başla</button></div></div>`:""}
+  c.innerHTML=`${hfSec()}${due.length?`<div class="c" style="margin-top:12px;border-color:var(--acc)"><b>Bugün tekrar edilecek ${due.length} ayet var</b><p class="small" style="margin:4px 0 0">Ezber unutulmasın diye 1, 3, 7, 14, 30 ve 60 gün arayla sorulur.</p><div class="acts"><button class="p" data-ez="rev">Tekrara başla</button></div></div>`:""}
   <div class="c" style="margin-top:12px"><label>Sure ara<input id="ezF" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Yaz: yasin, bakara 255"></label><div class="ezr" id="ezR"></div><label>Ya da listeden seç<select id="ezS">${QI.sure.map(x=>`<option value="${x[0]}" ${x[0]===s?"selected":""}>${x[0]}. ${esc(x[1])} (${x[3]} ayet)</option>`).join("")}</select></label>
     <div class="ezq">${EZQ.map(x=>`<button data-ezs="${x}" class="${x===s?"on":""}">${esc(qName(x))}</button>`).join("")}</div>
     <div class="pb" style="margin:10px 0 4px"><i style="width:${lr/d.length*100}%"></i></div><p class="small" style="margin:0">Bu surede ${lr} / ${d.length} ayet ezberde${tot?` · toplam ${tot} ayet`:""}</p></div>
   ${card}
     <div class="ezh"><span class="small">Kelimeler:</span>${["Açık","Yarısı kapalı","Hepsi kapalı"].map((t,i)=>`<button data-ezh="${i}" class="${EZ.hide===i?"on":""}">${t}</button>`).join("")}</div>
     <div class="ezh"><span class="small">Tekrar:</span>${[1,3,5,10,20].map(n=>`<button data-ezn="${n}" class="${EZ.n===n?"on":""}">${n} kez</button>`).join("")}</div>
-    <div class="acts"><button class="p" data-ez="play" id="ezPl">▶ ${EZ.n} kez dinle</button>${a>1?`<button class="ghost" data-ez="chain">▶ Baştan buraya kadar</button>`:""}${ezSon()>a?`<button class="ghost" data-ez="durak">▶ Durağa kadar dinle (${a}-${ezSon()})</button>`:""}<button class="${S.ez[k]?"ghost":"p"}" data-ez="mark">${S.ez[k]?"Ezberden çıkar":"Ezberledim ✓"}</button></div>
+    <div class="acts"><button class="p" data-ez="play" id="ezPl">▶ ${EZ.n} kez dinle</button>${a>1?`<button class="ghost" data-ez="chain">▶ Baştan buraya kadar</button>`:""}${ezSon()>a?`<button class="ghost" data-ez="durak">▶ Durağa kadar dinle (${a}-${ezSon()})</button>`:""}<button class="${EZM()[k]?"ghost":"p"}" data-ez="mark">${EZM()[k]?"Ezberden çıkar":"Ezberledim ✓"}</button></div>
     <p class="small" id="ezM" style="min-height:20px;margin:6px 0 0"></p>
     <div class="ezh okd"><span class="small">Kaç ayet okuyacaksın?</span>${[["1","1 ayet"],["d",ezSon()>a?`Durağa kadar (${a}-${ezSon()})`:"Durağa kadar"],["s","İstediğim kadar"]].map(x=>`<button data-ezo="${x[0]}" class="${(S.qSet.oku||"1")===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
     <div class="dn" id="dn" ${DNV?"":"hidden"}>${dnH()}</div>
@@ -2267,11 +2280,11 @@ $("qCont").addEventListener("click",e=>{if(qSegV!=="z")return;const go=()=>{qSto
   else if(x==="durak")ezPlay(EZ.s,EZ.a,ezSon(),1);else if(x==="chain")ezPlay(EZ.s,1,EZ.a,1);
   else if(x==="play1")ezPlay(EZ.s,EZ.a,EZ.a,1);
   else if(x==="prev"){EZ.a--;go()}else if(x==="next"){EZ.a++;go()}
-  else if(x==="mark"){if(S.ez[k])delete S.ez[k];else{S.ez[k]={l:0,d:ezPlus(1)};if(EZ.a<QC[EZ.s].length)EZ.a++;else if(QC[EZ.s].every((_,i)=>S.ez[EZ.s+":"+(i+1)]))toast(qName(EZ.s)+" suresinin tamamı ezberde. Allah daim etsin.")}save();go()}
+  else if(x==="mark"){if(EZM()[k]){delete EZM()[k];hfAyet(-1,0)}else{EZM()[k]={l:0,d:ezPlus(1)};hfAyet(1,0);if(EZ.a<QC[EZ.s].length)EZ.a++;else if(QC[EZ.s].every((_,i)=>EZM()[EZ.s+":"+(i+1)]))toast(qName(EZ.s)+" suresinin tamamı ezberde. Allah daim etsin.")}save();go()}
   else if(x==="rev"){EZ.rev=ezDue();EZ.open=false;go()}
   else if(x==="revx"){EZ.rev=null;go()}
   else if(x==="show"){EZ.open=true;renderQHome()}
-  else if(x==="ok"||x==="no"){const o=S.ez[k]||{l:0};const l=x==="ok"?Math.min(5,o.l+1):0;S.ez[k]={l,d:ezPlus(EZG[l])};save();EZ.rev.shift();EZ.open=false;if(!EZ.rev.length){EZ.rev=null;toast("Bugünkü tekrar bitti. Allah kabul etsin.")}go()}
+  else if(x==="ok"||x==="no"){const o=EZM()[k]||{l:0};const l=x==="ok"?Math.min(5,o.l+1):0;EZM()[k]={l,d:ezPlus(EZG[l])};hfAyet(0,1);save();EZ.rev.shift();EZ.open=false;if(!EZ.rev.length){EZ.rev=null;toast("Bugünkü tekrar bitti. Allah kabul etsin.")}go()}
 });
 /* ---- elif-ba dersleri ---- */
 const LDW=[[["أَن",96,7,0],["إِن",86,4,0],["أُذِنَ",22,39,0]],[["بَلۡ",87,16,0],["بِهِ",26,193,1],["بُكۡمٌ",2,18,1]],[["تَرَ",105,1,1],["تِلۡكَ",53,22,0],["تُطِعِ",68,8,1]],[["ثَمَرࣱ",18,34,2],["ثِيَابُ",76,21,1]],[["جَعَلَ",5,97,0],["جِذۡعِ",19,23,3],["جُندࣱ",38,11,0]],[["حَسِبَ",47,29,1],["حِينَ",39,58,2],["حُورࣱ",55,72,0]],[["خَلَقَ",96,2,0],["خِفۡتُ",19,5,1],["خُذۡ",9,103,0]],[["دَنَا",53,8,1],["دِينِ",3,83,1],["دُونِ",40,74,1]],[["ذَا",90,15,1],["ذِي",81,20,0],["ذُو",85,15,0]],[["رَفَعَ",79,28,0],["رِيعٍ",26,128,2],["رُوحُ",16,102,2]],[["زَعَمَ",64,7,0],["زِدۡ",73,4,1],["زُبَرَ",18,96,1]],[["سَلۡ",2,211,0],["سِدۡرࣲ",56,28,1],["سُرُرࣱ",88,13,1]],[["شَرَعَ",42,13,0],["شِرۡبࣱ",26,155,4],["شُرۡبَ",56,55,1]],[["صَدَقَ",48,27,1],["صِدۡقٍ",54,55,2],["صُحُفِ",87,19,0]],[["ضَرَبَ",66,10,0],["ضِعۡفَ",17,75,2],["ضُرِبَ",43,57,1]],[["طَيۡرࣲ",56,21,1],["طِينࣲ",51,33,4],["طُورِ",23,20,3]],[["ظَهَرَ",30,41,0],["ظُلَلࣱ",39,16,3]],[["عَنِ",78,2,0],["عِندَ",53,14,0],["عُذۡتُ",44,20,1]],[["غَدࣰا",54,26,1],["غُرَفࣱ",39,20,5]],[["فَمَن",99,7,0],["فِي",111,5,0],["فُؤَادُ",28,10,1]],[["قَدۡ",91,9,0],["قِيلَ",39,72,0],["قُلۡ",114,1,0]],[["كَمۡ",44,25,0],["كِلۡتَا",18,33,0],["كُتِبَ",22,4,0]],[["لَا",92,15,0],["لِيَ",36,22,1],["لُعِنَ",5,78,0]],[["مَا",101,2,0],["مِن",114,4,0],["مُلۡكُ",57,2,1]],[["نَكُ",74,44,1],["نِصۡفُ",4,12,1],["نُوحࣱ",71,21,1]],[["وَمِن",113,3,0],["وِزۡرَ",53,38,3],["وُعِدَ",47,15,3]],[["هَلۡ",89,5,0],["هِيَ",97,5,1],["هُوَ",67,15,0]],[["يَكُ",75,37,1],["يُطِعِ",24,52,1]]],LDS={"cezm":[["قُلۡ",114,1,0],["لَمۡ",112,3,0],["قَدۡ",91,9,0],["هَلۡ",89,5,0],["بَلۡ",87,16,0],["إِذۡ",85,6,0],["إِنۡ",81,27,0],["مِنۡ",80,18,0],["قُمۡ",74,2,0],["أَمۡ",68,37,0]],"sedde":[["كَلَّا",104,4,0],["إِلَّا",103,3,0],["أَمَّا",80,5,0],["أَنَّا",80,25,0],["تَبَّتۡ",111,1,0],["فَصَلِّ",108,2,0],["حَتَّىٰ",102,2,0],["بِأَنَّ",99,5,0],["عَلَّمَ",96,5,0],["فَإِنَّ",94,5,0]],"tenvin":[["نَارٌ",101,11,0],["سَلَٰمٌ",97,5,0],["كِتَٰبٌ",38,29,0],["شَيۡءٍ",78,29,1],["عَادٍ",51,41,1],["عَادٌ",26,123,1],["يَوۡمٍ",77,12,1],["خَيۡرٌ",44,37,1],["عَدۡنٍ",19,61,1],["بُكۡمٌ",2,18,1]],"med":[["إِذَا",110,1,0],["وَلَا",107,3,0],["نَارُ",104,6,0],["وَمَا",98,4,0],["فَمَا",95,7,0],["فَلَا",90,11,0],["أَلَا",83,4,0],["فِيمَ",79,43,0],["قَالَ",71,2,0],["وَفِي",51,20,0]],"ceker":[["وَلَآ",109,3,0],["وَمَآ",104,5,0],["فَلَآ",84,16,0],["إِنَّآ",108,1,0],["كَلَّآ",96,6,0],["بَلَىٰٓ",84,15,0],["إِذَآ",67,7,0],["وَفِيٓ",51,19,0]],"kameri":[["ٱلۡمَالُ",18,46,0],["ٱلۡيَوۡمَ",40,17,0],["ٱلۡحَمۡدُ",35,1,0],["ٱلۡمُلۡكُ",25,26,0],["ٱلۡمَالَ",89,20,1],["ٱلۡأَرۡضُ",99,2,1],["ٱلۡقَدۡرِ",97,3,1],["ٱلۡبَلَدِ",95,3,1]],"semsi":[["ٱلنَّارِ",85,5,0],["ٱلنَّجۡمُ",86,3,0],["ٱلنَّارُ",40,46,0],["ٱلشَّمۡسُ",55,5,0],["ٱلشَّهۡرُ",2,194,0],["ٱلنَّبِيُّ",33,6,0],["ٱلطَّلَٰقُ",2,229,0],["ٱلنَّاسِ",114,2,1]]};
@@ -2380,7 +2393,130 @@ const AERR={EMAIL_EXISTS:"Bu e-postayla zaten hesap var. Giriş yap'a bas.",EMAI
 async function aReq(m,b){let r;try{r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${m}?key=${FBK}`,{method:"POST",headers:{"content-type":"application/json","X-Firebase-Locale":"tr"},body:JSON.stringify(b)})}catch(e){throw new Error("İnternet bağlantısı gerekiyor.")}const j=await r.json();if(!r.ok){const c=((j.error||{}).message||"").split(" ")[0];const e=new Error(AERR[c]||"İşlem yapılamadı. Tekrar dene.");e.code=c;throw e}return j}
 async function aToken(){if(aTok&&aTok.x>Date.now())return aTok.t;const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FBK,{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(ACC.rt)});const j=await r.json();if(!r.ok&&r.status>=500)throw new Error("sunucu");if(!r.ok){const e=new Error("giris");e.code="AUTH";throw e}ACC.rt=j.refresh_token;accSave();aTok={t:j.id_token,x:Date.now()+(+j.expires_in-120)*1000};return aTok.t}
 async function aDb(p,m="GET",b){const t=await aToken();const r=await fetch(`${FB}/u/${ACC.uid}${p}.json?auth=${t}`,{method:m,headers:b?{"content-type":"application/json"}:{},body:b?JSON.stringify(b):undefined});if(!r.ok)throw new Error("db"+r.status);return r.json()}
-const hasData=()=>!!(S.log.length||S.virds.length||S.hatims.length||S.tevbe.length||S.ortak.length||(S.eb||[]).length||S.ebl||Object.keys(S.np).length||Object.keys(S.vd).length||Object.keys(S.ez).length||Object.keys(S.rd).length||S.goal||Object.values(S.debt).some(x=>x>0)||S.oruc.debt>0);
+/* ---- ezber takibi: kişi kişi hafızlık ve sure ezberi ---- */
+const HFU={d:"Dönüş usulü (her cüzün sonundan)",b:"Baştan sona sırayla",s:"Son cüzden başa doğru"};
+const HFD=["Sübhâneke","Ettehiyyâtü","Allâhümme salli","Allâhümme bârik","Rabbenâ duaları","Kunut duaları","Âmentü","Ezan ve kâmet","Yemek duası","Uyku duası"];
+const HFSU=[1,112,113,114,111,110,109,108,107,106,105,103];
+const HFHZ=[1,94,95,97,99,101,102,103,104,36,67,78,48,49,55];
+const hfBas=j=>(j-1)*20+2,hfCz=p=>p<2?1:Math.min(30,Math.ceil((p-1)/20)),hfNo=p=>p<2?0:p>601?p-581:(p-2)%20+1;
+const hfSay=j=>{const b=hfBas(j),L=[];if(j===1)L.push(1);for(let i=0;i<(j===30?23:20);i++)L.push(b+i);return L};
+const hfAd=p=>p<2?"Fâtiha sayfası":hfCz(p)+". cüz "+hfNo(p)+". sayfa";
+const HFS={};function hfSira(u){if(HFS[u])return HFS[u];const L=[];if(u==="d"){for(let r=1;r<=20;r++)for(let j=1;j<=30;j++)L.push(j===30?605-r:hfBas(j)+20-r);L.push(1,584,583,582)}else if(u==="b")for(let i=1;i<605;i++)L.push(i);else for(let j=30;j;j--)L.push(...hfSay(j));return HFS[u]=L}
+const hfK=id=>S.hf.find(x=>x.id===id);
+const EZM=()=>{const p=S.hk&&hfK(S.hk);return p?p.ez:S.ez};
+let HT={k:"",f:null,g:"",cz:0,sec:{},hata:0,not:""};
+const hfGun=(p,g)=>p.gun[g]||(p.gun[g]=[]);
+const hfOz=(p,g)=>{const o={h:0,s:0,e:0,r:0,k:0,v:0};for(const x of p.gun[g]||[]){o.h+=(x.h||[]).length;o.s+=(x.s||[]).length;o.e+=x.e||0;o.r+=x.r||0;o.k+=x.k||0;o.v++}return o};
+/* Ezber sayfasında işaretlenen ayetler seçili kişinin günlüğüne yazılır */
+function hfAyet(e,r){const p=S.hk&&hfK(S.hk);if(!p)return;const L=hfGun(p,today());let x=L.find(y=>y.t==="a");if(!x)L.push(x={t:"a",e:0,r:0});x.e=Math.max(0,(x.e||0)+e);x.r=(x.r||0)+r;if(!x.e&&!x.r){L.splice(L.indexOf(x),1);if(!L.length)delete p.gun[today()]}}
+/* bugünkü ders: yeni sayfa (ham) ve o cüzün eski sayfaları (has) */
+function hfDers(p){
+  const O=hfSira(p.u),i=O.findIndex(x=>!p.pg[x]);
+  if(i<0){const j=(p.hc||0)%30+1;return{ham:[],has:hfSay(j),j,tur:Math.floor((p.hc||0)/30)+1,bit:1}}
+  if(p.u==="d"){const h=O[i],j=hfCz(h);return{ham:[h],has:hfSay(j).filter(x=>p.pg[x]&&x!==h),j,don:Math.min(20,Math.floor(i/30)+1),i}}
+  const ham=O.slice(i).filter(x=>!p.pg[x]).slice(0,p.n||1),g=HT.g||today(),sn=O.slice(0,i).filter(x=>p.pg[x]).slice(-5),vd=Object.keys(p.pg).map(Number).filter(x=>p.pg[x][2]<=g).sort((a,b)=>p.pg[a][2]<p.pg[b][2]?-1:1);
+  return{ham,has:[...new Set([...sn,...vd])].slice(0,20),j:hfCz(ham[0]),i}
+}
+function hfTah(p){const n=Object.keys(p.pg).length,k=604-n;if(k<=0)return"";const G=Object.keys(p.gun).sort(),d=G.length?Math.min(30,Math.round((parse(today())-parse(G[0]))/864e5)+1):0;let y=0;for(const g of G)if((parse(today())-parse(g))/864e5<30)y+=hfOz(p,g).h;
+  const h=d>=7&&y?y/d:(p.u==="d"?30/35:(p.n||1)*6/7),t=new Date();t.setDate(t.getDate()+Math.ceil(k/h));return`${d>=7&&y?"Son günlerdeki hızıyla":"Her gün ders verirse"} yaklaşık <b>${t.toLocaleDateString("tr-TR",{month:"long",year:"numeric"})}</b> ayında tamamlar.`}
+const hfSuD=(p,s)=>{const n=QI.sure[s-1][3];let k=0;for(let i=1;i<=n;i++)if(p.ez[s+":"+i])k++;return[k,n]};
+function hfOzet(p){if(p.t==="h"){const n=Object.keys(p.pg).length,D=hfDers(p);return{n,y:n/604*100,a:D.bit?`Hafızlık tamam · haslama ${D.tur}. tur, ${D.j}. cüz`:`${n} / 604 sayfa${p.u==="d"?` · ${D.don}. dönüş, ${D.j}. cüz`:` · sırada ${hfAd(D.ham[0])}`}`}}
+  const T=p.su.map(s=>hfSuD(p,s)),b=T.filter(x=>x[0]===x[1]).length,N=p.su.length+HFD.length,d=p.du.length;return{n:b+d,y:(b+d)/Math.max(1,N)*100,a:`${b} sure, ${d} dua ezberde · ${Object.keys(p.ez).length} ayet`}}
+const hfSon=p=>{const G=Object.keys(p.gun).filter(g=>p.gun[g].length).sort(),g=G[G.length-1];if(!g)return"Henüz ders kaydı yok";const n=Math.round((parse(today())-parse(g))/864e5);return n<=0?"Bugün çalıştı ✓":n===1?"En son dün çalıştı":"En son "+n+" gün önce çalıştı"};
+const hfVade=p=>Object.keys(p.ez).filter(k=>p.ez[k].d<=today()).length;
+async function renderHf(c){
+  try{await qIndex()}catch(e){c.innerHTML=`<div class="c empty" style="margin-top:12px">Kur'an verisi yüklenemedi. İnternete bağlanıp tekrar dene.</div>`;return}
+  if(qSegV!=="y")return;const p=HT.k&&hfK(HT.k);
+  if(HT.f){c.innerHTML=hfForm();return}
+  if(!p){HT.k="";c.innerHTML=`<div class="c" style="margin-top:12px"><h3 style="margin:0 0 4px">Ezber takibi</h3><p style="margin:0">Çocuklarını ya da öğrencilerini isimleriyle ekle. Herkesin dersi, tekrarı ve geçmişi ayrı tutulur. Kendin için de ekleyebilirsin.</p><div class="acts"><button class="p" data-hf="yeni">+ Kişi ekle</button></div></div>
+    <div class="htm">${S.hf.map(p=>{const o=hfOzet(p);return`<button class="c hfK" data-hfk="${p.id}"><span class="top"><b>${esc(p.ad)}</b><small>${p.t==="h"?"Hafızlık":"Sure ve dua"}</small></span><span class="pb"><i style="width:${o.y}%"></i></span><span>${o.a}</span><small>${hfSon(p)}</small></button>`}).join("")}</div>${hfBilgi()}`;return}
+  c.innerHTML=`<div class="acts" style="margin-top:12px;justify-content:space-between"><button class="ghost" data-hf="geri">‹ Herkes</button><button class="ghost" data-hf="ayar">Düzenle</button></div>${p.t==="h"?hfHafiz(p):""}${hfSure(p)}${hfGec(p)}${p.t==="h"?hfBilgi():""}`;
+}
+function hfForm(){const f=HT.f,e=!!f.id,h=f.t==="h";return`<form class="c" id="hfF" style="margin-top:12px"><h3 style="margin:0 0 8px">${e?"Düzenle":"Kişi ekle"}</h3>
+  <label>Adı<input id="hfA" type="text" maxlength="30" autocomplete="off" value="${esc(f.ad)}" placeholder="Adını yaz" required></label>
+  <p class="small" style="margin:12px 0 6px">Ne ezberliyor?</p><div class="seg" style="padding:0"><button type="button" data-hft="h" class="${h?"on":""}">Hafızlık yapıyor</button><button type="button" data-hft="s" class="${h?"":"on"}">Sure ve dua ezberliyor</button></div>
+  ${h?`<label style="margin-top:12px">Ezber sırası<select id="hfU">${Object.keys(HFU).map(k=>`<option value="${k}" ${f.u===k?"selected":""}>${HFU[k]}</option>`).join("")}</select></label>
+  ${f.u==="d"?`<p class="small">Türkiye'deki kursların çoğunda bu usul kullanılır. Emin değilsen hocasına sor.</p>`:`<label style="margin-top:10px">Günde kaç yeni sayfa?<select id="hfN">${[1,2,3].map(n=>`<option ${f.n===n?"selected":""}>${n}</option>`).join("")}</select></label>`}
+  ${e?"":f.u==="d"?`<div class="hf2"><label>Her cüzden kaç sayfa ezberledi?<input id="hfR" type="number" inputmode="numeric" min="0" max="20" value="${f.r||0}"></label><label>Bu dönüşte kaç cüz verdi?<input id="hfM" type="number" inputmode="numeric" min="0" max="29" value="${f.m||0}"></label></div><p class="small">Yeni başlıyorsa ikisini de 0 bırak.</p>`:`<label style="margin-top:10px">Şimdiye kadar kaç sayfa ezberledi?<input id="hfR" type="number" inputmode="numeric" min="0" max="604" value="${f.r||0}"></label>`}`:""}
+  <div class="acts"><button class="p" type="submit">Kaydet</button><button class="ghost" type="button" data-hf="vaz">Vazgeç</button>${e?`<button class="lnk" type="button" data-hf="sil">Bu kişiyi sil</button>`:""}</div></form>`}
+const hfSat=(x,y)=>{const v=HT.sec[x];return`<div class="hfR"><button class="hfS" data-hfo="${x}"><b>${hfAd(x)}</b><small>${y?"Yeni sayfa (ham)":"Tekrar (has)"} · sayfayı aç ›</small></button><div>${[["2","Kuvvetli"],["1","Hatalı"],["0","Veremedi"]].map(z=>`<button data-hfp="${x}:${z[0]}" class="${v===+z[0]?"on q"+z[0]:""}">${z[1]}</button>`).join("")}</div></div>`};
+function hfHafiz(p){const D=hfDers(p),o=hfOzet(p),g=HT.g||today(),bug=(p.gun[g]||[]).filter(x=>x.t==="d"),zy=Object.keys(p.pg).map(Number).filter(x=>p.pg[x][0]===1),L=[...D.ham,...D.has],sc=L.filter(x=>HT.sec[x]!=null).length,tm=Object.keys(p.pg).length>=604;
+  const gn=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return[ds(d),i?i===1?"Dün":d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"}):"Bugün"]});
+  return`<div class="c" style="margin-top:12px"><h2 style="margin:0">${esc(p.ad)}</h2><div class="pb" style="margin:10px 0 6px"><i style="width:${o.y}%"></i></div><p style="margin:0"><b>${o.a}</b></p><p class="small" style="margin:4px 0 0">${tm?"Allah daim etsin. Ezberin kalması için günde bir cüz tekrar önerilir.":hfTah(p)}</p></div>
+  <div class="c" style="margin-top:12px"><div class="top"><h3 style="margin:0">${tm?`Haslama: ${D.j}. cüz`:p.u==="d"?`Ders: ${D.j}. cüz`:"Ders"}</h3><label class="hfG"><span class="sr">Ders günü</span><select id="hfG">${gn.map(x=>`<option value="${x[0]}" ${x[0]===g?"selected":""}>${x[1]}</option>`).join("")}</select></label></div>
+  ${bug.length?`<p class="ok" style="margin:6px 0 0">✓ ${g===today()?"Bugünün":"O günün"} dersi kaydedildi${bug.length>1?` (${bug.length} ders)`:""}. Sıradaki: ${D.ham.length?hfAd(D.ham[0]):D.j+". cüz"}.</p>`:""}
+  ${bug.length&&!HT.ek?`<div class="acts"><button class="ghost" data-hf="ek">Bir ders daha ver</button>${p.geri?`<button class="ghost" data-hf="geriAl">Son dersi geri al</button>`:""}</div></div>`:`${D.ham.map(x=>hfSat(x,1)).join("")}${D.has.length>1?`<div class="acts" style="margin-top:14px"><button class="ghost" data-hf="hepsi">Tekrarların hepsi kuvvetli</button></div>`:""}${D.has.slice().reverse().map(x=>hfSat(x,0)).join("")}
+  <div class="hfH"><span>Kaç hata yaptı?</span><button data-hfe="-1" aria-label="Azalt">−</button><b id="hfE">${HT.hata}</b><button data-hfe="1" aria-label="Artır">+</button></div>
+  <label>Not (istersen)<input id="hfT" type="text" maxlength="120" autocomplete="off" value="${esc(HT.not)}" placeholder="Örneğin: 3. satırda takıldı"></label>
+  <div class="acts"><button class="p" data-hf="kaydet" ${sc?"":"disabled"}>Dersi kaydet</button>${p.geri?`<button class="ghost" data-hf="geriAl">Son dersi geri al</button>`:""}</div>
+  <p class="small" style="margin:8px 0 0">${sc&&sc<L.length?`${L.length-sc} sayfa işaretlenmedi; onlar kayda geçmez.`:"Önce yeni sayfayı, sonra eski sayfaları ezberden okut. Her sayfa için birine dokun."}</p></div>`}
+  ${zy.length?`<details class="c bk vk2"><summary><b>Çalışılacak zayıf sayfalar</b><span>${zy.length} sayfa</span></summary><p class="small">Hatalı ya da veremedi dediklerin. Kuvvetlenince dokunup işaretle.</p>${zy.slice(0,40).map(x=>`<div class="hfR"><button class="hfS" data-hfo="${x}"><b>${hfAd(x)}</b><small>sayfayı aç ›</small></button><div><button data-hfz="${x}">Kuvvetlendi ✓</button></div></div>`).join("")}</details>`:""}
+  <details class="c bk vk2" ${HT.cz?"open":""}><summary><b>Cüz cüz durum</b><span>${[...Array(30)].filter((_,i)=>hfSay(i+1).every(x=>p.pg[x])).length} cüz tamam</span></summary>${HT.cz?hfCuz(p):`<p class="small">Küçük rakam o cüzden kaç sayfa ezberlediğidir. Cüze dokun, sayfalarını gör ve düzelt.</p>`}<div class="jz">${[...Array(30)].map((_,i)=>{const A=hfSay(i+1),n=A.filter(x=>p.pg[x]).length;return`<button data-hfc="${i+1}" class="${n===A.length?"y":n?"a":""}${HT.cz===i+1?" me":""}">${i+1}<small>${n}</small></button>`}).join("")}</div></details>`}
+function hfCuz(p){const j=HT.cz,A=hfSay(j);return`<div class="hfC"><b>${j}. cüzün sayfaları</b><p class="small" style="margin:2px 0 8px">Dokundukça değişir: boş, kuvvetli (yeşil), zayıf (sarı).</p><div class="jz">${A.map(x=>`<button data-hfq="${x}" class="${p.pg[x]?p.pg[x][0]===2?"y":"a":""}">${hfNo(x)||"F"}</button>`).join("")}</div><div class="acts"><button class="ghost" data-hf="czT">Hepsi ezberde</button><button class="ghost" data-hf="czB">Hepsini boşalt</button></div></div>`}
+function hfSure(p){const H=p.t==="h",v=hfVade(p),R=p.su.map(s=>{const[k,n]=hfSuD(p,s),t=k===n;return`<div class="hfR"><button class="hfS" data-hfs="${s}"><b>${esc(qName(s))}${t?" ✓":""}</b><small>${t?"Ezberde":`${k} / ${n} ayet`} · çalış ›</small></button><div><button data-hfb="${s}" class="${t?"on q2":""}">${t?"Ezberde":"Ezberledi"}</button><button data-hfx="${s}" aria-label="${esc(qName(s))} listeden çıkar">✕</button></div></div>`}).join("");
+  const ic=`${v?`<div class="acts" style="margin-top:8px"><button class="p" data-hf="tekrar">Bugün tekrar edilecek ${v} ayet</button></div>`:""}${R}<label style="margin-top:12px">Sure ekle<select id="hfEk"><option value="">Seç…</option>${QI.sure.filter(x=>!p.su.includes(x[0])).map(x=>`<option value="${x[0]}">${x[0]}. ${esc(x[1])} (${x[3]} ayet)</option>`).join("")}</select></label>
+  <h3 style="font-size:17px;margin:18px 0 6px">Dualar</h3><div class="ezq">${HFD.map((d,i)=>`<button data-hfd="${i}" class="${p.du.includes(i)?"on":""}">${p.du.includes(i)?"✓ ":""}${d}</button>`).join("")}</div><p class="small" style="margin:6px 0 0">Ezberleyince dokun.</p>`;
+  const o=hfOzet({...p,t:"s"});
+  return H?`<details class="c bk vk2"><summary><b>Hazırlık sureleri ve dualar</b><span>${o.n} tamam</span></summary>${ic}</details>`:`<div class="c" style="margin-top:12px"><h2 style="margin:0">${esc(p.ad)}</h2><div class="pb" style="margin:10px 0 6px"><i style="width:${o.y}%"></i></div><p style="margin:0"><b>${o.a}</b></p></div><div class="c" style="margin-top:12px"><h3 style="margin:0">Sureler</h3>${ic}</div>`}
+const hfSatir=(p,g)=>{const o=hfOz(p,g),L=[];if(o.h)L.push(o.h+" yeni sayfa");if(o.s)L.push(o.s+" sayfa tekrar");if(o.e)L.push(o.e+" ayet ezber");if(o.r)L.push(o.r+" ayet tekrar");const z=(p.gun[g]||[]).flatMap(x=>x.a||[]);if(z.length)L.push(z.join(", "));const hv=(p.gun[g]||[]).some(x=>x.t==="d");if(hv)L.push(o.k?o.k+" hata":"hatasız");const vr=(p.gun[g]||[]).flatMap(x=>x.v||[]).length;if(vr)L.push(vr+" sayfayı veremedi");return L.join(" · ")||"Çalıştı"};
+function hfGec(p){const G=Object.keys(p.gun).filter(g=>p.gun[g].length).sort().reverse(),t=parse(today()),k=[...Array(28)].map((_,i)=>{const d=new Date(t);d.setDate(d.getDate()-27+i);const g=ds(d),n=(p.gun[g]||[]).length;return`<i class="${n?"d":""}${g===today()?" b":""}" title="${d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}">${d.getDate()}</i>`}).join(""),a=G.filter(g=>(t-parse(g))/864e5<28).length;
+  return`<div class="c" style="margin-top:12px"><div class="top"><h3 style="margin:0">Geçmiş</h3><span class="small" style="margin:0">Son 28 günde ${a} gün</span></div><div class="hfT">${k}</div>${G.length?`<div>${G.slice(0,HT.hep?400:7).map(g=>`<div class="hfL"><b>${parse(g).toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</b><span>${hfSatir(p,g)}</span>${p.gun[g].filter(x=>x.n).map(x=>`<em>${esc(x.n)}</em>`).join("")}</div>`).join("")}</div><div class="acts">${G.length>7?`<button class="ghost" data-hf="hep">${HT.hep?"Daha az göster":"Hepsini göster"}</button>`:""}<button class="ghost" data-hf="paylas">Haftalık özeti paylaş</button></div>`:`<p class="small">İlk dersi kaydedince burada görünür.</p>`}</div>`}
+const hfBilgi=()=>`<details class="c bk vk2"><summary><b>Hafızlık dersi nasıl işler?</b><span>Ham, has, dönüş</span></summary><div class="kk">
+  <div><i>1</i><b>Yeni sayfa: ham</b><p>Hafızlığa her cüzün son sayfasından başlanır. Önce 1. cüzün son sayfası, sonra 2. cüzün son sayfası ezberlenir ve böyle devam eder.</p></div>
+  <div><i>2</i><b>Dönüş</b><p>Otuz cüz bitince bir dönüş tamamlanır. Yeni dönüşte her cüzün sondan bir önceki sayfasına geçilir. Yirmi dönüşte Kur'an'ın tamamı ezberlenmiş olur. Bir dönüş yaklaşık 35 gün sürer.</p></div>
+  <div><i>3</i><b>Eski sayfalar: has</b><p>O cüzden daha önce ezberlenen sayfalar yeni sayfayla birlikte okunur. Hoca önce yeni sayfayı, sonra eskileri dinler. Çabuk bitsin diye eski sayfaları bırakmak doğru değildir, ezber unutulur.</p></div>
+  <div><i>4</i><b>Akşamdan hazırlık</b><p>Ezberlenecek sayfa önce iyi bir okuyucudan dinlenir. Ders akşamdan tamamen hazırlanır, yatmadan önce tekrar edilir, sabah hocaya verilir.</p></div>
+  <div><i>5</i><b>Birbirine benzeyen ayetler</b><p>Karışabilecek ayetler ve zor kelimeler ezberden önce gösterilir. Hatalı yer not edilir, ertesi gün yeniden sorulur.</p></div>
+  <div><i>6</i><b>Haslama</b><p>Hafızlık bitince günde bir cüz okunarak bütün Kur'an baştan tekrar edilir. Böylece ezber yerleşir.</p></div></div>
+  <p class="small">Evde yapılan çalışma hocanın yerini tutmaz; okuyuşu mutlaka bir hocaya da dinletin. Kaynak: Diyanet İşleri Başkanlığı, Hafızlık Eğitim Programı (2024). Sayfa sırası 604 sayfalık mushafa göredir.</p></details>`;
+function hfPay(p){const t=parse(today()),G=Object.keys(p.gun).filter(g=>p.gun[g].length&&(t-parse(g))/864e5<7).sort();const m=`${p.ad} · son 7 gün\n${G.length?G.map(g=>parse(g).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"})+": "+hfSatir(p,g)).join("\n"):"Bu hafta ders kaydı yok."}\n\n${hfOzet(p).a}\nZikir Durağı uygulamasından`;if(navigator.share)navigator.share({text:m}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(m).then(()=>toast("Özet kopyalandı."))}
+const hfTem=()=>{HT.sec={};HT.hata=0;HT.not=""};
+function hfKay(p){const D=hfDers(p),g=HT.g||today(),z={},d={t:"d",c:D.j,h:[],s:[],v:[],k:HT.hata,n:HT.not.trim()};let j=0;
+  for(const x of[...D.ham,...D.has]){const q=HT.sec[x];if(q==null)continue;j++;const e=p.pg[x],ham=D.ham.includes(x);z[x]=e?e.slice():0;
+    if(ham&&q===0){d.v.push(x);continue}if(q===0)d.v.push(x);else(ham?d.h:d.s).push(x);
+    const l=ham?0:q===2?Math.min(5,e[1]+1):q===1?e[1]:0,t=parse(g);t.setDate(t.getDate()+EZG[l]);p.pg[x]=[q===2?2:1,l,ds(t)]}
+  if(!j)return;let hc=p.hc||0;if(D.bit)p.hc=hc+1;hfGun(p,g).push(d);p.geri={g,z,hc};for(const k of Object.keys(p.gun).sort().slice(0,-500))delete p.gun[k];
+  const bt=(HT.ek=0,!D.bit)&&Object.keys(p.pg).length>=604;hfTem();save();toast(bt?"Maşallah! "+p.ad+" Kur'an'ın tamamını ezberledi. Allah daim etsin.":"Ders kaydedildi. Allah kabul etsin.")}
+document.addEventListener("submit",e=>{if(e.target.id!=="hfF")return;e.preventDefault();const f=HT.f,ad=$("hfA").value.trim();if(!ad)return;hfAl();let p=f.id&&hfK(f.id);
+  if(p)Object.assign(p,{ad,t:f.t,u:f.u,n:f.n});else{p={id:Date.now().toString(36),ad,t:f.t,u:f.u,n:f.n,hc:0,pg:{},ez:{},su:(f.t==="h"?HFHZ:HFSU).slice(),du:[],gun:{},geri:null};if(f.t==="h"){const O=hfSira(f.u),k=f.u==="d"?(f.r>=20?604:f.r*30+f.m):f.r;const t=new Date();O.slice(0,k).forEach((x,i)=>{const y=new Date(t);y.setDate(y.getDate()+1+i%14);p.pg[x]=[2,2,ds(y)]})}S.hf.push(p)}
+  HT.k=p.id;HT.f=null;HT.g="";HT.cz=0;HT.ek=0;hfTem();save();renderQHome();scrollTo(0,0)});
+function hfAl(){const f=HT.f,n=(i,m)=>$(i)?Math.max(0,Math.min(m,+$(i).value|0)):0;f.ad=$("hfA").value;if($("hfU"))f.u=$("hfU").value;if($("hfN"))f.n=+$("hfN").value;f.r=n("hfR",f.u==="d"?20:604);f.m=n("hfM",29)}
+$("qCont").addEventListener("change",e=>{if(qSegV!=="y")return;const i=e.target.id,p=hfK(HT.k);if(i==="hfU"){hfAl();f0()}else if(i==="hfG"){HT.g=e.target.value===today()?"":e.target.value;HT.sec={};HT.ek=0;renderQHome()}else if(i==="hfEk"&&e.target.value&&p){p.su.push(+e.target.value);save();renderQHome()}function f0(){renderQHome()}});
+$("qCont").addEventListener("input",e=>{if(e.target.id==="hfT")HT.not=e.target.value});
+function hfEzAc(p,s){S.hk=p.id;save();EZ.s=s;EZ.a=1;const n=QI.sure[s-1][3];for(let i=1;i<=n;i++)if(!p.ez[s+":"+i]){EZ.a=i;break}EZ.rev=null;qSeg("z");scrollTo(0,0)}
+$("qCont").addEventListener("click",e=>{const hk=e.target.closest("[data-hk]");if(hk){S.hk=hk.dataset.hk;EZ.rev=null;save();qStop();renderQHome();return}
+  if(qSegV!=="y")return;const q=s=>e.target.closest("["+s+"]"),go=()=>{const y=scrollY;save();renderQHome().then(()=>scrollTo(0,y))},p=hfK(HT.k);let b;
+  if(b=q("data-hfk")){HT.k=b.dataset.hfk;HT.g="";HT.cz=0;HT.ek=0;HT.hep=0;hfTem();renderQHome();scrollTo(0,0);return}
+  if(b=q("data-hft")){hfAl();HT.f.t=b.dataset.hft;renderQHome();return}
+  if(b=q("data-hf")){const x=b.dataset.hf;
+    if(x==="yeni"){HT.f={id:"",ad:"",t:"h",u:"d",n:1,r:0,m:0};renderQHome().then(()=>$("hfA").focus())}
+    else if(x==="vaz"){HT.f=null;renderQHome()}else if(x==="geri"){HT.k="";renderQHome();scrollTo(0,0)}
+    else if(x==="ayar"){HT.f={id:p.id,ad:p.ad,t:p.t,u:p.u,n:p.n,r:0,m:0};renderQHome();scrollTo(0,0)}
+    else if(x==="sil"){const k=hfK(HT.f.id);ask(`"${k.ad}" ve bütün ders kayıtları silinsin mi? Bu geri alınamaz.`,()=>{S.hf=S.hf.filter(y=>y!==k);if(S.hk===k.id)S.hk="";HT.f=null;HT.k="";save();renderQHome()})}
+    else if(x==="hepsi"){for(const y of hfDers(p).has)if(HT.sec[y]==null)HT.sec[y]=2;go()}
+    else if(x==="ek"){HT.ek=1;go()}else if(x==="kaydet"){hfKay(p);renderQHome().then(()=>scrollTo(0,0))}
+    else if(x==="geriAl"){const G=p.geri;ask("Son kaydedilen ders geri alınsın mı?",()=>{for(const k in G.z)if(G.z[k])p.pg[k]=G.z[k];else delete p.pg[k];p.hc=G.hc;const L=p.gun[G.g]||[];for(let i=L.length-1;i>=0;i--)if(L[i].t==="d"){L.splice(i,1);break}if(!L.length)delete p.gun[G.g];p.geri=null;go()})}
+    else if(x==="tekrar"){S.hk=p.id;save();EZ.rev=ezDue();EZ.open=false;qSeg("z");scrollTo(0,0)}
+    else if(x==="czT"||x==="czB"){const T=x==="czT",is=()=>{for(const y of hfSay(HT.cz))if(!T)delete p.pg[y];else if(!p.pg[y])p.pg[y]=[2,2,ezPlus(1+y%14)];p.geri=null;go()};T?is():ask(HT.cz+". cüzün bütün işaretleri kaldırılsın mı?",is)}
+    else if(x==="hep"){HT.hep=!HT.hep;go()}else if(x==="paylas")hfPay(p);return}
+  if(!p)return;
+  if(b=q("data-hfo")){sdYa(+b.dataset.hfo);return}
+  if(b=q("data-hfp")){const[a,v]=b.dataset.hfp.split(":").map(Number);if(HT.sec[a]===v)delete HT.sec[a];else HT.sec[a]=v;go();return}
+  if(b=q("data-hfe")){HT.hata=Math.max(0,Math.min(99,HT.hata+ +b.dataset.hfe));$("hfE").textContent=HT.hata;return}
+  if(b=q("data-hfz")){p.pg[b.dataset.hfz][0]=2;go();return}
+  if(b=q("data-hfc")){HT.cz=HT.cz===+b.dataset.hfc?0:+b.dataset.hfc;go();return}
+  if(b=q("data-hfq")){const k=b.dataset.hfq,v=p.pg[k];if(!v)p.pg[k]=[2,0,ezPlus(1)];else if(v[0]===2)v[0]=1;else delete p.pg[k];p.geri=null;go();return}
+  if(b=q("data-hfs")){hfEzAc(p,+b.dataset.hfs);return}
+  if(b=q("data-hfx")){const s=+b.dataset.hfx;p.su=p.su.filter(y=>y!==s);go();return}
+  if(b=q("data-hfd")){const i=+b.dataset.hfd,v=p.du.includes(i);p.du=v?p.du.filter(y=>y!==i):[...p.du,i];hfIs(p,HFD[i],!v);go();return}
+  if(b=q("data-hfb")){const s=+b.dataset.hfb,[k,n]=hfSuD(p,s),T=k===n,is=()=>{for(let i=1;i<=n;i++)if(T)delete p.ez[s+":"+i];else if(!p.ez[s+":"+i])p.ez[s+":"+i]={l:0,d:ezPlus(1)};hfIs(p,qName(s),!T);go()};T?ask(qName(s)+" ezberden çıkarılsın mı?",is):is();return}
+});
+function hfIs(p,a,v){const L=hfGun(p,today());let x=L.find(y=>y.t==="s");if(!x)L.push(x={t:"s",a:[]});x.a=x.a.filter(y=>y!==a);if(v)x.a.push(a);if(!x.a.length)L.splice(L.indexOf(x),1);if(!L.length)delete p.gun[today()]}
+/* Ana Sayfa: kişilerin bugünkü durumu */
+function hfAna(){const c=$("hfAna");if(!c)return;c.hidden=!S.hf.length;if(!S.hf.length)return;const h=`<div class="top"><h3 style="margin:0">Ezber takibi</h3><button class="lnk" data-hfa="">Aç ›</button></div>${S.hf.slice(0,6).map(p=>`<button data-hfa="${p.id}"><b>${esc(p.ad)}</b><span>${hfSon(p)}</span></button>`).join("")}`;if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hfa]");if(!b)return;HT.k=b.dataset.hfa;HT.f=null;HT.g="";HT.cz=0;HT.ek=0;hfTem();location.hash="kuran";setTimeout(()=>{qSeg("y");scrollTo(0,0)},30)});
+addEventListener("hashchange",hfAna);document.addEventListener("visibilitychange",hfAna);hfAna();
+const hasData=()=>!!(S.hf.length||S.log.length||S.virds.length||S.hatims.length||S.tevbe.length||S.ortak.length||(S.eb||[]).length||S.ebl||Object.keys(S.np).length||Object.keys(S.vd).length||Object.keys(S.ez).length||Object.keys(S.rd).length||S.goal||Object.values(S.debt).some(x=>x>0)||S.oruc.debt>0);
 /* uçtan uca kilit: rastgele anahtar (dk) kayıtları kilitler; dk hem şifreyle hem kurtarma koduyla sarılır */
 const b64=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 const kRaw=b=>crypto.subtle.importKey("raw",ub64(b),"AES-GCM",false,["encrypt","decrypt"]);
@@ -2817,7 +2953,7 @@ for(const e of document.querySelectorAll(".ay2,.hd:not(.ay2),.ayet")){if(e.close
 $("pyUy").onclick=()=>pyGon({text:"Zikir Durağı: namaz vakitleri, Kur'an, dua ve zikir. Ücretsiz, reklamsız.\n"+PYU});
 
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=87,acGun=today();let ynAt=0;
+const ZDV=88,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}
