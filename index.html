@@ -2456,7 +2456,7 @@ function sKart(){if(!NI)return;
 (async()=>{try{const r=await fetch("n/index.json");if(!r.ok)return;NI=new Set(await r.json())}catch(e){return}for(const r of SKOK())sKoy(r);sKart();let t=0;const g=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(sKart,60)});for(const i of["qCont","eList","duaList","bDua","bHadis","bKar","krL","nzB"]){const x=$(i);if(x)g.observe(x,{childList:true})}})();
 
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=75,acGun=today();let ynAt=0;
+const ZDV=76,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}

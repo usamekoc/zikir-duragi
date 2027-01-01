@@ -38,18 +38,20 @@ function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];
   const son=E.length-1;let sw=0,basladi=false;const ek=(w,a,m)=>{if(!atla[w]&&!R.some(r=>r.w===w&&r.m===m))R.push({w,a,m})};
   const ariz=x=>{const i=E.indexOf(x);return x.w===K-1&&E.slice(i+1).every(y=>tur(y.c)!=="h"&&tur(y.c)!=="m")};
   /* model beklenen sesi de olası görüyorsa uyarma */
-  const olas=(q,c)=>{if(!PM)return false;let a=duy.a||0,b=duy.b||1e9;for(let i=q-1;i>=0;i--)if(A[i][1]){a=A[i][1].t;break}for(let i=q+1;i<A.length;i++)if(A[i][1]){b=A[i][1].t+.04;break}if(A[q][1]&&b<A[q][1].t+.1)b=A[q][1].t+.1;return PM(c,a,b)>=SN};
+  let OV=0;const B_=c=>AD[c][0].toUpperCase()+AD[c].slice(1),yum=p=>OV>=.001||p<.75;/* azıcık da olsa beklenen ses varsa kesin hata deme: 222 hafız okuyuşunda yanlış uyarıyı üçte bire indirdi */
+  const olas=(q,c)=>{OV=0;if(!PM)return false;let a=duy.a||0,b=duy.b||1e9;for(let i=q-1;i>=0;i--)if(A[i][1]){a=A[i][1].t;break}for(let i=q+1;i<A.length;i++)if(A[i][1]){b=A[i][1].t+.04;break}if(A[q][1]&&b<A[q][1].t+.1)b=A[q][1].t+.1;OV=PM(c,a,b);return OV>=SN};
   /* art arda dört ve üstü fazla ses: geri dönüp tekrar okumuş, hata değil */
   const tek=new Set();for(let q=0;q<A.length;){if(A[q][0]){q++;continue}let z=q;while(z<A.length&&!A[z][0])z++;if(z-q>=4)for(let x=q;x<z;x++)tek.add(x);q=z}
   A.forEach(([e,d],q)=>{if(e){sw=e.w;basladi=true;if((!d||d.c!==e.c)&&olas(q,e.c))return;
-      if(!d){const t=tur(e.c);if(t==="m")ek(e.w,e.n>=2?2:1,"Uzatma yapılmadı, sesi "+(e.n>=4?"4":"2")+" ölçü uzat.");else if(t==="k")ek(e.w,1,"Kalkale eksik: durunca harfi hafifçe sıçrat.");else if(t==="h"){if(e.w<K)ek(e.w,2,AD[e.c][0].toUpperCase()+AD[e.c].slice(1)+" duyulmadı.")}else ek(e.w,2,(AD[e.c]||e.c)+" harfi duyulmadı.");return}
+      if(!d){const t=tur(e.c);if(t==="m")ek(e.w,e.n>=2?2:1,"Uzatma yapılmadı, sesi "+(e.n>=4?"4":"2")+" ölçü uzat.");else if(t==="k")ek(e.w,1,"Kalkale eksik: durunca harfi hafifçe sıçrat.");else if(t==="h"){if(e.w<K){if(yum(1)||e===E[0]||e===E[1])ek(e.w,1,B_(e.c)+" harekesini tam duyamadım.");else ek(e.w,2,B_(e.c)+" duyulmadı.")}}else if(AD[e.c]&&(yum(1)||e===E[0]))ek(e.w,1,B_(e.c)+" harfini tam duyamadım. Doğrusunu dinleyip karşılaştır.");else ek(e.w,2,(AD[e.c]||e.c)+" harfi duyulmadı.");return}
       if(e.c===d.c){const t=tur(e.c);if(t==="m"){if(ariz(e)){if(d.n<2)ek(e.w,1,"Sondaki uzatma kısa kaldı.")}else if(e.n<=3&&d.n<2)ek(e.w,1,"Uzatma kısa kaldı, 2 ölçü uzat.");else if(e.n>=4&&d.n<3)ek(e.w,1,"Bu med daha uzun okunur, yaklaşık 4 ölçü.");else if(e.n<=2&&d.n>=4)ek(e.w,1,"Uzatma fazla oldu, 2 ölçü yeter.")}
         else if(t==="s"){if(e.n>=3&&GUN.includes(e.c)&&d.n<2)ek(e.w,1,"Gunne kısa: sesi genizden tut.");else if(e.n===2&&d.n===1&&d.p>.6)ek(e.w,1,"Şedde: "+(AD[e.c]||"harf")+" harfini iki kere okur gibi bastır.")}return}
       if(d.p<.5)return;const a=tur(e.c),b=tur(d.c);
       if(e.c==="ں"&&(d.c==="ن"||d.c==="م"))ek(e.w,1,"İhfâ: nunu açık okuma, genizden gizleyerek oku.");else if(e.c==="۾"&&"نمں".includes(d.c))ek(e.w,1,"Nun burada mime döner ya da mim gizlenir, dudakları hafif kapatıp genizden tut.");
       else if(GUN.includes(e.c)&&GUN.includes(d.c)&&"ں۾".includes(d.c))ek(e.w,1,(AD[e.c]||"")+" açık okunur.");
-      else if(a==="h"&&b==="h")ek(e.w,2,AD[e.c][0].toUpperCase()+AD[e.c].slice(1)+" yerine "+AD[d.c]+" duyuldu.");else if(e.c==="و"&&"بف".includes(d.c)){if(d.p>=.6)ek(e.w,1,"Vavdan emin olamadım. Doğrusunu dinleyip karşılaştır.")}else if(d.p>=.6&&AD[e.c]&&AD[d.c])ek(e.w,2,AD[e.c]+" yerine "+AD[d.c]+" duyuldu.");else if(a==="m")ek(e.w,2,"Uzatma farklı duyuldu.")}
-    else if(basladi&&!tek.has(q)&&d.p>=.7&&A.slice(q+1).some(x=>x[0])){const t=tur(d.c);const o=A.slice(q+1).find(x=>x[0])[0],w=t==="m"||t==="h"?sw:o.w;if(t==="m"&&d.n>=2)ek(w,2,"Burada uzatma yok, kısa oku.");else if(t==="s")ek(w,2,"Fazladan "+(AD[d.c]||"bir")+" sesi duyuldu.")}});
+      else if(AD[e.c]&&AD[d.c]&&a===b&&yum(d.p)&&!(e.c==="و"&&"بف".includes(d.c))){if(d.p>=.6)ek(e.w,1,B_(e.c)+" ile "+AD[d.c]+" arasında kaldım. Doğrusunu dinleyip karşılaştır.")}
+      else if(a==="h"&&b==="h")ek(e.w,2,B_(e.c)+" yerine "+AD[d.c]+" duyuldu.");else if(e.c==="و"&&"بف".includes(d.c)){if(d.p>=.6)ek(e.w,1,"Vavdan emin olamadım. Doğrusunu dinleyip karşılaştır.")}else if(d.p>=.6&&AD[e.c]&&AD[d.c])ek(e.w,2,AD[e.c]+" yerine "+AD[d.c]+" duyuldu.");else if(a==="m")ek(e.w,2,"Uzatma farklı duyuldu.")}
+    else if(basladi&&!tek.has(q)&&d.p>=.7&&A.slice(q+1).some(x=>x[0])){const t=tur(d.c);const o=A.slice(q+1).find(x=>x[0])[0],w=t==="m"||t==="h"?sw:o.w;if(t==="m"&&d.n>=2)ek(w,1,"Burada ses uzadı gibi geldi. Doğrusunu dinleyip karşılaştır.");else if(t==="s")ek(w,d.p>=.98?2:1,"Fazladan "+(AD[d.c]||"bir")+(d.p>=.98?" sesi duyuldu.":" sesi duyar gibi oldum."))}});
   R.sort((x,y)=>x.w-y.w||y.a-x.a);return{ort,R,bos:false}}
 /* ---- peş peşe ayetler: kaç ayet okunduğunu bul, sesi ayetlere böl ----
    beks: ayetlerin beklenen okunuşu, vasl: ayet hemze-i vasılla başlıyor mu */
