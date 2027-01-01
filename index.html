@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zikir Durağı</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f4c5c">
+<meta name="theme-color" content="#0b3a4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -47,15 +47,15 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 <body>
 
 <style>
-.hero{background:var(--pri);color:var(--priInk);padding:calc(24px + env(safe-area-inset-top)) 0 0}
-.hero h1{font-size:clamp(32px,7vw,46px)}
-.sync{font-size:13px;opacity:.75;margin:4px 0 16px}
+.hero{background:linear-gradient(135deg,#0b3a4a,#0f5a68 60%,#14726f);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 0}
+.hero h1{font-size:clamp(25px,6vw,34px)}
+.sync{font-size:13px;opacity:.8;margin:2px 0 10px}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-bottom:12px}
 @media(min-width:760px){.tabs{grid-template-columns:repeat(10,minmax(0,1fr))}}
 @font-face{font-family:Zarif;font-style:italic;font-weight:500;src:url(q/zarif-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Zarif;font-style:italic;font-weight:500;src:url(q/zarif-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
 @font-face{font-family:Hafs;src:url(q/hafs.ttf) format("truetype");font-display:swap}
-.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 2px;font-size:13.5px;line-height:1.2;border-radius:12px;color:var(--priInk);text-decoration:none;font-weight:600;background:rgba(255,255,255,.1)}
+.tabs a{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 2px;font-size:13.5px;line-height:1.2;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.12)}
 .tabs a.on{background:var(--bg);color:var(--ink)}
 </style>
 <header class="hero"><div class="wrap">
@@ -207,11 +207,26 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .vkDy button{border-radius:12px;padding:6px 12px;line-height:1.25;font-size:14px}.vkDy button small{display:block;font-weight:400;font-size:13px}
 .vkList div em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px;white-space:nowrap}
 .small{font-size:13px;color:var(--mut);margin-top:12px}
+.vkTop{align-items:center}.vkLoc b{font-size:20px}
+.gok{position:relative;overflow:hidden;margin:12px 0;border-radius:26px;color:#fff;padding:18px 16px 14px;box-shadow:0 14px 34px rgba(8,30,40,.28);isolation:isolate}
+.gok.g0{background:linear-gradient(165deg,#18264f,#5d3f68 62%,#a5573f)}.gok.g1{background:linear-gradient(165deg,#0b5876,#157a8c 60%,#2b7f6e)}.gok.g2{background:linear-gradient(165deg,#0a4f78,#0f759a)}.gok.g3{background:linear-gradient(165deg,#0f5470,#3f6a62 60%,#8a6426)}.gok.g4{background:linear-gradient(165deg,#2f1f4f,#7e3650 60%,#b0532f)}.gok.g5{background:linear-gradient(165deg,#070d26,#16264f 70%,#233a66)}
+.gok.g5::before,.gok.g0::before{content:"";position:absolute;inset:0 0 45% 0;z-index:-1;opacity:.75;background:radial-gradient(1.4px 1.4px at 12% 30%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#fff,transparent),radial-gradient(1.6px 1.6px at 46% 18%,#fff,transparent),radial-gradient(1px 1px at 63% 48%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 24%,#fff,transparent),radial-gradient(1px 1px at 91% 58%,#fff,transparent)}
+.gok .ust{display:flex;justify-content:space-between;gap:10px;font-size:15px}.gok .ust span:last-child{text-align:end}
+.gok .kl{text-align:center;margin:16px 0 0;font-size:16px}.gok .say{text-align:center;font:700 clamp(50px,16vw,76px)/1.05 ui-rounded,"SF Pro Rounded",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.gok .say i{font-style:normal;opacity:.55;margin:0 .03em;position:relative;top:-.06em}
+.gok .cb{height:6px;border-radius:9px;background:rgba(255,255,255,.22);margin:12px 4px 16px;overflow:hidden}.gok .cb b{display:block;height:100%;border-radius:9px;background:#fff}
+.gok .vs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:rgba(0,0,0,.2);border-radius:18px;padding:5px}.gok .vs div{text-align:center;border-radius:14px;padding:8px 0}.gok .vs span{display:block;font-size:13px}.gok .vs b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.gok .vs em{display:block;font-style:normal;font-size:12px;white-space:nowrap}.gok .vs .now{background:#fff;color:#0b2f3d}
+.hiz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.hiz button{display:grid;justify-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 2px 10px;font-size:14px;color:var(--ink)}.hiz svg{width:28px;height:28px;fill:none;stroke:var(--pri);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hiz button.on{background:var(--pri);color:var(--priInk)}.hiz button.on svg{stroke:var(--priInk)}
+.vk .c{border-radius:20px}
+.krB{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 10px}.krB h2{font-size:24px}.krN{display:flex}.krN button{min-height:44px;min-width:24px;padding:0;background:none;display:grid;place-items:center}.krN button::before{content:"";width:8px;height:8px;border-radius:9px;background:var(--mut);opacity:.4;transition:.2s}.krN button.on::before{width:22px;opacity:1;background:var(--pri)}
+.krs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 14px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.krs::-webkit-scrollbar{display:none}
+.kr{flex:0 0 88%;max-width:420px;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:16px 16px 18px;background:linear-gradient(180deg,color-mix(in oklab,var(--k) 20%,var(--card)),var(--card) 62%);border-color:color-mix(in oklab,var(--k) 32%,var(--line))}
+.kr h3{font-size:20px;margin:0 0 8px}.krI{max-height:372px;overflow:hidden;position:relative}.krI.uz::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--card));pointer-events:none}.kr.acik .krI{max-height:none}.kr.acik .krI.uz::after{display:none}.krD{width:100%;margin-top:8px;background:var(--track);color:var(--ink)}
+.kr .r a,.kr a{color:var(--pri)}
 </style>
 <main class="wrap vk" id="pT" hidden>
   <div class="vkTop">
     <div class="vkLoc" id="vkLoc"><b>Konum seçilmedi</b>İl ve ilçeni seç</div>
-    <button class="ghost" id="vkEdit" hidden>Düzenle</button>
+    <button class="ghost" id="vkEdit" hidden>Düzenle</button><button class="ghost" id="vkDg" hidden>Şehir değiştir</button>
   </div>
   <div class="vkCt" id="vkCt" role="group" aria-label="Şehirler"></div>
   <div id="vkBody"></div>
@@ -222,7 +237,6 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
     <div class="acts" style="margin-top:0"><button class="p" id="vkSave" disabled>Kaydet</button><button class="ghost" id="vkCancel">Vazgeç</button></div>
     <p class="small" id="vkMsg"></p>
   </div>
-  <p class="small">Vakitler Diyanet İşleri Başkanlığı'nın aylık vakit tablosundan alınır (ezanvakti.emushaf.net üzerinden). İnternet varken bir ay ilerisi kaydedilir; sonra internetsiz de görünür. Hava durumu: <a href="https://open-meteo.com/">Open-Meteo.com</a> tahminidir (CC BY 4.0).</p>
 
   <style>
   .bk{margin-top:16px}
@@ -236,14 +250,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   .duaC .m{font-size:16px;margin:6px 0}
   .duaC .r{font-size:13px;color:var(--mut)}
   </style>
-  <section class="c bk" hidden><h3>Bugünkü namazlarım</h3><div class="np5" id="bNp"></div><p class="small" style="margin-top:8px">Kıldığın vakte dokun. Geçmiş günleri Namaz sekmesindeki takvimden işaretleyebilirsin.</p></section>
-  <section class="c bk" id="bQ"></section>
-  <section class="c bk" id="bBk" hidden></section>
-  <section class="c bk" id="bEv" hidden></section>
-  <section class="c bk duaC" id="bDua"></section>
-  <section class="c bk duaC" id="bEsma"></section>
-  <section class="c bk" id="bHadis"></section>
-  <section class="c bk" id="bKar" hidden></section>
+  <div class="hiz" id="hiz"><button data-hiz="kb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Kıble</button><button data-hiz="zk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18.5" cy="14.5" r="2"/><circle cx="6" cy="8" r="2"/><circle cx="5.5" cy="14.5" r="2"/><circle cx="12" cy="18" r="2"/><path d="M12 20v3"/></svg>Zikir çek</button><button data-hiz="nz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11c0-4 8-4 8-8 0 4 8 4 8 8v10zM10 21v-5a2 2 0 014 0v5"/></svg>Namaz kıl</button><button data-hiz="ua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>Uyarı</button></div>
   <style>
   .kb{margin-top:16px}
   .dial{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:12px auto;border-radius:50%;background:var(--card);border:2px solid var(--line);box-shadow:inset 0 0 0 10px var(--track)}
@@ -257,12 +264,12 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
   .ua input[type=number]{max-width:110px}
   .toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:30;background:var(--acc);color:#fff;border-radius:14px;padding:14px 16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   </style>
-  <section class="c kb" id="kbBox"><h3>Kıble pusulası</h3><p class="small" style="margin:0">Telefonunu yere paralel tut. Yeşil ok Kâbe yönünü gösterir.</p>
+  <section class="c kb" id="kbBox" hidden><h3>Kıble pusulası</h3><p class="small" style="margin:0">Telefonunu yere paralel tut. Yeşil ok Kâbe yönünü gösterir.</p>
     <div class="dial"><div class="me"></div><div class="rose" id="kbRose"><span>K</span><div class="kaaba" id="kbArrow" hidden></div></div></div>
     <p style="text-align:center;margin:0" id="kbInfo">Başlatmak için dokun.</p>
     <div class="acts" style="justify-content:center"><button class="p" id="kbStart">Pusulayı başlat</button></div>
   </section>
-  <section class="c kb"><h3>Vakit uyarısı</h3>
+  <section class="c kb" id="uaBox" hidden><h3>Vakit uyarısı</h3>
     <div class="ua">
       <div class="row"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)">Vakitten <input type="number" id="uaMin" min="0" max="120" inputmode="numeric"> dakika önce uyar</label></div>
       <label class="chk"><input type="checkbox" id="uaOn"> <span id="uaL">Uygulama açıkken bildirim ve ses ver</span></label>
@@ -270,6 +277,19 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
       <p class="small" id="uaMsg" style="margin:0">Uygulama kapalıyken de uyarı almak için "Telefonun takvimine ekle" de: vakitler alarmlarıyla birlikte telefonunun takvimine eklenir. Konum değişince yeniden ekle.</p>
     </div>
   </section>
+  <section class="c bk" hidden><h3>Bugünkü namazlarım</h3><div class="np5" id="bNp"></div><p class="small" style="margin-top:8px">Kıldığın vakte dokun. Geçmiş günleri Namaz sekmesindeki takvimden işaretleyebilirsin.</p></section>
+  <section class="c bk" id="bQ"></section>
+  <section class="c bk" id="bEv" hidden></section>
+  <div class="krB"><h2>Bugün için</h2><div class="krN" id="krN" aria-label="Kartlar"></div></div>
+  <div class="krs" id="krs" role="group" aria-label="Günün duası, esması ve hadisi; yana kaydır">
+    <section class="c kr duaC" id="bDua" data-ad="Ayetten dua" style="--k:#1f8a8a"></section>
+    <section class="c kr duaC" id="bDua2" data-ad="Hadisten dua" style="--k:#3b6fc4"></section>
+    <section class="c kr duaC" id="bEsma" data-ad="Günün esması" style="--k:#b9862b"></section>
+    <section class="c kr" id="bHadis" data-ad="Günün hadisi" style="--k:#7a57b8"></section>
+    <section class="c kr" id="bKar" data-ad="Müminler kardeştir" style="--k:#c8553d" hidden></section>
+  </div>
+  <section class="c bk" id="bBk" hidden></section>
+  <p class="small">Vakitler Diyanet İşleri Başkanlığı'nın aylık vakit tablosundan alınır (ezanvakti.emushaf.net üzerinden). İnternet varken bir ay ilerisi kaydedilir; sonra internetsiz de görünür. Hava durumu: <a href="https://open-meteo.com/">Open-Meteo.com</a> tahminidir (CC BY 4.0).</p>
 
 </main>
 
@@ -860,7 +880,7 @@ async function flush(){
 function addLog(txt){S.log.unshift({t:Date.now(),x:txt});S.log=S.log.slice(0,40)}
 
 /* ---- sekmeler ---- */
-function route(){const jm=location.hash.match(/^#hatim-([a-z0-9]{4,12})$/);if(jm){ohJoin(jm[1]);location.replace("#kuran");return}const m={"#ana":"T","#bugun":"T","#vakit":"T","#esma":"E","#tevbe":"B","#ramazan":"A","#ucaylar":"A","#namaz":"N","#kaza":"N","#kuran":"Q","#oruc":"O","#vird":"V","#kitap":"S","#tasavvuf":"S","#hesap":"H"},p=m[location.hash]||"T";for(const[k,id]of[["T","pT"],["E","pE"],["B","pB"],["A","pA"],["N","pN"],["Q","pQ"],["O","pO"],["V","pV"],["S","pS"],["H","pK2"]])$(id).hidden=p!==k;for(const k of"TNQVEBAOSH")$("tab"+k).classList.toggle("on",p===k);if(p==="N"){if(location.hash==="#kaza")nSegV="k";nSeg(nSegV)}if(p!=="Q")$("wPop").hidden=true;if(p==="T"&&typeof bInfo==="function"){bInfo();renderBQ()}scrollTo(0,0)}
+function route(){const jm=location.hash.match(/^#hatim-([a-z0-9]{4,12})$/);if(jm){ohJoin(jm[1]);location.replace("#kuran");return}const m={"#ana":"T","#bugun":"T","#vakit":"T","#esma":"E","#tevbe":"B","#ramazan":"A","#ucaylar":"A","#namaz":"N","#kaza":"N","#kuran":"Q","#oruc":"O","#vird":"V","#kitap":"S","#tasavvuf":"S","#hesap":"H"},p=m[location.hash]||"T";for(const[k,id]of[["T","pT"],["E","pE"],["B","pB"],["A","pA"],["N","pN"],["Q","pQ"],["O","pO"],["V","pV"],["S","pS"],["H","pK2"]])$(id).hidden=p!==k;for(const k of"TNQVEBAOSH")$("tab"+k).classList.toggle("on",p===k);if(p==="N"){if(location.hash==="#kaza")nSegV="k";nSeg(nSegV)}if(p!=="Q")$("wPop").hidden=true;if(p==="T"&&typeof bInfo==="function"){krOlc();krNok();bInfo();renderBQ()}scrollTo(0,0)}
 addEventListener("hashchange",route);
 
 /* ---- kaza ---- */
@@ -1100,10 +1120,10 @@ async function fetchHava(){const L=S.loc;if(!L||hvBusy===L.ilce)return;if(!HV||H
     const N={ilce:L.ilce,at:Date.now(),t:u.time,s:u.temperature_2m,c:u.weather_code,y:u.precipitation_probability,g:u.is_day,gt:g.time,gc:g.weather_code,gx:g.temperature_2m_max,gn:g.temperature_2m_min,gy:g.precipitation_probability_max};lsS("zd-hava-"+L.ilce,N);if(S.loc&&S.loc.ilce===L.ilce){HV=N;renderT()}
   }catch(e){}finally{if(hvBusy===L.ilce)hvBusy=""}}
 /* ---- kayıtlı şehirler (en çok 5) ve canlı konum ---- */
-function vkSec(L,auto){const ay=S.loc&&S.loc.ilce===L.ilce;S.loc=locN(L);S.locAuto=!!auto;save();$("vkPick").hidden=true;vkErr="";vkDay=0;if(!ay||!VD||VD.ilce!==L.ilce)VD=lsG(VK+"-"+L.ilce);renderT();fetchVakit();fetchHava();uaPlan()}
+function vkSec(L,auto){vkAc=false;const ay=S.loc&&S.loc.ilce===L.ilce;S.loc=locN(L);S.locAuto=!!auto;save();$("vkPick").hidden=true;vkErr="";vkDay=0;if(!ay||!VD||VD.ilce!==L.ilce)VD=lsG(VK+"-"+L.ilce);renderT();fetchVakit();fetchHava();uaPlan()}
 function renderCt(){const L=S.loc,q=S.locs||[];if(!q.length)vkEd=false;
   $("vkCt").innerHTML=`<button data-ct="oto" class="${L&&S.locAuto?"on":""}">📍 ${S.locAuto&&L?esc(locAd(L)):"Canlı konum"}</button>`+q.map((x,i)=>vkEd?`<button data-ctx="${i}" class="del" aria-label="${esc(locAd(x))} sil">✕ ${esc(locAd(x))}</button>`:`<button data-ct="${i}" class="${L&&!S.locAuto&&L.ilce===x.ilce?"on":""}">${esc(locAd(x))}</button>`).join("")+(q.length<5&&!vkEd?`<button data-ct="ekle">＋ Şehir ekle</button>`:"");
-  $("vkEdit").hidden=!q.length;$("vkEdit").textContent=vkEd?"Bitti":"Düzenle"}
+  const go=!L||vkAc||vkEd;$("vkCt").hidden=!go&&q.length<2;$("vkEdit").hidden=!q.length||!go;$("vkEdit").textContent=vkEd?"Bitti":"Düzenle";$("vkDg").hidden=!L||vkEd;$("vkDg").textContent=vkAc?"Kapat":"Şehir değiştir"}
 $("vkEdit").addEventListener("click",()=>{vkEd=!vkEd;renderCt()});
 $("vkCt").addEventListener("click",e=>{let b;if(b=e.target.closest("[data-ctx]")){const x=S.locs.splice(+b.dataset.ctx,1)[0];save();if(x&&S.loc&&!S.locAuto&&S.loc.ilce===x.ilce&&S.locs.length){vkSec(S.locs[0]);return}renderCt();return}
   if(!(b=e.target.closest("[data-ct]")))return;const k=b.dataset.ct;if(k==="ekle"){openPick();return}if(k==="oto"){if(S.locL&&!S.locAuto){vkSec(S.locL,true);return}autoLoc(false);return}vkSec(S.locs[+k])});
@@ -1121,15 +1141,17 @@ function renderT(){
   let ni=mins.findIndex(m=>m>nm),nextRow=row,cur=ni<0?5:ni-1;
   if(ni<0){nextRow=dayRow(new Date(Date.now()+864e5))||row;ni=0}
   let left=toMin(nextRow[NAMES[ni][0]])-nm;if(left<=0)left+=1440;
-  const lt=Math.floor(left/60)?Math.floor(left/60)+" sa "+(left%60)+" dk":left+" dk";
+  
   const gd=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return d},D=[];for(let n=0;n<7;n++)if(dayRow(gd(n)))D.push(n);if(!D.includes(vkDay))vkDay=0;
   const sel=gd(vkDay),sr=dayRow(sel),iso=isoG(vkDay),hn=hvAt(isoG(0),String(now.getHours()).padStart(2,"0")+":00"),hg=hvGun(iso);
   const gAd=n=>n===0?"Bugün":n===1?"Yarın":gd(n).toLocaleDateString("tr-TR",{weekday:"short"})+" "+gd(n).getDate();
   const sx=$("vkBody").querySelector(".vkDy"),sl=sx?sx.scrollLeft:0;
-  $("vkBody").innerHTML=`<div class="vkNext"><div class="t">${NAMES[ni][1]} vaktine kalan</div><div class="n">${lt}</div><div class="t">${NAMES[ni][1]}: ${esc(nextRow[NAMES[ni][0]])}${hn?` · Şu an ${hn.e} ${hn.d}° ${hn.ad.toLocaleLowerCase("tr")}`:""}</div></div>
+  const hd=new Date(now);hd.setHours(0,toMin(nextRow[NAMES[ni][0]]),0,0);if(hd<=now)hd.setDate(hd.getDate()+1);vkHedef=+hd;const bas=mins[cur<0?5:cur]-(cur<0?1440:0),top=Math.max(1,nm+left-bas),yz=Math.max(0,Math.min(100,(nm-bas)/top*100)),gc=cur<0?5:cur;
+  $("vkBody").innerHTML=`<div class="gok g${gc}"><div class="ust"><span>${now.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}${row.Hicri?`<br>${esc(row.Hicri)}`:""}</span>${hn?`<span>${hn.e} ${hn.d}°<br>${hn.ad}</span>`:""}</div>
+  <p class="kl"><b>${NAMES[ni][1]}</b> vaktine kalan</p><div class="say" id="vkSay" role="timer" aria-live="off">${sayH(vkHedef-Date.now())}</div><div class="cb"><b style="width:${yz.toFixed(1)}%"></b></div>
+  <div class="vs">${NAMES.map(([k,n],i)=>{const w=hvAt(iso,sr[k]);return`<div class="${vkDay===0&&i===cur?"now":""}"><span>${n}</span><b>${esc(sr[k])}</b>${w?`<em title="${w.ad}">${w.e} ${w.d}°</em>`:""}</div>`}).join("")}</div></div>
   <div class="vkDy" role="group" aria-label="Günler">${D.map(n=>{const g=hvGun(isoG(n));return`<button data-vd="${n}" class="${n===vkDay?"on":""}">${gAd(n)}${g?`<small>${g.e} ${g.x}°</small>`:""}</button>`}).join("")}</div>
-  <p class="small" style="margin:10px 0 8px">${sel.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}${sr.Hicri?" · "+esc(sr.Hicri):""}${hg?`<br>${hg.e} ${hg.ad}, en yüksek ${hg.x}°, en düşük ${hg.n}°${hg.y>=20?`, yağış ihtimali %${hg.y}`:""}`:""}</p>
-  <div class="vkList">${NAMES.map(([k,n],i)=>{const w=hvAt(iso,sr[k]);return`<div class="${vkDay===0&&i===cur?"now":""}"><span>${n}</span><b>${esc(sr[k])}</b>${w?`<em title="${w.ad}">${w.e} ${w.d}°${w.y>=30?` 💧${w.y}`:""}</em>`:""}</div>`}).join("")}</div>
+  ${vkDay||hg?`<p class="small" style="margin:10px 0 0">${vkDay?`<b>${sel.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</b>${sr.Hicri?" · "+esc(sr.Hicri):""}${hg?"<br>":""}`:""}${hg?`${hg.e} ${hg.ad}, en yüksek ${hg.x}°, en düşük ${hg.n}°${hg.y>=20?`, yağış ihtimali %${hg.y}`:""}`:""}</p>`:""}
   ${VD.src==="hesap"?`<p class="small">Diyanet tablosuna ulaşılamadı; vakitler Diyanet yöntemiyle hesaplandı, birkaç dakika farklı olabilir.</p>`:""}`;
   const sy=$("vkBody").querySelector(".vkDy");if(sy)sy.scrollLeft=sl;
 }
@@ -1613,9 +1635,9 @@ async function loadEsma(){try{ESMA=await (await fetch("q/esma.json")).json()}cat
 const zName=t=>"Yâ "+t.replace(/^(el|er|es|eş|ez|et|ed|en)-/,"").replace(/^./,c=>c.toLocaleUpperCase("tr"));
 function esCard(x,i,top){return `<div class="c${top?" esTop":""}" data-esi="${i}"><div class="eh"><i>${i+1}</i><div class="ear">${esc(x[0])}</div></div><b>${esc(x[1])}${top?` <span class="badge" style="font-size:13px">· Günün esması</span>`:""}</b><p>${esc(x[2])}</p>${i?`<button class="lnk" data-ez="${i}">Zikirlerime ekle (${esc(zName(x[1]))})</button>`:""}</div>`}
 function renderEsma(){
-  if(!ESMA){$("bEsma").innerHTML=`<h3>Günün esması</h3><p class="small">Yüklenemedi; internete bağlanınca gelir.</p>`;return}
+  if(!ESMA){krKoy("bEsma",`<h3>Günün esması</h3><p class="small">Yüklenemedi; internete bağlanınca gelir.</p>`);return}
   const t=dayNo()%ESMA.length,x=ESMA[t];
-  $("bEsma").innerHTML=`<h3>Günün esması</h3><div class="ar" style="text-align:center;font-size:40px;color:var(--pri)">${esc(x[0])}</div><p style="text-align:center;font-weight:700;font-size:20px;margin:0">${esc(x[1])}</p><p class="m" style="text-align:center">${esc(x[2])}</p><p class="r" style="text-align:center"><a href="#esma">Esmâ-ül Hüsnâ'nın tamamı</a></p>`;
+  krKoy("bEsma",`<h3>Günün esması</h3><div class="ar" style="text-align:center;font-size:40px;color:var(--pri)">${esc(x[0])}</div><p style="text-align:center;font-weight:700;font-size:20px;margin:0">${esc(x[1])}</p><p class="m" style="text-align:center">${esc(x[2])}</p><p class="r" style="text-align:center"><a href="#esma">Esmâ-ül Hüsnâ'nın tamamı</a></p>`);
   const f=($("eFind").value||"").toLocaleLowerCase("tr");
   const list=ESMA.map((y,i)=>[y,i]).filter(([y])=>!f||(y[1]+" "+y[2]).toLocaleLowerCase("tr").includes(f));
   $("eList").innerHTML=(f?"":esCard(x,t,true))+list.filter(([,i])=>f||i!==t).map(([y,i])=>esCard(y,i)).join("");
@@ -1623,9 +1645,9 @@ function renderEsma(){
 $("eFind").addEventListener("input",renderEsma);
 $("eList").addEventListener("click",e=>{const b=e.target.closest("[data-ez]");if(!b)return;const x=ESMA[+b.dataset.ez],n=zName(x[1]);let v=S.virds.find(y=>y.name===n);if(!v){v={id:Date.now().toString(36),name:n,count:100};S.virds.push(v);addLog(n+" zikri eklendi");save()}curV=v.id;render();b.textContent="Zikirlere eklendi ✓"});
 function renderHadis(){
-  if(!GH){$("bHadis").innerHTML=`<h3>Günün hadisi</h3><p class="small">Yüklenemedi; internete bağlanınca gelir.</p>`;return}
+  if(!GH){krKoy("bHadis",`<h3>Günün hadisi</h3><p class="small">Yüklenemedi; internete bağlanınca gelir.</p>`);return}
   const x=GH[dayNo()%GH.length];
-  $("bHadis").innerHTML=`<h3>Günün hadisi</h3><p style="font-size:18px;margin:4px 0 8px">“${esc(x[0])}”</p><p class="r" style="font-size:13px;color:var(--mut);margin:0">${esc(x[1])}</p>`;
+  krKoy("bHadis",`<h3>Günün hadisi</h3><p style="font-size:18px;margin:4px 0 8px">“${esc(x[0])}”</p><p class="r" style="font-size:13px;color:var(--mut);margin:0">${esc(x[1])}</p>`);
 }
 function iyiToday(){const t=today();if(!S.iyi[t]){S.iyi[t]={i:(dayNo()*7)%IYI.length,d:0}}return S.iyi[t]}
 function renderIyi(){
@@ -2157,6 +2179,22 @@ function renderAcc(){const el=$("accB");if(!el)return;
     try{const j=await aReq(m,{email,password,returnSecureToken:true});await aEnter(j,j.email||email,password)}catch(e){if($("acM"))M(/^db|giris|sunucu/.test(e.message)?"Şu an bağlanılamadı. Biraz sonra Giriş yap ile tekrar dene.":e.message)}};
   $("acN").onclick=()=>run("signUp");$("acL").onclick=()=>run("signInWithPassword");
   $("acF").onclick=async()=>{const email=$("acE").value.trim();if(!email){M("Önce e-postanı yaz.");return}try{await aReq("sendOobCode",{requestType:"PASSWORD_RESET",email})}catch(e){if(e.code!=="EMAIL_NOT_FOUND"){M(e.message);return}}M("Bu e-postayla hesap varsa şifre yenileme bağlantısı gönderildi. Gereksiz posta klasörüne de bak. Yeni şifreyle girince kurtarma kodun istenebilir.")}}
+/* ---- ana ekran: kaydırmalı kartlar ve hızlı düğmeler ---- */
+function krKoy(id,h){const e=$(id);e.classList.remove("acik");e.innerHTML=`<div class="krI">${h}</div>`;krOlc()}
+function krOlc(){clearTimeout(krOlc.t);krOlc.t=setTimeout(()=>{if($("pT").hidden)return;for(const c of $("krs").children){const i=c.querySelector(".krI");if(!i||c.hidden||c.classList.contains("acik"))continue;const u=i.scrollHeight>i.clientHeight+6;i.classList.toggle("uz",u);let b=c.querySelector(".krD");if(u&&!b){b=document.createElement("button");b.className="krD";b.textContent="Devamını oku";c.append(b)}else if(!u&&b)b.remove()}},120)}
+const krG=()=>[...$("krs").children].filter(x=>!x.hidden);
+function krNok(){$("krN").innerHTML=krG().map((x,i)=>`<button data-krn="${i}" aria-label="${esc(x.dataset.ad)}"></button>`).join("");krSec()}
+function krSec(){const K=krG(),q=$("krs");if(!K.length)return;let n=0;const x=q.scrollLeft+K[0].offsetLeft;K.forEach((k,i)=>{if(Math.abs(k.offsetLeft-x)<Math.abs(K[n].offsetLeft-x))n=i});if(q.scrollLeft+q.clientWidth>=q.scrollWidth-4&&q.scrollLeft>0)n=K.length-1;[...$("krN").children].forEach((b,i)=>b.classList.toggle("on",i===n))}
+$("krs").addEventListener("scroll",()=>{cancelAnimationFrame(krSec.f);krSec.f=requestAnimationFrame(krSec)},{passive:true});
+$("krN").addEventListener("click",e=>{const b=e.target.closest("[data-krn]");if(!b)return;const K=krG();$("krs").scrollTo({left:K[+b.dataset.krn].offsetLeft-K[0].offsetLeft,behavior:"smooth"})});
+$("krs").addEventListener("click",e=>{const b=e.target.closest(".krD");if(!b)return;const a=b.closest(".kr").classList.toggle("acik");b.textContent=a?"Kısalt":"Devamını oku"});
+new MutationObserver(krOlc).observe($("krs"),{childList:true,subtree:true});addEventListener("resize",krOlc);
+function hizAc(id){const e=$(id),v=e.hidden;for(const[k,x]of[["kb","kbBox"],["ua","uaBox"]]){$(x).hidden=!(v&&x===id);document.querySelector(`[data-hiz="${k}"]`).classList.toggle("on",v&&x===id)}if(v)e.scrollIntoView({block:"nearest",behavior:"smooth"})}
+$("hiz").addEventListener("click",e=>{const b=e.target.closest("[data-hiz]");if(!b)return;const k=b.dataset.hiz;if(k==="kb")hizAc("kbBox");else if(k==="ua")hizAc("uaBox");else if(k==="zk")location.hash="vird";else{location.hash="namaz";setTimeout(()=>{nSeg("kl");scrollTo(0,0)},0)}});
+let vkHedef=0;/* sıradaki vaktin saati; saniye saniye geri sayar */
+const sayH=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),q=n=>String(n).padStart(2,"0");return q(Math.floor(t/3600))+"<i>:</i>"+q(Math.floor(t/60)%60)+"<i>:</i>"+q(t%60)};
+setInterval(()=>{if(document.hidden||$("pT").hidden||!vkHedef)return;const e=$("vkSay");if(!e)return;const k=vkHedef-Date.now();if(k<=0){vkHedef=0;renderT();return}e.innerHTML=sayH(k)},1000);
+let vkAc=false;$("vkDg").addEventListener("click",()=>{vkAc=!vkAc;renderCt()});
 /* ---- dua ---- */
 let DUA=null,HDUA=null,dSegV="a";
 async function loadDua(){try{DUA=await (await fetch("q/dua.json")).json()}catch(e){DUA=null}try{HDUA=await (await fetch("q/hadis.json")).json()}catch(e){HDUA=null}renderDua()}
@@ -2166,11 +2204,11 @@ const duaM=d=>S.qSet.src==="e"&&d.e?d.e:d.m;
 const duI=d=>d.o?"h"+HDUA.indexOf(d):"a"+DUA.indexOf(d);
 const duaHTML=(d,top,lab)=>`<div class="c" data-dui="${duI(d)}" style="margin-top:10px">${top?`<span class="badge">Günün duası${lab?" · "+lab:""}</span>`:""}<h3 style="font-size:18px;margin:4px 0 6px">${esc(d.n)}</h3><div class="ar">${esc(d.ar)}</div>${d.o?`<p class="m" style="font-style:italic">${esc(d.o)}</p>`:""}<p class="m">${esc(duaM(d))}</p><p class="r">${d.o?"Hadis · ":"Ayet · "}${esc(d.r)}</p></div>`;
 const pick=L=>L&&L.length?L[dayNo()%L.length]:null;
-function bDuaBlock(d,lab){return d?`<div data-dui="${duI(d)}" style="margin-top:10px"><span class="badge">${lab}</span><p style="font-weight:600;margin:4px 0">${esc(d.n)}</p><div class="ar">${esc(d.ar)}</div>${d.o?`<p class="m" style="font-style:italic">${esc(d.o)}</p>`:""}<p class="m">${esc(duaM(d))}</p><p class="r">${esc(d.r)}</p></div>`:""}
+function bDuaBlock(d,lab){return d?`<div data-dui="${duI(d)}">${lab?`<span class="badge">${lab}</span>`:""}<p style="font-weight:600;margin:4px 0">${esc(d.n)}</p><div class="ar">${esc(d.ar)}</div>${d.o?`<p class="m" style="font-style:italic">${esc(d.o)}</p>`:""}<p class="m">${esc(duaM(d))}</p><p class="r">${esc(d.r)}</p></div>`:""}
 function renderDua(){
-  if(!DUA&&!HDUA){$("bDua").innerHTML=`<h3>Günün duası</h3><p class="small">Dualar yüklenemedi; internete bağlanınca gelir.</p>`;$("duaList").innerHTML="";return}
+  if(!DUA&&!HDUA){krKoy("bDua",`<h3>Günün duası</h3><p class="small">Dualar yüklenemedi; internete bağlanınca gelir.</p>`);$("bDua2").hidden=true;krNok();$("duaList").innerHTML="";return}
   const a=pick(DUA),hd=pick(HDUA);
-  $("bDua").innerHTML=`<h3>Günün duası</h3>${bDuaBlock(a,"Ayetten")}${hd?`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0 4px">`+bDuaBlock(hd,"Hadisten"):""}<p class="r" style="margin-top:10px"><a href="#kitap" data-kit="du">Tüm dualar</a></p>`;
+  $("bDua").hidden=!a;$("bDua2").hidden=!hd;if(a)krKoy("bDua",`<h3>Ayetten bir dua</h3>${bDuaBlock(a)}<p class="r" style="margin:10px 0 0"><a href="#kitap" data-kit="du">Tüm dualar</a></p>`);if(hd)krKoy("bDua2",`<h3>Hadisten bir dua</h3>${bDuaBlock(hd)}<p class="r" style="margin:10px 0 0"><a href="#kitap" data-kit="du">Tüm dualar</a></p>`);krNok();
   const L=dSegV==="h"?HDUA:DUA,t=pick(L);
   $("duaList").innerHTML=L?duaHTML(t,true,dSegV==="h"?"Hadisten":"Ayetten")+L.filter(x=>x!==t).map(x=>duaHTML(x)).join(""):`<p class="small">Yüklenemedi.</p>`;
   $("dSrc").textContent=dSegV==="h"?"Hadis duaları Kütüb-i Sitte'deki rivayetlerden seçilmiştir; Türkçe anlamlar sadeleştirilmiştir. Kaynaklar her duanın altında yazılıdır.":"Arapça metin: Kur'an-ı Kerim (Hafs rivayeti). Meal: "+(S.qSet.src==="e"?"Elmalılı Hamdi Yazır (özgün).":"Dr. Ali Özek ve diğerleri (QuranEnc.com, sürüm 1.0.1).");
@@ -2386,7 +2424,7 @@ $("fvAra").addEventListener("click",()=>{const s=$("fvS").value.trim();if(s.leng
 $("fvSor").addEventListener("click",async()=>{const s=$("fvS").value.trim();if(s)try{await navigator.clipboard.writeText(s);toast("Sorun kopyalandı. Açılan sayfada giriş yapınca yapıştır.")}catch(e){}open("https://diyk.diyanet.gov.tr/sign-in?loginType=Citizen","_blank","noopener")});
 /* ---- kardeşlik köşesi ---- */
 let KAR=null;const karH=(x,g)=>`<p style="font-size:18px;margin:4px 0 8px;line-height:1.5">${x[0]==="a"?"":"“"}${esc(x[1])}${x[0]==="a"?"":"”"}</p><p class="r" style="font-size:14px;color:var(--mut);margin:0">${x[0]==="a"?"Ayet":"Hadis"} · ${esc(x[2])}</p>`;
-async function loadKar(){try{KAR=await(await fetch("q/kardes.json")).json()}catch(e){return}const i=dayNo()%KAR.length;$("bKar").hidden=false;$("bKar").innerHTML=`<h3>Müminler kardeştir</h3><div data-kri="${i}">${karH(KAR[i])}</div><p class="r" style="margin:10px 0 0"><a href="#kitap" data-kit="kr">Hepsini oku</a></p>`;$("krL").innerHTML=KAR.map((x,i)=>`<div class="c" style="margin-top:10px" data-kri="${i}">${karH(x)}</div>`).join("")}
+async function loadKar(){try{KAR=await(await fetch("q/kardes.json")).json()}catch(e){return}const i=dayNo()%KAR.length;$("bKar").hidden=false;krKoy("bKar",`<h3>Müminler kardeştir</h3><div data-kri="${i}">${karH(KAR[i])}</div><p class="r" style="margin:10px 0 0"><a href="#kitap" data-kit="kr">Hepsini oku</a></p>`);krNok();$("krL").innerHTML=KAR.map((x,i)=>`<div class="c" style="margin-top:10px" data-kri="${i}">${karH(x)}</div>`).join("")}
 loadKar();
 /* ---- merak kutusu: küçük sorular ---- */
 let SOR=null,srAc=false;const SRK={S:["Siyer","si"],T:["İslam tarihi",""],N:["Namaz","n"],K:["Kur'an","q"],P:["Peygamberler",""],G:["Genel bilgi",""]};
@@ -2449,14 +2487,14 @@ function sKart(){if(!NI)return;
   for(const c of document.querySelectorAll("[data-dui]:not([data-sb])")){c.dataset.sb=1;const h=c.dataset.dui[0]==="h",d=(h?HDUA:DUA)[+c.dataset.dui.slice(1)];if(!d)continue;const m=(h||S.qSet.src!=="e")&&nVar(tDua(d));const w=document.createElement("div");w.style.cssText="display:flex;gap:6px;flex-wrap:wrap";if(!h)w.append(sBtn("▶ Arapçasını dinle",()=>[{u:()=>dAr(d)}]));if(m)w.append(sBtn(h?"🔊 Anlamını dinle":"🔊 Mealini dinle",()=>[{u:nU(tDua(d))}]));if(w.children.length)c.append(w)}
   if(KAR)for(const c of document.querySelectorAll("[data-kri]:not([data-sb])")){c.dataset.sb=1;const t=sTmz(KAR[+c.dataset.kri][1]);if(nVar(t))c.append(sBtn("🔊 Dinle",()=>[{u:nU(t)}]))}
   const nb=$("nzB");if(nb&&NZ[nzG]&&!nb.querySelector(".sb")){const g=NZ[nzG],b0=sTmz(g[0]+" namazı. "+g[1]);if(g[2].every(x=>nVar(tNz(x)))){const s=[...nb.querySelectorAll(".nzs")],p=nb.querySelector("p.small");p.after(sBtn("🔊 Baştan sona anlat",()=>[...(nVar(b0)?[{u:nU(b0),el:p}]:[]),...g[2].map((x,i)=>({u:nU(tNz(x)),el:s[i]}))]))}}
-  const bh=$("bHadis");if(bh&&GH&&!bh.querySelector(".sb")){const x=GH[dayNo()%GH.length];if(nVar(tHad(x)))bh.append(sBtn("🔊 Dinle",()=>[{u:nU(tHad(x))}]))}
+  const bh=$("bHadis");if(bh&&GH&&!bh.querySelector(".sb")){const x=GH[dayNo()%GH.length];if(nVar(tHad(x)))(bh.querySelector(".krI")||bh).append(sBtn("🔊 Dinle",()=>[{u:nU(tHad(x))}]))}
   const q=$("qCont");if(q){const r=q.querySelector(".ebr");if(r)sKoy(r);const tc=q.querySelector(".tcv");if(tc&&!tc.dataset.sb){tc.dataset.sb=1;const L=[...tc.children].filter(x=>nVar(sOku(x)));if(L.length)tc.before(sBtn("🔊 Hepsini dinle",()=>L.map(x=>({u:nU(sOku(x)),el:x}))))}
     for(const c of q.querySelectorAll("[data-hrf]:not([data-sb])")){c.dataset.sb=1;const L=EBL[+c.dataset.hrf];if(nVar(tHarf(L)))c.append(sBtn("🔊 Anlat",()=>[{u:nU(tHarf(L))}]))}
     for(const c of q.querySelectorAll(".ldr:not([data-sb])")){c.dataset.sb=1;const hd=c.querySelector("h3"),p=c.querySelector("p");if(hd&&p&&nVar(sOku(p)))hd.after(sBtn("🔊 Dinle",()=>[{u:nU(sBas(hd))},{u:nU(sOku(p)),el:p}]))}}}
-(async()=>{try{const r=await fetch("n/index.json");if(!r.ok)return;NI=new Set(await r.json())}catch(e){return}for(const r of SKOK())sKoy(r);sKart();let t=0;const g=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(sKart,60)});for(const i of["qCont","eList","duaList","bDua","bHadis","bKar","krL","nzB"]){const x=$(i);if(x)g.observe(x,{childList:true})}})();
+(async()=>{try{const r=await fetch("n/index.json");if(!r.ok)return;NI=new Set(await r.json())}catch(e){return}for(const r of SKOK())sKoy(r);sKart();let t=0;const g=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(sKart,60)});for(const i of["qCont","eList","duaList","bDua","bDua2","bHadis","bKar","krL","nzB"]){const x=$(i);if(x)g.observe(x,{childList:true})}})();
 
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=76,acGun=today();let ynAt=0;
+const ZDV=77,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}
