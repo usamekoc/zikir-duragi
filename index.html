@@ -476,7 +476,7 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
 </style>
 <main class="wrap qk" id="pQ" hidden>
   <div id="qHome">
-    <div class="seg" id="qSeg" style="padding-top:0"><button data-q="s" class="on">Sureler</button><button data-q="j">Cüzler</button><button data-q="p">Sayfa</button><button data-q="h">Hatimlerim</button><button data-q="o">Ortak hatim</button><button data-q="z">Ezber</button><button data-q="y">Ezber takibi</button><button data-q="e">Elif-Ba</button><button data-q="t">Tecvid</button></div>
+    <div class="seg" id="qSeg" style="padding-top:0"><button data-q="s" class="on">Sureler</button><button data-q="j">Cüzler</button><button data-q="p">Sayfa</button><button data-q="h">Hatimlerim</button><button data-q="o">Ortak hatim</button><button data-q="z">Ezber</button><button data-q="y">Hafızlık</button><button data-q="e">Elif-Ba</button><button data-q="t">Tecvid</button></div>
     <div id="qCont"></div>
   </div>
   <div id="qRead" class="rd" hidden>
@@ -2426,11 +2426,11 @@ const hfSon=p=>{const G=Object.keys(p.gun).filter(g=>p.gun[g].length).sort(),g=G
 const hfVade=p=>Object.keys(p.ez).filter(k=>p.ez[k].d<=today()).length;
 async function renderHf(c){
   try{await qIndex()}catch(e){c.innerHTML=`<div class="c empty" style="margin-top:12px">Kur'an verisi yüklenemedi. İnternete bağlanıp tekrar dene.</div>`;return}
-  if(qSegV!=="y")return;const p=HT.k&&hfK(HT.k);
+  if(qSegV!=="y")return;if(!HT.k&&!HT.hr&&S.hf.length){const l=lsG("zd-hfk");HT.k=hfK(l)?l:S.hf.length===1?S.hf[0].id:""}const p=HT.k&&hfK(HT.k);if(p)lsS("zd-hfk",p.id);
   if(HT.f){c.innerHTML=hfForm();return}
-  if(!p){HT.k="";c.innerHTML=`<div class="c" style="margin-top:12px"><h3 style="margin:0 0 4px">Ezber takibi</h3><p style="margin:0">Çocuklarını ya da öğrencilerini isimleriyle ekle. Herkesin dersi, tekrarı ve geçmişi ayrı tutulur. Kendin için de ekleyebilirsin.</p><div class="acts"><button class="p" data-hf="yeni">+ Kişi ekle</button></div></div>
+  if(!p){HT.k="";c.innerHTML=`<div class="c" style="margin-top:12px"><h3 style="margin:0 0 4px">Hafızlık</h3><p style="margin:0">Çocuklarını ya da öğrencilerini isimleriyle ekle. Herkesin dersi, tekrarı ve geçmişi ayrı tutulur. Hafızlık yapmayıp yalnız sure ve dua ezberleyenleri, istersen kendini de ekleyebilirsin.</p><div class="acts"><button class="p" data-hf="yeni">+ Kişi ekle</button></div></div>
     <div class="htm">${S.hf.map(p=>{const o=hfOzet(p);return`<button class="c hfK" data-hfk="${p.id}"><span class="top"><b>${esc(p.ad)}</b><small>${p.t==="h"?"Hafızlık":"Sure ve dua"}</small></span><span class="pb"><i style="width:${o.y}%"></i></span><span>${o.a}</span><small>${hfSon(p)}</small></button>`}).join("")}</div>${hfBilgi()}`;return}
-  c.innerHTML=`<div class="acts" style="margin-top:12px;justify-content:space-between"><button class="ghost" data-hf="geri">‹ Herkes</button><button class="ghost" data-hf="ayar">Düzenle</button></div>${p.t==="h"?hfHafiz(p):""}${hfSure(p)}${hfGec(p)}${p.t==="h"?hfBilgi():""}`;
+  c.innerHTML=`<div class="acts" style="margin-top:12px;justify-content:space-between"><button class="ghost" data-hf="geri">‹ Herkes</button><button class="ghost" data-hf="ayar">Düzenle</button></div>${S.hf.length>1?`<div class="ezq" role="group" aria-label="Kişi seç">${S.hf.map(x=>`<button data-hfk="${x.id}" class="${x===p?"on":""}">${esc(x.ad)}</button>`).join("")}</div>`:""}${p.t==="h"?hfHafiz(p):""}${hfSure(p)}${hfGec(p)}${p.t==="h"?hfBilgi():""}`;
 }
 function hfForm(){const f=HT.f,e=!!f.id,h=f.t==="h";return`<form class="c" id="hfF" style="margin-top:12px"><h3 style="margin:0 0 8px">${e?"Düzenle":"Kişi ekle"}</h3>
   <label>Adı<input id="hfA" type="text" maxlength="30" autocomplete="off" value="${esc(f.ad)}" placeholder="Adını yaz" required></label>
@@ -2479,20 +2479,20 @@ function hfKay(p){const D=hfDers(p),g=HT.g||today(),z={},d={t:"d",c:D.j,h:[],s:[
   const bt=(HT.ek=0,!D.bit)&&Object.keys(p.pg).length>=604;hfTem();save();toast(bt?"Maşallah! "+p.ad+" Kur'an'ın tamamını ezberledi. Allah daim etsin.":"Ders kaydedildi. Allah kabul etsin.")}
 document.addEventListener("submit",e=>{if(e.target.id!=="hfF")return;e.preventDefault();const f=HT.f,ad=$("hfA").value.trim();if(!ad)return;hfAl();let p=f.id&&hfK(f.id);
   if(p)Object.assign(p,{ad,t:f.t,u:f.u,n:f.n});else{p={id:Date.now().toString(36),ad,t:f.t,u:f.u,n:f.n,hc:0,pg:{},ez:{},su:(f.t==="h"?HFHZ:HFSU).slice(),du:[],gun:{},geri:null};if(f.t==="h"){const O=hfSira(f.u),k=f.u==="d"?(f.r>=20?604:f.r*30+f.m):f.r;const t=new Date();O.slice(0,k).forEach((x,i)=>{const y=new Date(t);y.setDate(y.getDate()+1+i%14);p.pg[x]=[2,2,ds(y)]})}S.hf.push(p)}
-  HT.k=p.id;HT.f=null;HT.g="";HT.cz=0;HT.ek=0;hfTem();save();renderQHome();scrollTo(0,0)});
+  HT.k=p.id;HT.hr=0;HT.f=null;HT.g="";HT.cz=0;HT.ek=0;hfTem();save();renderQHome();scrollTo(0,0)});
 function hfAl(){const f=HT.f,n=(i,m)=>$(i)?Math.max(0,Math.min(m,+$(i).value|0)):0;f.ad=$("hfA").value;if($("hfU"))f.u=$("hfU").value;if($("hfN"))f.n=+$("hfN").value;f.r=n("hfR",f.u==="d"?20:604);f.m=n("hfM",29)}
 $("qCont").addEventListener("change",e=>{if(qSegV!=="y")return;const i=e.target.id,p=hfK(HT.k);if(i==="hfU"){hfAl();f0()}else if(i==="hfG"){HT.g=e.target.value===today()?"":e.target.value;HT.sec={};HT.ek=0;renderQHome()}else if(i==="hfEk"&&e.target.value&&p){p.su.push(+e.target.value);save();renderQHome()}function f0(){renderQHome()}});
 $("qCont").addEventListener("input",e=>{if(e.target.id==="hfT")HT.not=e.target.value});
 function hfEzAc(p,s){S.hk=p.id;save();EZ.s=s;EZ.a=1;const n=QI.sure[s-1][3];for(let i=1;i<=n;i++)if(!p.ez[s+":"+i]){EZ.a=i;break}EZ.rev=null;qSeg("z");scrollTo(0,0)}
 $("qCont").addEventListener("click",e=>{const hk=e.target.closest("[data-hk]");if(hk){S.hk=hk.dataset.hk;EZ.rev=null;save();qStop();renderQHome();return}
   if(qSegV!=="y")return;const q=s=>e.target.closest("["+s+"]"),go=()=>{const y=scrollY;save();renderQHome().then(()=>scrollTo(0,y))},p=hfK(HT.k);let b;
-  if(b=q("data-hfk")){HT.k=b.dataset.hfk;HT.g="";HT.cz=0;HT.ek=0;HT.hep=0;hfTem();renderQHome();scrollTo(0,0);return}
+  if(b=q("data-hfk")){HT.hr=0;HT.k=b.dataset.hfk;HT.g="";HT.cz=0;HT.ek=0;HT.hep=0;hfTem();renderQHome();scrollTo(0,0);return}
   if(b=q("data-hft")){hfAl();HT.f.t=b.dataset.hft;renderQHome();return}
   if(b=q("data-hf")){const x=b.dataset.hf;
     if(x==="yeni"){HT.f={id:"",ad:"",t:"h",u:"d",n:1,r:0,m:0};renderQHome().then(()=>$("hfA").focus())}
-    else if(x==="vaz"){HT.f=null;renderQHome()}else if(x==="geri"){HT.k="";renderQHome();scrollTo(0,0)}
+    else if(x==="vaz"){HT.f=null;renderQHome()}else if(x==="geri"){HT.k="";HT.hr=1;renderQHome();scrollTo(0,0)}
     else if(x==="ayar"){HT.f={id:p.id,ad:p.ad,t:p.t,u:p.u,n:p.n,r:0,m:0};renderQHome();scrollTo(0,0)}
-    else if(x==="sil"){const k=hfK(HT.f.id);ask(`"${k.ad}" ve bütün ders kayıtları silinsin mi? Bu geri alınamaz.`,()=>{S.hf=S.hf.filter(y=>y!==k);if(S.hk===k.id)S.hk="";HT.f=null;HT.k="";save();renderQHome()})}
+    else if(x==="sil"){const k=hfK(HT.f.id);ask(`"${k.ad}" ve bütün ders kayıtları silinsin mi? Bu geri alınamaz.`,()=>{S.hf=S.hf.filter(y=>y!==k);if(S.hk===k.id)S.hk="";HT.f=null;HT.k="";HT.hr=1;save();renderQHome()})}
     else if(x==="hepsi"){for(const y of hfDers(p).has)if(HT.sec[y]==null)HT.sec[y]=2;go()}
     else if(x==="ek"){HT.ek=1;go()}else if(x==="kaydet"){hfKay(p);renderQHome().then(()=>scrollTo(0,0))}
     else if(x==="geriAl"){const G=p.geri;ask("Son kaydedilen ders geri alınsın mı?",()=>{for(const k in G.z)if(G.z[k])p.pg[k]=G.z[k];else delete p.pg[k];p.hc=G.hc;const L=p.gun[G.g]||[];for(let i=L.length-1;i>=0;i--)if(L[i].t==="d"){L.splice(i,1);break}if(!L.length)delete p.gun[G.g];p.geri=null;go()})}
@@ -2513,8 +2513,8 @@ $("qCont").addEventListener("click",e=>{const hk=e.target.closest("[data-hk]");i
 });
 function hfIs(p,a,v){const L=hfGun(p,today());let x=L.find(y=>y.t==="s");if(!x)L.push(x={t:"s",a:[]});x.a=x.a.filter(y=>y!==a);if(v)x.a.push(a);if(!x.a.length)L.splice(L.indexOf(x),1);if(!L.length)delete p.gun[today()]}
 /* Ana Sayfa: kişilerin bugünkü durumu */
-function hfAna(){const c=$("hfAna");if(!c)return;c.hidden=!S.hf.length;if(!S.hf.length)return;const h=`<div class="top"><h3 style="margin:0">Ezber takibi</h3><button class="lnk" data-hfa="">Aç ›</button></div>${S.hf.slice(0,6).map(p=>`<button data-hfa="${p.id}"><b>${esc(p.ad)}</b><span>${hfSon(p)}</span></button>`).join("")}`;if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-hfa]");if(!b)return;HT.k=b.dataset.hfa;HT.f=null;HT.g="";HT.cz=0;HT.ek=0;hfTem();location.hash="kuran";setTimeout(()=>{qSeg("y");scrollTo(0,0)},30)});
+function hfAna(){const c=$("hfAna");if(!c)return;c.hidden=!S.hf.length;if(!S.hf.length)return;const h=`<div class="top"><h3 style="margin:0">Hafızlık</h3><button class="lnk" data-hfa="">Aç ›</button></div>${S.hf.slice(0,6).map(p=>`<button data-hfa="${p.id}"><b>${esc(p.ad)}</b><span>${hfSon(p)}</span></button>`).join("")}`;if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hfa]");if(!b)return;HT.k=b.dataset.hfa;HT.hr=!b.dataset.hfa;HT.f=null;HT.g="";HT.cz=0;HT.ek=0;hfTem();location.hash="kuran";setTimeout(()=>{qSeg("y");scrollTo(0,0)},30)});
 addEventListener("hashchange",hfAna);document.addEventListener("visibilitychange",hfAna);hfAna();
 const hasData=()=>!!(S.hf.length||S.log.length||S.virds.length||S.hatims.length||S.tevbe.length||S.ortak.length||(S.eb||[]).length||S.ebl||Object.keys(S.np).length||Object.keys(S.vd).length||Object.keys(S.ez).length||Object.keys(S.rd).length||S.goal||Object.values(S.debt).some(x=>x>0)||S.oruc.debt>0);
 /* uçtan uca kilit: rastgele anahtar (dk) kayıtları kilitler; dk hem şifreyle hem kurtarma koduyla sarılır */
@@ -2953,7 +2953,7 @@ for(const e of document.querySelectorAll(".ay2,.hd:not(.ay2),.ayet")){if(e.close
 $("pyUy").onclick=()=>pyGon({text:"Zikir Durağı: namaz vakitleri, Kur'an, dua ve zikir. Ücretsiz, reklamsız.\n"+PYU});
 
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=88,acGun=today();let ynAt=0;
+const ZDV=89,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}
