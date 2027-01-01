@@ -86,17 +86,6 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 .dayRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:4px}
 .dayRow button{background:var(--acc);color:#fff}
 </style>
-<main class="wrap" id="pK">
-  <div class="sum">
-    <div><div class="n" id="tRem">0</div><div class="l">kalan vakit</div></div>
-    <div class="stat"><b id="tDone">0</b>kılınan</div>
-    <div class="stat"><b id="tPct">0%</b>tamamlandı</div>
-    <div class="stat"><b id="tToday">0</b>bugün kılınan</div>
-  </div>
-  <div class="bar"><i id="tBar" style="width:0"></i></div>
-  <div class="dayRow"><span class="l" style="color:var(--mut)">Bir günün bütün vakitlerini kıldıysan:</span><button id="dayBtn">+1 tam gün kıldım</button></div>
-  <div class="grid" id="grid"></div>
-</main>
 
 <style>
 .vhead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;padding:22px 0 6px}
@@ -294,6 +283,38 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 
 <main class="wrap or" id="pN" hidden>
   <div class="seg" id="nSeg" style="padding-top:0"><button data-n="g" class="on">Günlük takip</button><button data-n="k">Kaza borcu</button><button data-n="kl">Kılınışı</button><button data-n="nf">Nafile namazlar</button><button data-n="ts">Tesbihat</button><button data-n="b">Bilgiler</button></div>
+<div id="pK" hidden>
+  <div class="sum">
+    <div><div class="n" id="tRem">0</div><div class="l">kalan vakit</div></div>
+    <div class="stat"><b id="tDone">0</b>kılınan</div>
+    <div class="stat"><b id="tPct">0%</b>tamamlandı</div>
+    <div class="stat"><b id="tToday">0</b>bugün kılınan</div>
+  </div>
+  <div class="bar"><i id="tBar" style="width:0"></i></div>
+  <div class="dayRow"><span class="l" style="color:var(--mut)">Bir günün bütün vakitlerini kıldıysan:</span><button id="dayBtn">+1 tam gün kıldım</button></div>
+  <div class="grid" id="grid"></div>
+  <details class="c hes" id="hesN"><summary><b>Namaz borcunu hesapla</b><span>Otomatik</span></summary>
+  <p class="d">Doğum tarihini gir; buluğ tarihini program bulur ve o günden bugüne kadarki günleri her vakit için borç sayar. Kılmış olduğun günleri biliyorsan düş.</p>
+  <div class="form">
+    <label>Doğum tarihi<input type="date" id="cBirth"></label>
+    <label>Cinsiyet<select id="cSex"><option value="e">Erkek</option><option value="k">Kadın</option></select></label>
+    <label>Buluğ yaşı (bilmiyorsan boş bırak: 15)<input type="number" id="cAge" min="9" max="15" inputmode="numeric" placeholder="15"></label>
+    <label>Düzenli kılmaya başladığın tarih (boşsa bugün)<input type="date" id="cTo"></label>
+    <label>Bu aralıkta kılınmış gün (yaklaşık)<input type="number" id="cPaid" min="0" inputmode="numeric" value="0"></label>
+    <label id="mensL" hidden>Aylık özel gün (kılınmaz)<input type="number" id="cMens" min="0" max="15" inputmode="numeric" value="0"></label>
+  </div>
+  <p class="d" style="margin-top:10px;font-size:14px">Buluğ yaşı, ilk buluğ alametinin görüldüğü yaştır. Hanefi mezhebine göre kızlarda 9, erkeklerde 12 yaştan önce olmaz; alamet görülmediyse 15 yaş esas alınır.</p>
+  <div class="calcOut" id="cOut">Tarihleri gir; her vakit için borç burada görünecek.</div>
+  <div class="acts"><button class="p" id="cApply">Borç olarak kaydet</button></div>
+  </details>
+  <details class="c hes"><summary><b>Borcu elle düzelt</b><span>Sayıyı biliyorsan yaz</span></summary>
+  <p class="d">Her vakit için toplam borcu yaz. Kıldıkların bundan düşülür.</p>
+  <div class="manual" id="manual"></div>
+  <div class="acts"><button class="p" id="mSave">Kaydet</button></div>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="sVitir"> Vitir vacibini de say</label>
+  <div class="acts"><button class="ghost" id="reset">Kaza kayıtlarını sıfırla</button></div>
+  </details>
+  </div>
 
   <div id="nK" hidden>
     <section class="c bk" id="nzB" data-ssz="1"></section>
@@ -599,6 +620,24 @@ body:not(.dnv) .okd{display:none!important}.aa{display:flex;flex-wrap:wrap;gap:6
   </div>
   <div class="bar"><i id="oBar" style="width:0"></i></div>
   <div class="c card" id="oCard"></div>
+  <details class="c hes" id="hesO"><summary><b>Oruç borcunu hesapla</b><span>Otomatik</span></summary>
+  <p class="d">Buluğa erdiğin günden oruca düzenli başladığın tarihe kadar geçen Ramazan günleri borç sayılır. Tuttuğun günleri düş.</p>
+  <div class="form">
+    <label>Doğum tarihi<input type="date" id="oBirth"></label>
+    <label>Cinsiyet<select id="oSex"><option value="e">Erkek</option><option value="k">Kadın</option></select></label>
+    <label>Buluğ yaşı (bilmiyorsan boş bırak: 15)<input type="number" id="oAge" min="9" max="15" inputmode="numeric" placeholder="15"></label>
+    <label>Düzenli tutmaya başladığın tarih (boşsa bugün)<input type="date" id="oTo"></label>
+    <label>Bu aralıkta tutulan Ramazan günü (yaklaşık)<input type="number" id="oPaid" min="0" inputmode="numeric" value="0"></label>
+    <label id="oMensL" hidden>Tuttuğun Ramazanlarda özel gün yüzünden tutamayıp kaza etmediğin gün<input type="number" id="oMens" min="0" inputmode="numeric" value="0"></label>
+  </div>
+  <div class="calcOut" id="oOut">Doğum tarihini gir; oruç borcu burada görünecek.</div>
+  <div class="acts"><button class="p" id="oApply">Oruç borcu olarak kaydet</button></div>
+  <p class="d" style="margin-top:12px;font-size:14px">Bu hesap sadece kaza orucunu sayar; bilerek bozulan orucun kefareti ayrıca gerekir. Ramazan günleri hicri takvime göre sayılır.</p>
+  </details>
+  <details class="c hes"><summary><b>Borcu elle düzelt</b><span>Sayıyı biliyorsan yaz</span></summary>
+  <p class="d">Toplam kaç gün oruç borcun olduğunu yaz. Tuttukların bundan düşülür.</p>
+  <div class="acts" style="margin-top:0"><input type="number" id="oManual" min="0" inputmode="numeric" aria-label="Oruç borcu, gün" style="max-width:160px"><button class="p" id="oMSave">Kaydet</button></div>
+  </details>
   <div class="info">Kaza orucu Ramazan dışında herhangi bir günde tutulabilir. Ramazan Bayramı'nın ilk günü ve Kurban Bayramı'nın dört günü oruç tutulmaz.</div>
   </div>
   <div id="oG" hidden>
@@ -738,66 +777,29 @@ label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 .dlg .box p{margin:0 0 14px}
 </style>
 <div class="wrap" id="pK2">
-<style>.seg{display:flex;flex-wrap:wrap;gap:6px;padding-top:18px}.seg button{min-height:42px;border-radius:99px;background:var(--track);color:var(--ink);font-weight:600}.seg button.on{background:var(--pri);color:var(--priInk)}</style>
-<div class="seg" id="hSeg"><button data-h="n" class="on">Namaz hesapla</button><button data-h="o">Oruç hesapla</button><button data-h="u">Üyelik</button><button data-h="a">Ayarlar ve yedek</button></div>
-<section class="s" id="calc" data-hp="n">
-  <h2>Namaz borcunu hesapla</h2>
-  <p class="d">Doğum tarihini gir; buluğ tarihini program bulur ve o günden bugüne kadarki günleri her vakit için borç sayar. Kılmış olduğun günleri biliyorsan düş.</p>
-  <div class="form">
-    <label>Doğum tarihi<input type="date" id="cBirth"></label>
-    <label>Cinsiyet<select id="cSex"><option value="e">Erkek</option><option value="k">Kadın</option></select></label>
-    <label>Buluğ yaşı (bilmiyorsan boş bırak: 15)<input type="number" id="cAge" min="9" max="15" inputmode="numeric" placeholder="15"></label>
-    <label>Düzenli kılmaya başladığın tarih (boşsa bugün)<input type="date" id="cTo"></label>
-    <label>Bu aralıkta kılınmış gün (yaklaşık)<input type="number" id="cPaid" min="0" inputmode="numeric" value="0"></label>
-    <label id="mensL" hidden>Aylık özel gün (kılınmaz)<input type="number" id="cMens" min="0" max="15" inputmode="numeric" value="0"></label>
-  </div>
-  <p class="d" style="margin-top:10px;font-size:14px">Buluğ yaşı, ilk buluğ alametinin görüldüğü yaştır. Hanefi mezhebine göre kızlarda 9, erkeklerde 12 yaştan önce olmaz; alamet görülmediyse 15 yaş esas alınır.</p>
-  <div class="calcOut" id="cOut">Tarihleri gir; her vakit için borç burada görünecek.</div>
-  <div class="acts"><button class="p" id="cApply">Borç olarak kaydet</button></div>
-</section>
-<section class="s" id="ocalc" data-hp="o" hidden>
-  <h2>Oruç borcunu hesapla</h2>
-  <p class="d">Buluğa erdiğin günden oruca düzenli başladığın tarihe kadar geçen Ramazan günleri borç sayılır. Tuttuğun günleri düş.</p>
-  <div class="form">
-    <label>Doğum tarihi<input type="date" id="oBirth"></label>
-    <label>Cinsiyet<select id="oSex"><option value="e">Erkek</option><option value="k">Kadın</option></select></label>
-    <label>Buluğ yaşı (bilmiyorsan boş bırak: 15)<input type="number" id="oAge" min="9" max="15" inputmode="numeric" placeholder="15"></label>
-    <label>Düzenli tutmaya başladığın tarih (boşsa bugün)<input type="date" id="oTo"></label>
-    <label>Bu aralıkta tutulan Ramazan günü (yaklaşık)<input type="number" id="oPaid" min="0" inputmode="numeric" value="0"></label>
-    <label id="oMensL" hidden>Tuttuğun Ramazanlarda özel gün yüzünden tutamayıp kaza etmediğin gün<input type="number" id="oMens" min="0" inputmode="numeric" value="0"></label>
-  </div>
-  <div class="calcOut" id="oOut">Doğum tarihini gir; oruç borcu burada görünecek.</div>
-  <div class="acts"><button class="p" id="oApply">Oruç borcu olarak kaydet</button></div>
-  <p class="d" style="margin-top:16px">Borcu elle düzelt (toplam gün):</p>
-  <div class="acts" style="margin-top:0"><input type="number" id="oManual" min="0" inputmode="numeric" style="max-width:160px"><button class="ghost" id="oMSave">Kaydet</button></div>
-  <p class="d" style="margin-top:12px;font-size:14px">Bu hesap sadece kaza orucunu sayar; bilerek bozulan orucun kefareti ayrıca gerekir. Ramazan günleri hicri takvime göre sayılır.</p>
-</section>
-
-<section class="s" data-hp="u" hidden>
-  <h2>Üyelik</h2>
+<style>.seg{display:flex;flex-wrap:wrap;gap:6px;padding-top:18px}.seg button{min-height:42px;border-radius:99px;background:var(--track);color:var(--ink);font-weight:600}.seg button.on{background:var(--pri);color:var(--priInk)}
+.hes{margin-top:12px}.hes>summary,.hes2>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}.hes>summary::-webkit-details-marker,.hes2>summary::-webkit-details-marker{display:none}.hes>summary b{font-size:18px}.hes>summary span{color:var(--mut);font-size:14px;text-align:end}.hes>summary::after,.hes2>summary::after{content:"›";flex:none;font-size:22px;color:var(--mut);transform:rotate(90deg);transition:transform .2s}.hes>summary span{margin-inline-start:auto}.hes[open]>summary::after,.hes2[open]>summary::after{transform:rotate(-90deg)}.hes[open]>summary{margin-bottom:8px}.hes .d{margin:0 0 10px}.hes2{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}.hes2>summary{font-weight:600}#pK2 .d{margin:0 0 8px}#pK .grid{margin-bottom:0}#pK>[hidden],#oK>[hidden]{display:none}.chk input[type=checkbox]{flex:none;width:22px;height:22px}</style>
+<section class="c bk" id="hsB"><h3>Hesap bilgilerim</h3>
   <div id="accB"></div>
 </section>
-
-<section class="s" data-hp="a" hidden>
-  <h2>Ayarlar</h2>
-  <div class="c" style="margin-bottom:12px"><label>Küçük sorular (siyer, tarih, namaz)<select id="srF2"><option value="v">Her vakit bir soru</option><option value="g">Günde bir soru</option><option value="k">Kapalı</option></select></label></div>
-  <label class="chk"><input type="checkbox" id="sVitir"> Vitir vacibini dahil et</label>
-  <p class="d" style="margin-top:14px">Borcu elle düzelt (vakit başına toplam borç):</p>
-  <div class="manual" id="manual"></div>
-  <div class="acts"><button class="p" id="mSave">Elle girileni kaydet</button><button class="ghost" id="reset">Kaza kayıtlarını sıfırla</button></div>
+<section class="c bk"><h3>Ayarlar</h3>
+  <label>Küçük sorular (siyer, tarih, namaz)<select id="srF2"><option value="v">Her vakit bir soru</option><option value="g">Günde bir soru</option><option value="k">Kapalı</option></select></label>
 </section>
-<section class="s" data-hp="a" hidden>
-  <h2>Yedek</h2>
-  <p class="d">Kayıtların bu telefonda durur. Telefon değiştirirken ya da uygulamayı silmeden önce yedek al; yeni telefonda yedekten yükle.</p>
+<section class="c bk" id="yedekB"><h3>Yedek</h3>
+  <p class="d">Kayıtların bu telefonda durur. Telefon değiştirirken ya da uygulamayı silmeden önce yedek al.</p>
   <p class="d" id="bLast" style="font-weight:600"></p>
-  <div class="acts"><button class="p" id="bShare">Yedek al ve kaydet</button><button class="ghost" id="bDown">Dosya olarak indir</button><button class="ghost" id="bCopy">Yedeği kopyala</button></div>
-  <p class="d" style="margin-top:6px">"Yedek al ve kaydet"e basınca paylaşma ekranı açılır: <b>Dosyalar'a Kaydet</b> diyebilir ya da yedeği WhatsApp'tan kendine gönderebilirsin. Geri yüklemek için aşağıdan o dosyayı seç.</p>
+  <div class="acts"><button class="p" id="bShare">Yedek al ve kaydet</button></div>
+  <p class="d" style="margin-top:6px;font-size:14px">Paylaşma ekranı açılır: <b>Dosyalar'a Kaydet</b> diyebilir ya da WhatsApp'tan kendine gönderebilirsin.</p>
+  <details class="hes2"><summary>Yedekten geri yükle</summary>
   <label style="margin-top:14px">Yedekten geri yükle: dosyayı seç<input type="file" id="bFile" accept=".json,application/json,text/plain"></label>
   <label style="margin-top:10px">ya da kopyaladığın yedeği buraya yapıştır<textarea id="bTxt" rows="3" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;font:inherit;font-size:16px;color:inherit"></textarea></label>
-  <div class="acts"><button class="ghost" id="bLoad">Yapıştırılanı yükle</button></div>
+  <div class="acts"><button class="ghost" id="bLoad">Yapıştırılanı yükle</button></div></details>
+  <details class="hes2"><summary>Yedeği başka yolla al</summary><div class="acts"><button class="ghost" id="bDown">Dosya olarak indir</button><button class="ghost" id="bCopy">Yedeği kopyala</button></div></details>
   <p class="d" id="bMsg" style="margin-top:10px"></p>
-  <p class="d" style="margin-top:18px"><a href="gizlilik.html" style="color:inherit">Gizlilik ve kaynaklar ›</a></p>
 </section>
+<p class="d" style="margin:18px 4px 0"><a href="gizlilik.html" style="color:inherit">Gizlilik ve kaynaklar ›</a></p>
+
+
 </div>
 
 <style>
@@ -850,7 +852,7 @@ async function flush(){
 function addLog(txt){S.log.unshift({t:Date.now(),x:txt});S.log=S.log.slice(0,40)}
 
 /* ---- sekmeler ---- */
-function route(){const jm=location.hash.match(/^#hatim-([a-z0-9]{4,12})$/);if(jm){ohJoin(jm[1]);location.replace("#kuran");return}const m={"#ana":"T","#bugun":"T","#vakit":"T","#esma":"E","#tevbe":"B","#ramazan":"A","#ucaylar":"A","#namaz":"N","#kaza":"N","#kuran":"Q","#oruc":"O","#vird":"V","#kitap":"S","#tasavvuf":"S","#hesap":"H"},p=m[location.hash]||"T";for(const[k,id]of[["T","pT"],["E","pE"],["B","pB"],["A","pA"],["N","pN"],["Q","pQ"],["O","pO"],["V","pV"],["S","pS"],["H","pK2"]])$(id).hidden=p!==k;for(const k of"TNQVEBAOSH")$("tab"+k).classList.toggle("on",p===k);$("pK").hidden=true;if(p==="N"){if(location.hash==="#kaza")nSegV="k";nSeg(nSegV)}if(p!=="Q")$("wPop").hidden=true;if(p==="T"&&typeof bInfo==="function"){bInfo();renderBQ()}scrollTo(0,0)}
+function route(){const jm=location.hash.match(/^#hatim-([a-z0-9]{4,12})$/);if(jm){ohJoin(jm[1]);location.replace("#kuran");return}const m={"#ana":"T","#bugun":"T","#vakit":"T","#esma":"E","#tevbe":"B","#ramazan":"A","#ucaylar":"A","#namaz":"N","#kaza":"N","#kuran":"Q","#oruc":"O","#vird":"V","#kitap":"S","#tasavvuf":"S","#hesap":"H"},p=m[location.hash]||"T";for(const[k,id]of[["T","pT"],["E","pE"],["B","pB"],["A","pA"],["N","pN"],["Q","pQ"],["O","pO"],["V","pV"],["S","pS"],["H","pK2"]])$(id).hidden=p!==k;for(const k of"TNQVEBAOSH")$("tab"+k).classList.toggle("on",p===k);if(p==="N"){if(location.hash==="#kaza")nSegV="k";nSeg(nSegV)}if(p!=="Q")$("wPop").hidden=true;if(p==="T"&&typeof bInfo==="function"){bInfo();renderBQ()}scrollTo(0,0)}
 addEventListener("hashchange",route);
 
 /* ---- kaza ---- */
@@ -865,10 +867,10 @@ function renderK(){
   $("tRem").textContent=fmt(rem);$("tDone").textContent=fmt(done);
   $("tPct").textContent=(pct<10&&pct>0?pct.toFixed(1):Math.round(pct))+"%";
   $("tBar").style.width=pct+"%";$("tToday").textContent=fmt(Math.max(0,S.daily[today()]||0));
-  $("dayBtn").disabled=!rem;
+  $("dayBtn").disabled=!rem;for(const x of $("pK").querySelectorAll(":scope>.sum,:scope>.bar,:scope>.dayRow"))x.hidden=!debt;
   $("grid").innerHTML=debt?a.map(([k,n])=>{const d=S.debt[k],c=Math.min(S.done[k],d),r=d-c,p=d?c/d*100:0;
     return `<div class="c"><div class="top"><h3>${n}</h3><span class="rem">${fmt(r)}</span></div><div class="meta"><span>${fmt(c)} / ${fmt(d)} kılındı</span><span>${Math.round(p)}%</span></div><div class="pb"><i style="width:${p}%"></i></div><div class="row"><button class="p grow" data-k="${k}" data-n="1" ${r?"":"disabled"}>${r?"+1 Kıldım":"Bitti"}</button><button class="ghost sq" data-k="${k}" data-n="-1" aria-label="${n} geri al">−1</button></div></div>`}).join("")
-    :`<div class="c empty" style="grid-column:1/-1">Henüz borç girilmedi. Aşağıdan <a href="#hesap">Borç hesabı</a> sekmesinden doğum tarihini girerek hesapla.</div>`;
+    :`<div class="c empty" style="grid-column:1/-1">Henüz namaz borcu girilmedi. Aşağıya doğum tarihini yaz, borcunu hesaplayalım.</div>`;
   $("manual").innerHTML=V.map(([k,n])=>`<label>${n}<input type="number" min="0" inputmode="numeric" data-m="${k}" value="${S.debt[k]}" ${k==="vitir"&&!S.vitir?"disabled":""}></label>`).join("");
   $("sVitir").checked=!!S.vitir;
 }
@@ -900,12 +902,14 @@ function showCalc(){
   $("cOut").innerHTML=r.none?head+"Bu tarihe kadar buluğa erilmemiş; kaza borcu çıkmıyor.":head+`Toplam ${fmt(r.days)} gün${r.off?" − "+fmt(r.off)+" özel gün":""}${r.paid?" − "+fmt(r.paid)+" kılınmış gün":""}<br><b>Her vakit için ${fmt(r.net)} namaz</b> · toplam ${fmt(r.net*act().length)} vakit`;
 }
 FLD.forEach(([,i])=>$(i).addEventListener("input",showCalc));
+/* doğum tarihi, cinsiyet ve buluğ yaşı bir kere yazılır; namaz ve oruç hesabı aynısını kullanır */
+for(const[a,b]of[["cBirth","oBirth"],["cSex","oSex"],["cAge","oAge"]])for(const[x,y]of[[a,b],[b,a]])$(x).addEventListener("input",()=>{if($(y).value===$(x).value)return;$(y).value=$(x).value;x[0]==="c"?showOCalc():showCalc()});
 function loadCalc(){if(S.calc)for(const[k,i]of FLD)if(S.calc[k]!=null)$(i).value=S.calc[k];showCalc()}
 function ask(t,fn){$("dlgT").textContent=t;$("dlg").classList.add("on");$("dlgY").onclick=()=>{$("dlg").classList.remove("on");fn()};$("dlgY").focus()}
 $("dlgN").addEventListener("click",()=>$("dlg").classList.remove("on"));
 $("cApply").addEventListener("click",()=>{
   const r=calc();if(!r){$("cOut").textContent="Önce doğum tarihini gir.";return}if(r.none)return;
-  ask(`Her vakit için borç ${fmt(r.net)} olarak ayarlansın mı? Kılınan sayıların korunur.`,()=>{for(const[k]of V)S.debt[k]=r.net;addLog("Kaza borcu hesaplandı: vakit başına "+fmt(r.net));save();render();location.hash="kaza"});
+  ask(`Her vakit için borç ${fmt(r.net)} olarak ayarlansın mı? Kılınan sayıların korunur.`,()=>{for(const[k]of V)S.debt[k]=r.net;addLog("Kaza borcu hesaplandı: vakit başına "+fmt(r.net));save();render();$("hesN").open=false;location.hash="kaza";scrollTo(0,0);toast("Namaz borcun kaydedildi.")});
 });
 $("mSave").addEventListener("click",()=>{for(const el of document.querySelectorAll("[data-m]"))S.debt[el.dataset.m]=Math.max(0,Math.round(+el.value||0));addLog("Kaza borcu elle güncellendi");save();render()});
 $("sVitir").addEventListener("change",()=>{S.vitir=$("sVitir").checked;save();render();showCalc()});
@@ -993,7 +997,7 @@ const bName=()=>"Zikir-Duragi-yedek-"+today()+".json";
 function bMark(){try{localStorage.setItem("zd-lastbk",today())}catch(e){}bInfo()}
 function bInfo(){let d="";try{d=localStorage.getItem("zd-lastbk")||""}catch(e){}const el=$("bLast");if(el)el.textContent=d?"Son yedek: "+parse(d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}):"Henüz yedek almadın.";
   const hb=$("bBk");if(!hb)return;const old=!d||(parse(today())-parse(d))/864e5>=30;const used=S.log.length||S.virds.length||Object.keys(S.np||{}).length||S.hatims.length||S.tevbe.length||Object.keys(S.vd||{}).length||S.ortak.length;hb.hidden=!(old&&used);
-  if(!hb.hidden)hb.innerHTML=`<div class="top"><h3 style="margin:0">Yedek al</h3></div><p class="small" style="margin:6px 0 10px">${d?"Son yedeğin üzerinden bir aydan fazla geçti.":"Kayıtların sadece bu telefonda duruyor."} Uygulama silinirse ya da telefon değişirse kaybolmasın diye yedek al.</p><div class="acts"><button class="p" id="bBkGo">Şimdi yedek al</button><a class="lnk" href="#hesap" id="bBkMore">Yedek ayarları</a></div>`,$("bBkGo").onclick=bShare,$("bBkMore").onclick=()=>setTimeout(()=>{const b=document.querySelector('#hSeg [data-h="a"]');if(b)b.click()},50)}
+  if(!hb.hidden)hb.innerHTML=`<div class="top"><h3 style="margin:0">Yedek al</h3></div><p class="small" style="margin:6px 0 10px">${d?"Son yedeğin üzerinden bir aydan fazla geçti.":"Kayıtların sadece bu telefonda duruyor."} Uygulama silinirse ya da telefon değişirse kaybolmasın diye yedek al.</p><div class="acts"><button class="p" id="bBkGo">Şimdi yedek al</button><a class="lnk" href="#hesap" id="bBkMore">Yedek ayarları</a></div>`,$("bBkGo").onclick=bShare,$("bBkMore").onclick=()=>setTimeout(()=>$("yedekB").scrollIntoView({block:"start"}),80)}
 async function bShare(){const txt=bJSON();try{const file=new File([txt],bName(),{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Zikir Durağı yedeği"});bMark();if($("bMsg"))$("bMsg").textContent="Yedek kaydedildi.";toast("Yedek alındı.");return}}catch(e){if(e&&e.name==="AbortError")return}
   try{const u=URL.createObjectURL(new Blob([txt],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=bName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);bMark();toast("Yedek dosyası indirildi.")}catch(e){toast("Yedek alınamadı; Hesap → Ayarlar ve yedek → Yedeği kopyala'yı dene.")}}
 $("bShare").addEventListener("click",bShare);
@@ -1005,20 +1009,15 @@ $("bLoad").addEventListener("click",()=>restore($("bTxt").value));
 $("bFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(restore);e.target.value=""});
 
 
-/* ---- hesap sekmeleri ---- */
-function seg(h){for(const b of document.querySelectorAll("#hSeg button"))b.classList.toggle("on",b.dataset.h===h);for(const s of document.querySelectorAll("[data-hp]"))s.hidden=s.dataset.hp!==h}
-$("hSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-h]");if(b)seg(b.dataset.h)});
-document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a)seg(a.dataset.go)});
-
 /* ---- kaza orucu ---- */
 function renderO(){
   const o=S.oruc,done=Math.min(o.done,o.debt),rem=Math.max(0,o.debt-o.done),pct=o.debt?done/o.debt*100:0;
   $("oRem").textContent=fmt(rem);$("oDone").textContent=fmt(done);
-  $("oPct").textContent=(pct<10&&pct>0?pct.toFixed(1):Math.round(pct))+"%";$("oBar").style.width=pct+"%";
+  $("oPct").textContent=(pct<10&&pct>0?pct.toFixed(1):Math.round(pct))+"%";$("oBar").style.width=pct+"%";for(const x of $("oK").querySelectorAll(":scope>.sum,:scope>.bar"))x.hidden=!o.debt;
   $("oCard").innerHTML=o.debt?`<h3>Kaza orucu</h3><p class="d" style="margin:4px 0 12px">${o.last?"Son tutulan: "+parse(o.last).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}):"Henüz kaza orucu işaretlenmedi."}</p>
     <button class="tap" data-o="1" ${rem?"":"disabled"}>${rem?"+1 Kaza orucu tuttum":"Oruç borcu bitti"}</button>
     <div class="row"><button class="ghost grow" data-o="-1" ${o.done?"":"disabled"}>−1 Geri al</button></div>`
-    :`<p class="empty" style="margin:0">Henüz oruç borcu girilmedi. <a href="#hesap" data-go="o">Hesap</a> sekmesinden "Oruç hesapla" ile hesapla.</p>`;
+    :`<p class="empty" style="margin:0">Henüz oruç borcu girilmedi. Aşağıya doğum tarihini yaz, borcunu hesaplayalım.</p>`;
   if(document.activeElement!==$("oManual"))$("oManual").value=o.debt||"";
 }
 $("oCard").addEventListener("click",e=>{const b=e.target.closest("button[data-o]");if(!b)return;const n=+b.dataset.o,o=S.oruc;
@@ -1048,7 +1047,7 @@ function loadOCalc(){
   for(const[k,i]of OF)if(c[k]!=null)$(i).value=c[k];showOCalc();
 }
 $("oApply").addEventListener("click",()=>{const r=ocalc();if(!r){$("oOut").textContent="Önce doğum tarihini gir.";return}if(r.none)return;
-  ask(`Oruç borcu ${fmt(r.net)} gün olarak ayarlansın mı? Tuttuğun kaza oruçları korunur.`,()=>{S.oruc.debt=r.net;addLog("Oruç borcu hesaplandı: "+fmt(r.net)+" gün");save();render();location.hash="oruc"})});
+  ask(`Oruç borcu ${fmt(r.net)} gün olarak ayarlansın mı? Tuttuğun kaza oruçları korunur.`,()=>{S.oruc.debt=r.net;addLog("Oruç borcu hesaplandı: "+fmt(r.net)+" gün");save();render();$("hesO").open=false;scrollTo(0,0);toast("Oruç borcun kaydedildi.")})});
 $("oMSave").addEventListener("click",()=>{S.oruc.debt=Math.max(0,Math.round(+$("oManual").value||0));addLog("Oruç borcu elle güncellendi");save();render()});
 
 /* ---- namaz vakitleri ---- */
@@ -1212,7 +1211,7 @@ $("nGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-d]
 $("nPrev").addEventListener("click",()=>{nMon=new Date(nMon.getFullYear(),nMon.getMonth()-1,1);renderN()});
 $("nNext").addEventListener("click",()=>{nMon=new Date(nMon.getFullYear(),nMon.getMonth()+1,1);renderN()});
 let nSegV="g";
-function nSeg(v){nSegV=v;for(const b of $("nSeg").children)b.classList.toggle("on",b.dataset.n===v);$("nG").hidden=v!=="g";$("nB").hidden=v!=="b";$("nF").hidden=v!=="nf";$("nK").hidden=v!=="kl";$("nT").hidden=v!=="ts";$("pK").hidden=!(v==="k"&&location.hash==="#namaz")}
+function nSeg(v){nSegV=v;for(const b of $("nSeg").children)b.classList.toggle("on",b.dataset.n===v);$("nG").hidden=v!=="g";$("nB").hidden=v!=="b";$("nF").hidden=v!=="nf";$("nK").hidden=v!=="kl";$("nT").hidden=v!=="ts";$("pK").hidden=v!=="k"}
 $("nSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(b)nSeg(b.dataset.n)});
 
 /* ---- Kur'an ---- */
@@ -2137,14 +2136,14 @@ function lockHTML(el){if($("lkC"))return;const L=aLock;el.innerHTML=`<h3 style="
   $("lkO").onclick=async()=>{const c=rcFix($("lkC").value);if(c.length!==20){M("Kod 20 karakter olmalı.");return}M("Bekle…");const dk=await tryD(await kPw(c,L.d.k.rs),L.d.k.r);if(!dk){M("Kod yanlış. Kontrol edip tekrar yaz.");return}try{await aOpen(L,dk,await envPw(L.d.k,dk,L.pw),{rw:true})}catch(e){M("Bağlanılamadı. Tekrar dene.")}};
   $("lkN").onclick=()=>ask("Hesaptaki eski kayıtlar kalıcı olarak silinsin, hesap bu telefondaki kayıtlarla yeniden başlasın mı? Bu geri alınamaz.",async()=>{try{const n=await envNew(L.pw),v=await enc(await kRaw(n.dk),JSON.stringify(S)),at=Date.now(),r=await fetch(`${FB}/u/${L.uid}.json?auth=${L.t.t}`,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({at,v,k:n.k})});if(!r.ok)throw 0;ACC=null;await aOpen(L,n.dk,n.k,{nc:true})}catch(e){M("Bağlanılamadı. Tekrar dene.")}})}
 function renderAcc(){const el=$("accB");if(!el)return;
-  if(!FBK){el.innerHTML=`<p class="d">Üyelik yakında açılacak. Şimdilik "Ayarlar ve yedek" bölümünden yedek alabilirsin.</p>`;return}
+  if(!FBK){el.innerHTML=`<p class="d">Üyelik yakında açılacak. Şimdilik aşağıdaki Yedek bölümünden yedek alabilirsin.</p>`;return}
   if(aLock)return lockHTML(el);
   if(ACC&&!ACC.out){el.innerHTML=`${ACC.nc?`<div class="card" style="border-color:#e9b528"><b>Kurtarma kodunu henüz kaydetmedin.</b><p class="d">Şifreni unutursan yeni telefonda kayıtlarını ancak bu kod açar.</p></div>`:""}<p class="d">Giriş yapılan hesap: <b>${esc(ACC.email)}</b></p><p class="d">${aNote?esc(aNote):ACC.hold?"Hangi kayıtların kalacağını henüz seçmedin; eşitleme duruyor.":ACC.dirty?"Değişiklikler birazdan kaydedilecek.":"✓ Kayıtların hesabında güncel."}</p><div class="acts"><button class="p" id="acS">Şimdi eşitle</button><button class="ghost" id="acC">Kurtarma kodum</button><button class="ghost" id="acO">Çıkış yap</button></div><p class="d" style="font-size:14px">Çıkış yapınca kayıtlar bu telefonda kalır.</p><div class="acts"><button class="lnk" id="acD">Hesabımı ve buluttaki kayıtlarımı sil</button></div>`;
     $("acC").onclick=rcShow;$("acS").onclick=async()=>{if(ACC.hold){try{const d=await aGet();if(d)aAsk(d);else{delete ACC.hold;accSave();aSync(false)}}catch(e){toast("İnternet bağlantısı gerekiyor.")}return}ACC.dirty=true;aSync(false)};$("acO").onclick=()=>ask("Çıkış yapılsın mı? Kayıtların bu telefonda ve hesabında kalır.",()=>{dkKeep();ACC=null;aTok=null;accSave();renderAcc()});
     $("acD").onclick=()=>ask("Hesabın ve buluttaki kayıtların kalıcı olarak silinsin mi? Bu geri alınamaz. Bu telefondaki kayıtlar kalır.",async()=>{try{const t=await aToken();await aReq("lookup",{idToken:t});const d=await aDb("");await aDb("","DELETE");try{await aReq("delete",{idToken:t})}catch(e){if(d)await aDb("","PUT",d);throw e}ACC=null;aTok=null;accSave();try{localStorage.removeItem("zd-dk")}catch(e){}renderAcc();toast("Hesabın silindi.")}catch(e){toast(e.message&&!/^db|giris/.test(e.message)?e.message:"Silinemedi. Tekrar dene.")}});return}
   if($("acE")&&!(ACC&&ACC.out&&!el.dataset.out))return;el.dataset.out=ACC&&ACC.out?"1":"";
   el.innerHTML=`${ACC&&ACC.out?`<p class="d"><b>Oturumun kapandı.</b> Aynı e-postayla yeniden giriş yap; bu telefondaki kayıtların duruyor.</p>`:""}<p class="d">E-postanla üye ol; kayıtların hesabına da kaydedilsin. Yeni telefonda aynı e-posta ve şifreyle girince hepsi geri gelir.</p><label>E-posta<input type="email" id="acE" autocomplete="email" inputmode="email" autocapitalize="none"></label><label style="margin-top:8px">Şifre (en az 8 karakter)<input type="password" id="acP" autocomplete="current-password"></label>
-  <label class="chk" style="margin-top:10px"><input type="checkbox" id="acK"> Namaz, oruç, zikir ve Kur'an kayıtlarımın hesabım için internette saklanmasını kabul ediyorum. <a href="gizlilik.html" style="color:inherit">Gizlilik metni</a></label><p class="d" style="font-size:14px;margin-top:6px">Kayıtların telefonundan çıkmadan şifrenle kilitlenir ve Google Firebase'de kilitli durur; uygulamanın yöneticisi içeriğini okuyamaz. Yönetici yalnızca e-posta adresini, üyelik ve eşitleme zamanlarını görebilir. Hesabını istediğin an silebilirsin.</p>
+  <label class="chk" style="margin-top:10px"><input type="checkbox" id="acK"><span>Namaz, oruç, zikir ve Kur'an kayıtlarımın hesabım için internette saklanmasını kabul ediyorum. <a href="gizlilik.html" style="color:inherit">Gizlilik metni</a></span></label><p class="d" style="font-size:14px;margin-top:6px">Kayıtların telefonundan çıkmadan şifrenle kilitlenir ve Google Firebase'de kilitli durur; uygulamanın yöneticisi içeriğini okuyamaz. Yönetici yalnızca e-posta adresini, üyelik ve eşitleme zamanlarını görebilir. Hesabını istediğin an silebilirsin.</p>
   <div class="acts"><button class="p" id="acN">Üye ol</button><button class="ghost" id="acL">Giriş yap</button><button class="lnk" id="acF">Şifremi unuttum</button></div><p class="d" id="acM" role="status"></p>`;
   const M=t=>{$("acM").textContent=t},run=async m=>{const email=$("acE").value.trim(),password=$("acP").value;if(!email||!password){M("E-postanı ve şifreni yaz.");return}if(!$("acK").checked){M("Devam etmek için onay kutusunu işaretle.");return}if(m==="signUp"&&password.length<8){M("Şifre en az 8 karakter olmalı.");return}M("Bekle…");
     try{const j=await aReq(m,{email,password,returnSecureToken:true});await aEnter(j,j.email||email,password)}catch(e){if($("acM"))M(/^db|giris|sunucu/.test(e.message)?"Şu an bağlanılamadı. Biraz sonra Giriş yap ile tekrar dene.":e.message)}};
@@ -2197,7 +2196,7 @@ function render(){
 }
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();render()}},60000);
 
-loadCalc();loadOCalc();seg("n");
+loadCalc();loadOCalc();$("hesN").open=!act().some(([k])=>S.debt[k]);$("hesO").open=!S.oruc.debt;
 route();render();fetchVakit();loadDua();loadEsma();uaInit();setTimeout(autoLocInit,800);accReady=true;renderAcc();if(ACC)aSync(false);qIndex().then(()=>{renderBQ();renderQHome()}).catch(()=>renderQHome());
 
 /* ---- resimli namaz anlatımı (çizimler bu uygulama için yapıldı) ---- */
@@ -2389,7 +2388,7 @@ async function srGoster(){if(!SOR)try{SOR=await(await fetch("q/soru.json")).json
   let b=$("srB");if(!b){b=document.createElement("div");b.id="srB";b.setAttribute("role","dialog");b.setAttribute("aria-label","Küçük soru");document.body.appendChild(b)}
   b.innerHTML=`<div class="top"><span class="badge">💡 ${SRK[q[0]][0]}</span><button data-srx="1" aria-label="Kapat">✕</button></div><p class="q">${esc(q[1])}</p><div class="o">${W.map(x=>`<button data-sro="${x[1]}">${esc(x[0])}</button>`).join("")}</div><div class="c2" hidden></div>
    <label class="f">Sıklık <select id="srF"><option value="v">Her vakit bir soru</option><option value="g">Günde bir soru</option><option value="k">Kapalı</option></select></label>`;
-  $("srF").value=S.sr.f;$("srF").onchange=()=>{srAyar($("srF").value);if(S.sr.f==="k"){srKapat();toast("Sorular kapatıldı. Hesap → Ayarlar ve yedek bölümünden açabilirsin.")}};b.hidden=false;requestAnimationFrame(()=>b.classList.add("ac"))}
+  $("srF").value=S.sr.f;$("srF").onchange=()=>{srAyar($("srF").value);if(S.sr.f==="k"){srKapat();toast("Sorular kapatıldı. Hesap sayfasındaki Ayarlar bölümünden açabilirsin.")}};b.hidden=false;requestAnimationFrame(()=>b.classList.add("ac"))}
 function srAyar(v){S.sr.f=v;S.sr.son=srDonem();save();if($("srF2"))$("srF2").value=v}
 function srKapat(){const b=$("srB");srAc=false;S.sr.son=srDonem();S.sr.i=(S.sr.i+1)%1e6;save();if(b){b.classList.remove("ac");b.hidden=true}}
 document.addEventListener("click",e=>{const b=e.target.closest("#srB button");if(!b)return;if(b.dataset.srx){srKapat();return}if(b.dataset.srn){srKapat();srGoster();return}
