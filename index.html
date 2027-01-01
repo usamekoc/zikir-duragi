@@ -226,7 +226,7 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;bac
 <main class="wrap vk" id="pT" hidden>
   <div class="vkTop">
     <div class="vkLoc" id="vkLoc"><b>Konum seçilmedi</b>İl ve ilçeni seç</div>
-    <button class="ghost" id="vkEdit" hidden>Düzenle</button><button class="ghost" id="vkDg" hidden>Şehir değiştir</button>
+    <button class="ghost" id="vkEdit" hidden>Düzenle</button>
   </div>
   <div class="vkCt" id="vkCt" role="group" aria-label="Şehirler"></div>
   <div id="vkBody"></div>
@@ -1120,10 +1120,10 @@ async function fetchHava(){const L=S.loc;if(!L||hvBusy===L.ilce)return;if(!HV||H
     const N={ilce:L.ilce,at:Date.now(),t:u.time,s:u.temperature_2m,c:u.weather_code,y:u.precipitation_probability,g:u.is_day,gt:g.time,gc:g.weather_code,gx:g.temperature_2m_max,gn:g.temperature_2m_min,gy:g.precipitation_probability_max};lsS("zd-hava-"+L.ilce,N);if(S.loc&&S.loc.ilce===L.ilce){HV=N;renderT()}
   }catch(e){}finally{if(hvBusy===L.ilce)hvBusy=""}}
 /* ---- kayıtlı şehirler (en çok 5) ve canlı konum ---- */
-function vkSec(L,auto){vkAc=false;const ay=S.loc&&S.loc.ilce===L.ilce;S.loc=locN(L);S.locAuto=!!auto;save();$("vkPick").hidden=true;vkErr="";vkDay=0;if(!ay||!VD||VD.ilce!==L.ilce)VD=lsG(VK+"-"+L.ilce);renderT();fetchVakit();fetchHava();uaPlan()}
+function vkSec(L,auto){const ay=S.loc&&S.loc.ilce===L.ilce;S.loc=locN(L);S.locAuto=!!auto;save();$("vkPick").hidden=true;vkErr="";vkDay=0;if(!ay||!VD||VD.ilce!==L.ilce)VD=lsG(VK+"-"+L.ilce);renderT();fetchVakit();fetchHava();uaPlan()}
 function renderCt(){const L=S.loc,q=S.locs||[];if(!q.length)vkEd=false;
   $("vkCt").innerHTML=`<button data-ct="oto" class="${L&&S.locAuto?"on":""}">📍 ${S.locAuto&&L?esc(locAd(L)):"Canlı konum"}</button>`+q.map((x,i)=>vkEd?`<button data-ctx="${i}" class="del" aria-label="${esc(locAd(x))} sil">✕ ${esc(locAd(x))}</button>`:`<button data-ct="${i}" class="${L&&!S.locAuto&&L.ilce===x.ilce?"on":""}">${esc(locAd(x))}</button>`).join("")+(q.length<5&&!vkEd?`<button data-ct="ekle">＋ Şehir ekle</button>`:"");
-  const go=!L||vkAc||vkEd;$("vkCt").hidden=!go&&q.length<2;$("vkEdit").hidden=!q.length||!go;$("vkEdit").textContent=vkEd?"Bitti":"Düzenle";$("vkDg").hidden=!L||vkEd;$("vkDg").textContent=vkAc?"Kapat":"Şehir değiştir"}
+  $("vkEdit").hidden=!q.length;$("vkEdit").textContent=vkEd?"Bitti":"Düzenle"}
 $("vkEdit").addEventListener("click",()=>{vkEd=!vkEd;renderCt()});
 $("vkCt").addEventListener("click",e=>{let b;if(b=e.target.closest("[data-ctx]")){const x=S.locs.splice(+b.dataset.ctx,1)[0];save();if(x&&S.loc&&!S.locAuto&&S.loc.ilce===x.ilce&&S.locs.length){vkSec(S.locs[0]);return}renderCt();return}
   if(!(b=e.target.closest("[data-ct]")))return;const k=b.dataset.ct;if(k==="ekle"){openPick();return}if(k==="oto"){if(S.locL&&!S.locAuto){vkSec(S.locL,true);return}autoLoc(false);return}vkSec(S.locs[+k])});
@@ -2194,7 +2194,6 @@ $("hiz").addEventListener("click",e=>{const b=e.target.closest("[data-hiz]");if(
 let vkHedef=0;/* sıradaki vaktin saati; saniye saniye geri sayar */
 const sayH=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),q=n=>String(n).padStart(2,"0");return q(Math.floor(t/3600))+"<i>:</i>"+q(Math.floor(t/60)%60)+"<i>:</i>"+q(t%60)};
 setInterval(()=>{if(document.hidden||$("pT").hidden||!vkHedef)return;const e=$("vkSay");if(!e)return;const k=vkHedef-Date.now();if(k<=0){vkHedef=0;renderT();return}e.innerHTML=sayH(k)},1000);
-let vkAc=false;$("vkDg").addEventListener("click",()=>{vkAc=!vkAc;renderCt()});
 /* ---- dua ---- */
 let DUA=null,HDUA=null,dSegV="a";
 async function loadDua(){try{DUA=await (await fetch("q/dua.json")).json()}catch(e){DUA=null}try{HDUA=await (await fetch("q/hadis.json")).json()}catch(e){HDUA=null}renderDua()}
@@ -2494,7 +2493,7 @@ function sKart(){if(!NI)return;
 (async()=>{try{const r=await fetch("n/index.json");if(!r.ok)return;NI=new Set(await r.json())}catch(e){return}for(const r of SKOK())sKoy(r);sKart();let t=0;const g=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(sKart,60)});for(const i of["qCont","eList","duaList","bDua","bDua2","bHadis","bKar","krL","nzB"]){const x=$(i);if(x)g.observe(x,{childList:true})}})();
 
 /* ---- kendini yenileme: uygulamaya dönünce yeni sürüm ya da yeni gün varsa sayfa baştan açılır ---- */
-const ZDV=77,acGun=today();let ynAt=0;
+const ZDV=78,acGun=today();let ynAt=0;
 const mesgul=()=>!!(NZV||SD||NP||EZP||TR||qPlaying||DN||!$("ok").hidden||$("dlg").classList.contains("on")||$("pop").classList.contains("on")||!$("wPop").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""));
 async function ynBak(elle){if(window.zdYerel||document.hidden||!elle&&mesgul())return;
   if(today()!==acGun){location.reload();return}
