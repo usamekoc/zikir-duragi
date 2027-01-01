@@ -1,0 +1,72 @@
+name: Namaz filmi denemesi
+on:
+  push:
+    branches: [film]
+    paths: [".github/workflows/film.yml","istek.txt"]
+permissions: { contents: read }
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    steps:
+      - id: c
+        uses: actions/cache@v4
+        with: { path: sd, key: sd-cpu-1 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --recursive --shallow-submodules https://github.com/leejet/stable-diffusion.cpp s
+          cmake -S s -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DSD_BUILD_SHARED_LIBS=OFF > /dev/null
+          cmake --build b -j4 --target sd-cli 2>&1 | tail -3
+          mkdir -p sd && cp b/bin/sd-cli sd/ && git -C s rev-parse HEAD > sd/surum && ./sd/sd-cli --help > sd/yardim.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with: { name: sd, path: sd, retention-days: 3 }
+  resim:
+    needs: kur
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: { fail-fast: false, matrix: { p: [tekbir, kiyam, ruku, secde, otur, sag] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sd, path: sd }
+      - run: |
+          chmod +x sd/sd-cli; mkdir -p cik
+          python3 bul.py leejet/FLUX.2-klein-4B-GGUF '*q8_0*.gguf' m/d.gguf
+          python3 bul.py Comfy-Org/flux2-klein-4B '*flux2-vae.safetensors' m/v.safetensors
+          python3 bul.py unsloth/Qwen3-4B-GGUF '*q8_0.gguf' m/l.gguf
+          for s in 11 42; do /usr/bin/time -v ./sd/sd-cli --diffusion-model m/d.gguf --vae m/v.safetensors --llm m/l.gguf -r g/${{ matrix.p }}.png -r g/kisi.png --cfg-scale 1 --steps 4 -W 768 -H 768 -s $s -t 4 --vae-tiling -v -o cik/${{ matrix.p }}_$s.png -p "Turn the first image into a real photograph. Keep exactly the same body pose, the same position of hands, arms, knees, feet and head, and the same camera angle as in the first image. The person is the same bearded young man as in the second image, wearing the same long cream shirt, trousers, grey socks and knitted prayer cap. He prays on a green prayer rug on the red carpet of a mosque. Warm golden morning sunlight streams through arched windows, soft light rays, cinematic film look, natural skin texture, photorealistic, sharp focus." 2>&1 | grep -v "^\s*$" | tail -25; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "resim-${{ matrix.p }}", path: cik, retention-days: 10 }
+  film:
+    needs: kur
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy: { fail-fast: false, matrix: { m: [ltx, wan] } }
+    env: { PR: "Photorealistic cinematic shot. A young bearded man in a cream shirt and knitted prayer cap stands still in prayer on a green rug inside a sunlit mosque, hands folded in front of him, eyes lowered to the floor. He breathes calmly, his lips move very slightly, his shirt moves gently with his breath. Warm golden light, dust floating in the sun rays. The camera slowly pushes in. Steady, natural, realistic." }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sd, path: sd }
+      - run: |
+          free -g; df -h / /mnt; nproc; lscpu | grep -i "model name"
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo swapoff -a || true; sudo fallocate -l 24G /takas && sudo chmod 600 /takas && sudo mkswap /takas && sudo swapon /takas; free -g
+      - if: matrix.m == 'ltx'
+        run: |
+          chmod +x sd/sd-cli; mkdir -p cik
+          python3 bul.py unsloth/LTX-2.3-GGUF '*distilled*q3_k_m.gguf' m/d.gguf || python3 bul.py unsloth/LTX-2.3-GGUF '*distilled*q4_k_s.gguf' m/d.gguf
+          python3 bul.py unsloth/LTX-2.3-GGUF '*distilled*video_vae*' m/v.safetensors || python3 bul.py unsloth/LTX-2.3-GGUF '*video_vae*' m/v.safetensors
+          python3 bul.py unsloth/LTX-2.3-GGUF '*distilled*connectors*' m/c.safetensors || python3 bul.py unsloth/LTX-2.3-GGUF '*connectors*' m/c.safetensors
+          python3 bul.py unsloth/gemma-3-12b-it-GGUF '*it-q4_k_m.gguf' m/l.gguf
+          timeout 335m ./sd/sd-cli -M vid_gen --diffusion-model m/d.gguf --vae m/v.safetensors --llm m/l.gguf --embeddings-connectors m/c.safetensors -i g/kisi.png -p "$PR" --cfg-scale 1 --sampling-method euler --steps 8 --sigmas 1.0,0.99375,0.9875,0.98125,0.975,0.909375,0.725,0.421875,0 -W 512 -H 512 --video-frames 49 --fps 24 --diffusion-fa --vae-tiling --mmap -t 4 -s 7 -v -o cik/ltx.webm 2>&1 | tr '\r' '\n' | grep -E "INFO|WARN|ERROR|s/it|it/s|%" | tail -150
+      - if: matrix.m == 'wan'
+        run: |
+          chmod +x sd/sd-cli; mkdir -p cik
+          python3 bul.py FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers 'transformer/*.safetensors' m/w.safetensors
+          ./sd/sd-cli -M convert --diffusion-model m/w.safetensors --type q8_0 -o m/d.gguf 2>&1 | tail -3; rm m/w.safetensors
+          python3 bul.py Comfy-Org/Wan_2.2_ComfyUI_Repackaged '*wan2.2_vae.safetensors' m/v.safetensors
+          python3 bul.py city96/umt5-xxl-encoder-gguf '*q8_0.gguf' m/t.gguf
+          timeout 320m ./sd/sd-cli -M vid_gen --diffusion-model m/d.gguf --vae m/v.safetensors --t5xxl m/t.gguf -i g/kisi.png -p "$PR" --sampling-method lcm --steps 3 --cfg-scale 1 --sigmas 1,0.757,0.522,0 -W 640 -H 640 --video-frames 49 --fps 24 --diffusion-fa --vae-tiling --vae-tile-size 256x256 -t 4 -s 7 -v -o cik/wan.webm 2>&1 | tr '\r' '\n' | grep -E "INFO|WARN|ERROR|s/it|it/s|%" | tail -150
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "film-${{ matrix.m }}", path: cik, retention-days: 10 }
