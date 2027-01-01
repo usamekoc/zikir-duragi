@@ -20,19 +20,24 @@ function mel(pcm){hazir();const L=pcm.length+H,T0=Math.floor(L/H),T=T0-T0%2,out=
 /* ---- CTC çözümü: en iyi yol ---- */
 function coz(lp,T,V,sem){const O=[];let p=-1;for(let t=0;t<T;t++){let b=0,v=-1e9;for(let k=0;k<V;k++){const x=lp[t*V+k];if(x>v){v=x;b=k}}if(b!==p&&b>0)O.push({c:sem[b],p:Math.exp(v),t:t*.02});else if(b>0&&O.length){const o=O[O.length-1];o.p=Math.max(o.p,Math.exp(v));o.s=(t+1)*.02}p=b}return O}
 /* ---- karşılaştırma ---- */
-const HRK="َُِ",MED="اۥۦ",GUN="ںن۾م";
+const DUR=.3,HRK="َُِ",MED="اۥۦ",GUN="ںن۾م";
 const AD={"َ":"üstün","ُ":"ötre","ِ":"esre","ء":"hemze","ب":"be","ت":"te","ث":"peltek se","ج":"cim","ح":"ha","خ":"hı","د":"dal","ذ":"zel","ر":"ra","ز":"ze","س":"sin","ش":"şın","ص":"sad","ض":"dad","ط":"tı","ظ":"zı","ع":"ayın","غ":"gayın","ف":"fe","ق":"kaf","ك":"kef","ل":"lam","م":"mim","ن":"nun","ه":"he","و":"vav","ي":"ye"};
 const YAK=["سصث","زذظ","تط","دضظ","هحخ","ءع","قك","كخ","غخ"];
 const tur=c=>HRK.includes(c)?"h":MED.includes(c)?"m":c==="ڇ"?"k":"s";
-function kos(L){const R=[];for(const x of L){const s=R[R.length-1];if(s&&s.c===x.c&&(s.w===x.w||tur(x.c)!=="h")){s.n++;s.p=Math.max(s.p,x.p||0)}else R.push({c:x.c,n:1,w:x.w,p:x.p==null?1:x.p,t:x.t})}return R}
+function kos(L){const R=[];for(const x of L){const s=R[R.length-1];if(s&&s.c===x.c&&(s.w===x.w||tur(x.c)!=="h")){s.n++;s.p=Math.max(s.p,x.p||0);s.s=x.s||x.t}else R.push({c:x.c,n:1,w:x.w,p:x.p==null?1:x.p,t:x.t,s:x.s||x.t})}return R}
 function fark(a,b){if(a.c===b.c)return Math.min(.4,.1*Math.abs(a.n-b.n));const x=tur(a.c),y=tur(b.c);if(x!==y)return(x==="m"&&y==="h"||x==="h"&&y==="m")?1.3:1.9;if(x==="s"&&(YAK.some(g=>g.includes(a.c)&&g.includes(b.c))||GUN.includes(a.c)&&GUN.includes(b.c)))return .7;return 1}
 /* bek: [seslerin dizisi, kelime başına ses sayısı]; duy: çözülen sesler */
-function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];let k=0;bek[1].forEach((n,w)=>{for(let i=0;i<n;i++)E0.push({c:bek[0][k++],w})});const E=kos(E0),D=kos(duy.map(x=>({c:x.c,p:x.p,t:x.t}))),n=E.length,m=D.length,G=[],Y=[];
+function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];let k=0;bek[1].forEach((n,w)=>{for(let i=0;i<n;i++)E0.push({c:bek[0][k++],w})});const E=kos(E0),D=kos(duy.map(x=>({c:x.c,p:x.p,t:x.t,s:x.s}))),n=E.length,m=D.length,G=[],Y=[];
   const sil=x=>tur(x.c)==="m"?.8:tur(x.c)==="k"?.5:1;
   for(let i=0;i<=n;i++){G.push(new Float64Array(m+1));Y.push(new Uint8Array(m+1))}for(let i=1;i<=n;i++){G[i][0]=G[i-1][0]+sil(E[i-1]);Y[i][0]=1}for(let j=1;j<=m;j++){G[0][j]=0;Y[0][j]=2}
   for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const a=G[i-1][j-1]+fark(E[i-1],D[j-1]),b=G[i-1][j]+sil(E[i-1]),c=G[i][j-1]+(i===n?.5:sil(D[j-1]));if(a<=b&&a<=c){G[i][j]=a;Y[i][j]=0}else if(b<=c){G[i][j]=b;Y[i][j]=1}else{G[i][j]=c;Y[i][j]=2}}
   let i=n,j=m;const A=[];while(i>0||j>0){const y=Y[i][j];if(i>0&&j>0&&y===0){A.push([E[--i],D[--j]])}else if(i>0&&(y===1||j===0))A.push([E[--i],null]);else A.push([null,D[--j]])}A.reverse();
   const K=bek[1].length,S=Array.from({length:K},()=>({t:0,y:0}));for(const[e,d]of A)if(e){S[e.w].t++;if(d&&e.c===d.c)S[e.w].y++}
+  /* durak: kelimenin sonu ile sonraki kelimenin başı arasında ses kesildiyse orada durulmuştur.
+     Durunca son hareke düşer, yuvarlak te he olur, geriden alınan kelimeler tekrar edilir; bunlar hata değildir. */
+  const DR=new Map(),AI=A.map(x=>x[1]?x[1]:null);{let so=null,sq=-1,sw_=-1;A.forEach(([e,d],q)=>{if(e&&d&&e.c===d.c){if(so&&e.w>=sw_){let g=0,z=so,yz=sq;for(let i=sq+1;i<=q;i++)if(AI[i]){const v=AI[i].t-(z.s||z.t);if(v>g){g=v;yz=i}z=AI[i]}if(g>=DUR){for(let w=sw_;w<Math.max(sw_+1,e.w);w++)DR.set(w,Math.max(DR.get(w)||0,g));if(e.w===sw_)DR.delete(sw_),DR.set(sw_+.5,g)}}so=d;sq=q;sw_=e.w}})}
+  const KU={};E.forEach((x,i)=>{if("sk".includes(tur(x.c))&&!"ں۾ڇ".includes(x.c))KU[x.w]=i});
+  const kuy=x=>DR.has(x.w)&&(E.indexOf(x)>KU[x.w]||E.indexOf(x)===KU[x.w]&&x.c==="ت"),bsl=x=>DR.has(x.w-1)&&E.indexOf(x)<=E.findIndex(y=>y.w===x.w)+1;
   const ort=S.reduce((a,x)=>a+x.y,0)/Math.max(1,S.reduce((a,x)=>a+x.t,0)),R=[];if(ort<.4)return{ort,R:[],bos:true};
   const atla=S.map(x=>x.t>1&&x.y/x.t<.34);atla.forEach((x,w)=>{if(x)R.push({w,a:2,m:"Bu kelime okunmadı ya da çok farklı duyuldu."})});
   const son=E.length-1;let sw=0,basladi=false;const ek=(w,a,m)=>{if(!atla[w]&&!R.some(r=>r.w===w&&r.m===m))R.push({w,a,m})};
@@ -42,16 +47,16 @@ function kiyas(bek,duy,esik){const PM=duy.pm,SN=esik==null?.05:esik;const E0=[];
   const olas=(q,c)=>{OV=0;if(!PM)return false;let a=duy.a||0,b=duy.b||1e9;for(let i=q-1;i>=0;i--)if(A[i][1]){a=A[i][1].t;break}for(let i=q+1;i<A.length;i++)if(A[i][1]){b=A[i][1].t+.04;break}if(A[q][1]&&b<A[q][1].t+.1)b=A[q][1].t+.1;OV=PM(c,a,b);return OV>=SN};
   /* art arda dört ve üstü fazla ses: geri dönüp tekrar okumuş, hata değil */
   const tek=new Set();for(let q=0;q<A.length;){if(A[q][0]){q++;continue}let z=q;while(z<A.length&&!A[z][0])z++;if(z-q>=4)for(let x=q;x<z;x++)tek.add(x);q=z}
-  A.forEach(([e,d],q)=>{if(e){sw=e.w;basladi=true;if((!d||d.c!==e.c)&&olas(q,e.c))return;
+  A.forEach(([e,d],q)=>{if(e){sw=e.w;basladi=true;if((!d||d.c!==e.c)&&(kuy(e)||bsl(e)||olas(q,e.c)))return;const son_=DR.has(e.w)&&E.indexOf(e)>=KU[e.w]-1;
       if(!d){const t=tur(e.c);if(t==="m")ek(e.w,e.n>=2?2:1,"Uzatma yapılmadı, sesi "+(e.n>=4?"4":"2")+" ölçü uzat.");else if(t==="k")ek(e.w,1,"Kalkale eksik: durunca harfi hafifçe sıçrat.");else if(t==="h"){if(e.w<K){if(yum(1)||e===E[0]||e===E[1])ek(e.w,1,B_(e.c)+" harekesini tam duyamadım.");else ek(e.w,2,B_(e.c)+" duyulmadı.")}}else if(AD[e.c]&&(yum(1)||e===E[0]))ek(e.w,1,B_(e.c)+" harfini tam duyamadım. Doğrusunu dinleyip karşılaştır.");else ek(e.w,2,(AD[e.c]||e.c)+" harfi duyulmadı.");return}
-      if(e.c===d.c){const t=tur(e.c);if(t==="m"){if(ariz(e)){if(d.n<2)ek(e.w,1,"Sondaki uzatma kısa kaldı.")}else if(e.n<=3&&d.n<2)ek(e.w,1,"Uzatma kısa kaldı, 2 ölçü uzat.");else if(e.n>=4&&d.n<3)ek(e.w,1,"Bu med daha uzun okunur, yaklaşık 4 ölçü.");else if(e.n<=2&&d.n>=4)ek(e.w,1,"Uzatma fazla oldu, 2 ölçü yeter.")}
+      if(e.c===d.c){const t=tur(e.c);if(t==="m"){if(son_)return;if(ariz(e)){if(d.n<2)ek(e.w,1,"Sondaki uzatma kısa kaldı.")}else if(e.n<=3&&d.n<2)ek(e.w,1,"Uzatma kısa kaldı, 2 ölçü uzat.");else if(e.n>=4&&d.n<3&&E[E.indexOf(e)+1]&&E[E.indexOf(e)+1].w===e.w)ek(e.w,1,"Bu med daha uzun okunur, yaklaşık 4 ölçü.");else if(e.n<=2&&d.n>=4)ek(e.w,1,"Uzatma fazla oldu, 2 ölçü yeter.")}
         else if(t==="s"){if(e.n>=3&&GUN.includes(e.c)&&d.n<2)ek(e.w,1,"Gunne kısa: sesi genizden tut.");else if(e.n===2&&d.n===1&&d.p>.6)ek(e.w,1,"Şedde: "+(AD[e.c]||"harf")+" harfini iki kere okur gibi bastır.")}return}
       if(d.p<.5)return;const a=tur(e.c),b=tur(d.c);
       if(e.c==="ں"&&(d.c==="ن"||d.c==="م"))ek(e.w,1,"İhfâ: nunu açık okuma, genizden gizleyerek oku.");else if(e.c==="۾"&&"نمں".includes(d.c))ek(e.w,1,"Nun burada mime döner ya da mim gizlenir, dudakları hafif kapatıp genizden tut.");
       else if(GUN.includes(e.c)&&GUN.includes(d.c)&&"ں۾".includes(d.c))ek(e.w,1,(AD[e.c]||"")+" açık okunur.");
       else if(AD[e.c]&&AD[d.c]&&a===b&&yum(d.p)&&!(e.c==="و"&&"بف".includes(d.c))){if(d.p>=.6)ek(e.w,1,B_(e.c)+" ile "+AD[d.c]+" arasında kaldım. Doğrusunu dinleyip karşılaştır.")}
       else if(a==="h"&&b==="h")ek(e.w,2,B_(e.c)+" yerine "+AD[d.c]+" duyuldu.");else if(e.c==="و"&&"بف".includes(d.c)){if(d.p>=.6)ek(e.w,1,"Vavdan emin olamadım. Doğrusunu dinleyip karşılaştır.")}else if(d.p>=.6&&AD[e.c]&&AD[d.c])ek(e.w,2,AD[e.c]+" yerine "+AD[d.c]+" duyuldu.");else if(a==="m")ek(e.w,2,"Uzatma farklı duyuldu.")}
-    else if(basladi&&!tek.has(q)&&d.p>=.7&&A.slice(q+1).some(x=>x[0])){const t=tur(d.c);const o=A.slice(q+1).find(x=>x[0])[0],w=t==="m"||t==="h"?sw:o.w;if(t==="m"&&d.n>=2)ek(w,1,"Burada ses uzadı gibi geldi. Doğrusunu dinleyip karşılaştır.");else if(t==="s")ek(w,d.p>=.98?2:1,"Fazladan "+(AD[d.c]||"bir")+(d.p>=.98?" sesi duyuldu.":" sesi duyar gibi oldum."))}});
+    else if(basladi&&!tek.has(q)&&!DR.has(sw)&&!DR.has(sw+.5)&&d.p>=.7&&A.slice(q+1).some(x=>x[0])){const t=tur(d.c);const o=A.slice(q+1).find(x=>x[0])[0],w=t==="m"||t==="h"?sw:o.w;if(t==="m"&&d.n>=2)ek(w,1,"Burada ses uzadı gibi geldi. Doğrusunu dinleyip karşılaştır.");else if(t==="s")ek(w,d.p>=.98?2:1,"Fazladan "+(AD[d.c]||"bir")+(d.p>=.98?" sesi duyuldu.":" sesi duyar gibi oldum."))}});
   R.sort((x,y)=>x.w-y.w||y.a-x.a);return{ort,R,bos:false}}
 /* ---- peş peşe ayetler: kaç ayet okunduğunu bul, sesi ayetlere böl ----
    beks: ayetlerin beklenen okunuşu, vasl: ayet hemze-i vasılla başlıyor mu */
