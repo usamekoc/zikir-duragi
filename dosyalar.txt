@@ -1,0 +1,12 @@
+mobil/android/app/build/outputs/apk/debug:
+total 137168
+drwxr-xr-x 2 runner runner      4096 Jan  2 14:38 .
+drwxr-xr-x 3 runner runner      4096 Jan  2 14:37 ..
+-rw-r--r-- 1 runner runner 140445228 Jan  2 14:38 app-debug.apk
+-rw-r--r-- 1 runner runner       427 Jan  2 14:38 output-metadata.json
+
+mobil/android/app/build/outputs/bundle/release:
+total 115792
+drwxr-xr-x 2 runner runner      4096 Jan  2 14:39 .
+drwxr-xr-x 3 runner runner      4096 Jan  2 14:39 ..
+-rw-r--r-- 1 runner runner 118562778 Jan  2 14:39 app-release.aab

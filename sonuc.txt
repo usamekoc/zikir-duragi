@@ -1,0 +1,21 @@
+kur: Performing Streamed Install
+Success
+konsol: ["Object"]
+ortam: {"ua":"Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36","adres":"https://localhost/","yerel":true,"ses":["Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye","Turkish Türkiye"],"konum":"granted","sw":0,"ust":"14px","h":842,"w":412}
+konsol: ["Object"]
+konum: {"code":2,"message":"Could not obtain location in time. Try with a higher timeout."}
+sekmeler: ["Ana Sayfa","Namaz","Kur'an","Zikir","Esmâ","Tevbe","3 Aylar","Oruç","Kitaplık","Hesap"]
+vakit konumu: KonyaMerkez
+uyari ac: Uyarılar kuruldu. Uygulama kapalıyken de gelir.
+kurulu: [60,[{"id":5020,"title":"Zikir Durağı","body":"İkindi vaktine 15 dakika kaldı (15:31)","schedule":{"at":"Wed Jan 06 15:16:00 UTC 2027","count":1,"repeats":false},"isExactNotification":true,"isExactMandatory":false},{"id":5021,"title":"Zikir Durağı","body":"Akşam vaktine 15 dakika kaldı (17:53)","schedule":{"at":"Wed Jan 06 17:38:00 UTC 2027","count":1,"repeats":false},"isExactNotification":true,"isExactMandatory":false}],{"id":5009,"title":"Zikir Durağı","body":"Öğle vaktine 15 dakika kaldı (13:00)","schedule":{"at":"Mon Jan 04 12:45:00 UTC 2027","count":1,"repeats":false},"isExactNotification":true,"isExactMandatory":false}]
+alarm: ["    RTC_WAKEUP #16: Alarm{c80d314 type 0 origWhen 1798902780000 whenElapsed 1951719 io.github.usamekoc.zikirduragi.deneme}","      tag=*walarm*:io.github.usamekoc.zikirduragi.deneme/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher","      operation=PendingIntent{8a227bd: PendingIntentRecord{e54b1b2 io.github.usamekoc.zikirduragi.deneme broadcastIntent}}","    RTC_WAKEUP #21: Alarm{5e5217b type 0 origWhen 1798911240000 whenElapsed 10411719 io.github.usamekoc.zikirduragi.deneme}"]
+ses sayisi: 442
+bildirim: 1
+bildirim geldi: true
+nebe: 1
+nebe sesleri: [["data:VVVVVVVVVVVVU=","data:VVVVVVVVVVVVU=","blob:a-9540cfb79867","https078001-005.mp3"],"Nebe' 4. ayet"]
+telefon sesi: bitti 1757
+dosya paylas: 1
+konsol: ["Object"]
+konsol: ["paylas","AbortError: iptal"]
+internetsiz: [4,0.77176,442]
